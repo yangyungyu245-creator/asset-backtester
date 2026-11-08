@@ -1,20 +1,7 @@
 {
-  "last_updated": "2026-11-01T21:52:53+00:00",
-  "added": [
-    "ROM",
-    "SSO"
-  ],
-  "rejected": [
-    {
-      "ticker": "SSO",
-      "reason": "ticker already exists in tickers.json"
-    }
-  ],
+  "last_updated": "2026-11-08T21:52:27+00:00",
+  "added": [],
+  "rejected": [],
   "pending": [],
-  "invalid": [
-    {
-      "ticker": "SSO",
-      "reason": "ticker already exists in tickers.json"
-    }
-  ]
+  "invalid": []
 }
