@@ -7,7 +7,9 @@ const columns: { title: string; links: [string, string][] }[] = [
     links: [
       ["/simple", "간단 백테스트"],
       ["/advanced/dates", "고급 백테스트"],
+      ["/lab", "실험실 (분석 도구)"],
       ["/fire", "파이어족 계산기"],
+      ["/tools/tax-accounts", "절세 계좌 비교"],
       ["/search", "종목 검색"],
       ["/board", "커뮤니티"],
       ["/request", "종목 추가 요청"],
@@ -76,6 +78,10 @@ export function Footer() {
             <span className="mx-2">·</span>
             <Link href="/privacy" className="font-medium text-primary/80 transition hover:text-primary">
               개인정보처리방침
+            </Link>
+            <span className="mx-2">·</span>
+            <Link href="/methodology" className="transition hover:text-primary">
+              계산 방법과 한계
             </Link>
             <span className="mx-2">·</span>made by ANIMA
           </p>

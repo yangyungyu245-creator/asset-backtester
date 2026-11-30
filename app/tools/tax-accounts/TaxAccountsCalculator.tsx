@@ -42,7 +42,7 @@ export function TaxAccountsCalculator() {
   const [asset, setAsset] = useState<AssetType>("kr_listed_overseas");
   const [isaType, setIsaType] = useState<"general" | "low">("general");
   const [isaCycle, setIsaCycle] = useState<"0" | "3" | "5">("0");
-  const [payoutYears, setPayoutYears] = useState(10);
+  const [payoutYears, setPayoutYears] = useState(20);
   const [payoutAgeInput, setPayoutAgeInput] = useState(PENSION.minPayoutAge); // 가장 이른 나이보다 작으면 가장 이른 나이를 쓴다
   const [payoutReturnPct, setPayoutReturnPct] = useState(0);
   const [rules, setRules] = useState<TaxRules>(DEFAULT_RULES);
