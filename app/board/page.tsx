@@ -1,79 +1,109 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
 import { loadTickerRequests } from "@/lib/request/requests";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+export const metadata: Metadata = {
+  title: "커뮤니티 — 데이터로 이야기하는 파이어족 라운지",
+  description: "투자 이야기, 백테스트 결과, 포트폴리오를 나누는 파이어족 커뮤니티. 감이 아니라 숫자로 이야기합니다.",
+  alternates: { canonical: "/board" },
+};
+
+const RULES = [
+  { t: "숫자로 이야기해요", d: "주장에는 백테스트나 수익률 같은 근거를 함께 붙여 주세요." },
+  { t: "추천·리딩은 금지", d: "\"지금 사라\" 같은 매수 권유, 리딩방·유료 시그널·오픈채팅 홍보 글은 삭제됩니다." },
+  { t: "서로 존중해요", d: "욕설, 비방, 개인정보 노출, 광고 링크는 안 됩니다." },
+];
+
 export default async function BoardPage() {
   const { requests } = await loadTickerRequests();
 
+  const boards = [
+    {
+      href: "/board/free",
+      no: "01",
+      title: "라운지",
+      desc: "투자 이야기, 질문, 백테스트·포트폴리오 공유. $NVDA처럼 쓰면 종목 페이지와 연결돼요.",
+      badge: "메인",
+    },
+    {
+      href: "/board/feedback",
+      no: "02",
+      title: "건의 · 문의",
+      desc: "필요한 기능, 불편한 점, 버그를 알려주세요. 운영자가 직접 답합니다.",
+    },
+    {
+      href: "/board/request",
+      no: "03",
+      title: "종목 요청",
+      desc: "아직 없는 종목을 요청하면 매주 데이터 갱신 때 추가를 검토합니다.",
+      meta: `${requests.length}건 접수`,
+    },
+  ];
+
   return (
-    <section className="mx-auto grid max-w-5xl gap-6 py-4 sm:py-8">
-      <div>
-        <p className="text-sm font-semibold text-secondary">파이어족 커뮤니티</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
-          게시판
+    <section className="mx-auto grid max-w-5xl gap-14 py-4 sm:py-10">
+      <header className="max-w-2xl">
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Community</p>
+        <h1 className="mt-4 text-[38px] font-medium leading-[1.15] tracking-[-0.035em] text-primary sm:text-[52px]">
+          <span className="text-ember">감</span>이 아니라
+          <br />
+          데이터로 이야기하는 곳
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
-          서비스 개선 의견과 종목 추가 요청을 한 곳에서 확인할 수 있습니다.
+        <p className="mt-5 text-[15px] leading-7 text-secondary">
+          파이어족 라운지는 근거 있는 투자 이야기를 나누는 커뮤니티입니다. 글에 백테스트 결과를 붙이고, 종목을 태그하고, 서로의 계획을
+          숫자로 점검해 보세요.
         </p>
+      </header>
+
+      <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-3">
+        {boards.map((b) => (
+          <Link
+            key={b.href}
+            href={b.href}
+            className="group relative flex min-h-[220px] flex-col justify-between bg-page p-7 transition duration-300 hover:bg-card"
+          >
+            <span className="flex items-center gap-2">
+              <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{b.no}</span>
+              {b.badge ? <span className="rounded-full bg-brand-bg px-2 py-0.5 text-[11px] font-semibold text-brand">{b.badge}</span> : null}
+            </span>
+            <span>
+              <span className="block text-[22px] font-medium text-primary">{b.title}</span>
+              <span className="mt-2 block text-[14px] leading-relaxed text-secondary">{b.desc}</span>
+              {b.meta ? <span className="mt-3 block text-[12px] tabular-nums text-secondary">{b.meta}</span> : null}
+            </span>
+            <span
+              aria-hidden
+              className="absolute right-7 top-7 text-lg text-secondary transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            >
+              ↗
+            </span>
+          </Link>
+        ))}
       </div>
 
-      <div className="grid gap-3">
-        <Link href="/board/free" className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/35">
-          <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-semibold text-primary">자유게시판</h2>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  투자 이야기와 서비스 사용 팁을 익명으로 자유롭게 나눠보세요.
-                </p>
-              </div>
-              <span className="text-2xl font-bold text-secondary" aria-hidden="true">
-                →
+      <section aria-label="커뮤니티 규칙" className="grid gap-6 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">House rules</p>
+          <h2 className="mt-3 text-[26px] font-medium tracking-[-0.03em] text-primary">라운지 약속</h2>
+          <p className="mt-2 text-[13px] leading-6 text-secondary">
+            모든 글은 개인 의견이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.
+          </p>
+        </div>
+        <ol className="grid gap-3">
+          {RULES.map((r, i) => (
+            <li key={r.t} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
+              <span className="text-[13px] font-medium tabular-nums text-secondary">{i + 1}</span>
+              <span>
+                <span className="block text-[15px] font-medium text-primary">{r.t}</span>
+                <span className="mt-1 block text-[13px] leading-6 text-secondary">{r.d}</span>
               </span>
-            </div>
-          </Card>
-        </Link>
-
-        <Link href="/board/feedback" className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/35">
-          <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-semibold text-primary">건의/문의 게시판</h2>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  기능 요청, 버그 신고, 개선 사항을 남겨주세요.
-                </p>
-              </div>
-              <span className="text-2xl font-bold text-secondary" aria-hidden="true">
-                →
-              </span>
-            </div>
-          </Card>
-        </Link>
-
-        <Link href="/board/request" className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/35">
-          <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-semibold text-primary">종목 요청</h2>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  추가하고 싶은 종목을 요청하세요.
-                </p>
-                <p className="mt-3 text-xs font-bold text-secondary">{requests.length}건</p>
-              </div>
-              <span className="text-2xl font-bold text-secondary" aria-hidden="true">
-                →
-              </span>
-            </div>
-          </Card>
-        </Link>
-      </div>
-
-      <p className="text-center text-sm text-secondary">
-        추후 다양한 게시판이 개설될 예정입니다.
-      </p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </section>
   );
 }

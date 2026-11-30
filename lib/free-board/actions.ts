@@ -15,7 +15,11 @@ export async function getPosts(
     query = query.or(`title.ilike.%${keyword}%,content.ilike.%${keyword}%`);
   }
 
-  if (sort === "popular") {
+  if (sort === "comments") {
+    query = query
+      .order("comment_count", { ascending: false })
+      .order("created_at", { ascending: false });
+  } else if (sort === "popular") {
     query = query
       .order("like_count", { ascending: false })
       .order("comment_count", { ascending: false })
@@ -164,6 +168,26 @@ export async function getHotPosts(limit = 5): Promise<FreePost[]> {
     .order("comment_count", { ascending: false })
     .limit(limit);
 
+  if (error) throw error;
+  return data || [];
+}
+
+/**
+ * 특정 종목을 `$태그`로 언급한 글 (종목 페이지 하단 "커뮤니티 이야기"용).
+ * 태그는 본문 텍스트에 있으므로 DB 변경 없이 ilike로 찾는다.
+ */
+export async function getPostsByTags(tags: string[], limit = 5): Promise<FreePost[]> {
+  if (tags.length === 0) return [];
+  const supabase = createClient();
+  // PostgREST or() 문법: 값에 쉼표·괄호가 없도록 태그는 [A-Za-z0-9.$가-힣&-]만 쓴다
+  const safe = tags.map((t) => t.replace(/[^A-Za-z0-9.$가-힣&-]/g, "")).filter(Boolean);
+  const filter = safe.flatMap((t) => [`content.ilike.%${t}%`, `title.ilike.%${t}%`]).join(",");
+  const { data, error } = await supabase
+    .from("free_posts")
+    .select("*")
+    .or(filter)
+    .order("created_at", { ascending: false })
+    .limit(limit);
   if (error) throw error;
   return data || [];
 }
