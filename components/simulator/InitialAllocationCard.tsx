@@ -49,7 +49,7 @@ export function InitialAllocationCard({
     <Card rounded="2xl" padding="lg">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-[22px] font-bold text-primary">
+          <h2 className="text-[22px] font-semibold text-primary">
             초기 투자금 배분
           </h2>
           <p className="mt-1 text-sm text-secondary">
@@ -60,7 +60,7 @@ export function InitialAllocationCard({
           <button
             type="button"
             onClick={onDistribute}
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-brand transition hover:bg-brand-bg"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-border-strong px-4 text-[13px] font-medium text-primary transition hover:bg-card-subtle"
           >
             균등 분배
           </button>
@@ -77,7 +77,7 @@ export function InitialAllocationCard({
           checked={customInitialAlloc}
           disabled={!canCustomize}
           onChange={(event) => onToggle(event.target.checked)}
-          className="h-4 w-4 rounded border-border accent-brand"
+          className="h-4 w-4 rounded border-border accent-[#F4F4F5] [html.light_&]:accent-black"
         />
         <span className="text-sm font-bold text-primary">
           종목별 초기 투자금 직접 설정
@@ -85,7 +85,7 @@ export function InitialAllocationCard({
       </label>
 
       {customInitialAlloc ? (
-        <div className="mt-4 grid gap-3 border-l-2 border-brand/30 pl-4">
+        <div className="mt-4 grid gap-3 border-l border-border-strong pl-4">
           {selectedTickers.map((item) => {
             const amount = initialAllocations[item.ticker] ?? 0;
             const percent =
@@ -126,7 +126,7 @@ export function InitialAllocationCard({
           <div
             className={`flex flex-col gap-2 rounded-xl border border-border bg-card p-4 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${
               isBalanced
-                ? "text-brand"
+                ? "text-secondary"
                 : remaining > 0
                   ? "text-yellow-500"
                   : "text-up"

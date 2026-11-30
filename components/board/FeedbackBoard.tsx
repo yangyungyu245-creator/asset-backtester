@@ -51,7 +51,7 @@ export function FeedbackBoard() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-secondary">FIRE LIFE 게시판</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-normal text-primary sm:text-[40px]">
+          <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
             건의/문의 게시판
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
@@ -71,7 +71,7 @@ export function FeedbackBoard() {
             onClick={() => setFilter(item.value)}
             className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${
               filter === item.value
-                ? "border-brand bg-brand text-white"
+                ? "border-transparent bg-primary text-page"
                 : "border-border bg-card text-secondary hover:bg-card-subtle hover:text-primary"
             }`}
           >
@@ -119,7 +119,7 @@ export function FeedbackBoard() {
                     </span>
                   ) : null}
                 </div>
-                <h2 className="mt-3 break-words text-lg font-bold text-primary">
+                <h2 className="mt-3 break-words text-lg font-semibold text-primary">
                   {post.title}
                 </h2>
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-secondary">

@@ -40,14 +40,15 @@ export function ResultHeader({
   return (
     <header className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-3xl font-bold tracking-normal text-primary sm:text-[40px]">
-          고급 백테스트 결과
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Backtest result</p>
+        <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary sm:text-[44px]">
+          백테스트 결과
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-secondary">
+        <p className="mt-3 max-w-3xl text-[14px] leading-6 text-secondary">
           {summary}
         </p>
         {options.inflationAdjusted ? (
-          <p className="mt-2 text-xs font-bold text-brand">
+          <p className="mt-2 text-[12px] text-secondary">
             실질가치 표시 중: 시작 시점 기준, 연 2% 인플레이션을 가정해 환산했습니다.
           </p>
         ) : null}
@@ -58,7 +59,7 @@ export function ResultHeader({
         </div>
       </div>
       <Button asChild href="/advanced/dates" variant="outline" className="w-full shrink-0 sm:w-auto">
-        다른 시나리오
+        새 시나리오
       </Button>
     </header>
   );

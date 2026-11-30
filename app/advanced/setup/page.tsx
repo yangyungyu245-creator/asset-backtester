@@ -25,6 +25,7 @@ import {
   validateContributionPeriods,
 } from "@/lib/utils/validation";
 import { useSimulationStore } from "@/store/useSimulationStore";
+import { useStoreHydrated } from "@/hooks/useStoreHydrated";
 
 function holdingsToWeights(holdings: PortfolioHolding[]) {
   const totalCost = holdings.reduce(
@@ -98,8 +99,10 @@ export default function AdvancedSetupPage() {
   const [selectedPortfolioId, setSelectedPortfolioId] = useState("");
   const [portfolioMessage, setPortfolioMessage] = useState<string | null>(null);
   const [loadingPortfolio, setLoadingPortfolio] = useState(false);
+  const hydrated = useStoreHydrated();
 
   useEffect(() => {
+    if (!hydrated) return;
     const params = new URLSearchParams(window.location.search);
     const assetSymbol = params.get("asset")?.trim().toUpperCase() ?? "";
     const queryPortfolio = params.get("portfolio")?.trim() ?? "";
@@ -134,7 +137,7 @@ export default function AdvancedSetupPage() {
     }
 
     loadTickerIndex().then(setTickers).catch(() => setTickers([]));
-  }, [endDate, router, selectedTickers.length, startDate]);
+  }, [endDate, hydrated, router, selectedTickers.length, startDate]);
 
   useEffect(() => {
     if (!isAuthConfigured()) return;
@@ -253,17 +256,18 @@ export default function AdvancedSetupPage() {
     <section className="py-4 sm:py-8">
       <AdvancedStepper currentStep={3} />
       <div>
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
-          투자 금액과 비중
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Step 3 · Amount &amp; weight</p>
+        <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary sm:text-[44px]">
+          얼마씩, 어떤 비중으로?
         </h1>
-        <p className="mt-3 text-base leading-7 text-secondary">
-          선택한 종목 {selectedTickers.length}개
+        <p className="mt-3 text-[15px] leading-7 text-secondary">
+          고른 종목 {selectedTickers.length}개에 처음 넣을 돈과 매달 넣을 돈, 종목별 비중을 정해주세요.
         </p>
       </div>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {portfolioMessage ? (
-          <p className="text-sm font-bold text-brand">{portfolioMessage}</p>
+          <p className="text-[13px] text-secondary">{portfolioMessage}</p>
         ) : (
           <span />
         )}
@@ -333,7 +337,7 @@ export default function AdvancedSetupPage() {
         <Card rounded="2xl" padding="lg">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-[22px] font-bold text-primary">
+              <h2 className="text-[22px] font-semibold text-primary">
                 포트폴리오 저장
               </h2>
               <p className="mt-1 text-sm text-secondary">
@@ -352,11 +356,11 @@ export default function AdvancedSetupPage() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
-        <Button asChild href="/advanced/tickers" variant="outline">
-          이전
+        <Button asChild href="/advanced/tickers" variant="ghost" size="lg">
+          ← 이전
         </Button>
-        <Button type="button" disabled={!canSubmit} onClick={handleSubmit}>
-          결과 보기
+        <Button type="button" size="lg" disabled={!canSubmit} onClick={handleSubmit}>
+          백테스트 실행 →
         </Button>
       </div>
       {customInitialAlloc && !initialAllocationValid ? (
@@ -369,7 +373,7 @@ export default function AdvancedSetupPage() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-bold text-primary">
+              <h2 className="text-xl font-semibold text-primary">
                 포트폴리오에서 불러오기
               </h2>
               <button
@@ -398,7 +402,7 @@ export default function AdvancedSetupPage() {
                       name="portfolio"
                       checked={selectedPortfolioId === portfolio.id}
                       onChange={() => setSelectedPortfolioId(portfolio.id)}
-                      className="mt-1 accent-brand"
+                      className="mt-1 accent-[#F4F4F5] [html.light_&]:accent-black"
                     />
                     <span>
                       <span className="block font-bold text-primary">

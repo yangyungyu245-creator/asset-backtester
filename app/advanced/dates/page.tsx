@@ -72,14 +72,12 @@ export default function AdvancedDatesPage() {
     <section className="min-w-0 overflow-hidden py-4 sm:py-8">
       <AdvancedStepper currentStep={1} />
       <div>
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
-          시뮬레이션 기간
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Step 1 · Period</p>
+        <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary sm:text-[44px]">
+          언제부터 투자했다면?
         </h1>
-        <p className="mt-3 text-base leading-7 text-secondary">
-          투자 시작일과 종료일을 정해주세요.
-        </p>
-        <p className="mt-1 text-sm leading-6 text-brand">
-          과거 백테스트는 물론, 원한다면 미래 시점까지 확장한 시뮬레이션도 사용할 수 있습니다.
+        <p className="mt-3 max-w-2xl text-[15px] leading-7 text-secondary">
+          시작일과 종료일을 정해주세요. 종료일을 미래로 잡으면 오늘 이후는 추정치로 이어서 계산합니다.
         </p>
       </div>
 
@@ -93,7 +91,7 @@ export default function AdvancedDatesPage() {
       ) : null}
 
       <form
-        className="mt-6 grid min-w-0 gap-5 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5"
+        className="mt-8 grid min-w-0 gap-6 overflow-hidden rounded-[24px] border border-border bg-card p-5 shadow-subtle sm:p-7"
         onSubmit={(event) => {
           event.preventDefault();
           if (assetSymbol) {
@@ -113,17 +111,44 @@ export default function AdvancedDatesPage() {
           }
         }}
       >
-        <div className="flex min-w-0 flex-col gap-3 overflow-hidden md:flex-row md:gap-4">
-          <label className="block min-w-0 text-sm font-bold text-primary">
+        <div>
+          <p className="text-[13px] font-medium text-secondary">빠른 선택</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {[1, 3, 5, 10, 20].map((y) => {
+              const d = new Date(`${today}T00:00:00Z`);
+              d.setUTCFullYear(d.getUTCFullYear() - y);
+              const start = d.toISOString().slice(0, 10);
+              const active = startDate === start && endDate === today;
+              return (
+                <button
+                  key={y}
+                  type="button"
+                  onClick={() => {
+                    setStartDate(start);
+                    setEndDate(today);
+                  }}
+                  className={`h-9 rounded-full px-4 text-[13px] font-medium transition ${
+                    active ? "bg-primary text-page" : "bg-card-subtle text-secondary hover:text-primary"
+                  }`}
+                >
+                  최근 {y}년
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid min-w-0 gap-4 md:grid-cols-2">
+          <label className="block min-w-0 text-[13px] font-medium text-secondary">
             시작 날짜
             <input
               type="date"
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
-              className="mt-2 h-11 w-full min-w-0 rounded-md border border-border bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
+              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-border-strong focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
             />
           </label>
-          <label className="block min-w-0 text-sm font-bold text-primary">
+          <label className="block min-w-0 text-[13px] font-medium text-secondary">
             종료 날짜
             <input
               type="date"
@@ -135,13 +160,13 @@ export default function AdvancedDatesPage() {
                   updateOptions({ futureMode: false });
                 }
               }}
-              className="mt-2 h-11 w-full min-w-0 rounded-md border border-border bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
+              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-border-strong focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
             />
           </label>
         </div>
 
         {isEndDateInFuture ? (
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-down-bg p-4">
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card-subtle p-4">
             <input
               type="checkbox"
               checked={options.futureMode}
@@ -164,11 +189,11 @@ export default function AdvancedDatesPage() {
           </label>
         ) : null}
 
-        <div className="rounded-xl bg-card-subtle p-4 text-sm">
-          <p className="font-bold text-primary">
-            총 {years}년 {months}개월
+        <div className="flex flex-col gap-1 border-t border-border pt-5 text-sm sm:flex-row sm:items-baseline sm:justify-between">
+          <p className="text-[22px] font-medium tabular-nums tracking-[-0.02em] text-primary">
+            {years}년 {months > 0 ? `${months}개월` : ""}
           </p>
-          <p className="mt-2 text-secondary">
+          <p className="text-[13px] text-secondary">
             시작 날짜에 상장되지 않은 종목은 다음 단계에서 자동으로 비활성화합니다.
           </p>
         </div>
@@ -176,11 +201,11 @@ export default function AdvancedDatesPage() {
         {!validation.valid ? (
           <p className="text-sm text-up">{validation.error}</p>
         ) : null}
-        {warning ? <p className="text-sm text-brand">{warning}</p> : null}
+        {warning ? <p className="text-[13px] text-secondary">※ {warning}</p> : null}
 
         <div className="flex min-w-0 justify-end">
-          <Button type="submit" disabled={!validation.valid} className="w-full sm:w-auto">
-            다음
+          <Button type="submit" size="lg" disabled={!validation.valid} className="w-full sm:w-auto">
+            종목 고르기 →
           </Button>
         </div>
       </form>

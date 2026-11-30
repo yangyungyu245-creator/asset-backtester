@@ -1,84 +1,163 @@
 import Link from "next/link";
-import { MarketIndicesWidget, MarketPulseLine } from "@/components/market/MarketIndicesWidget";
+import type { ReactNode } from "react";
+import { Hero } from "@/components/home/Hero";
+import { MarketIndicesWidget } from "@/components/market/MarketIndicesWidget";
 import NewsFeed from "@/components/news/NewsFeed";
 import PortfolioDashboard from "@/components/portfolio/PortfolioDashboard";
+import { FEATURED_PAIRS, HUBS } from "@/lib/seo/catalog";
+import { allTickers, getTicker, hubHref, pairSlug, pct, shortName } from "@/lib/seo/data";
 
-const categories = [
+const services = [
   {
-    icon: "📊",
+    no: "01",
     title: "간단 백테스트",
-    desc: "복리 시뮬레이션",
+    desc: "초기 금액, 월 적립액, 기대 수익률만으로 복리 결과를 바로 계산합니다.",
     href: "/simple",
   },
   {
-    icon: "📈",
+    no: "02",
     title: "고급 백테스트",
-    desc: "실제 시장 데이터",
+    desc: "실제 종목과 비중, 기간을 골라 과거 시장 데이터로 포트폴리오를 돌려봅니다.",
     href: "/advanced/dates",
   },
   {
-    icon: "🔍",
+    no: "03",
     title: "종목 검색",
-    desc: "종목 정보 + 시뮬레이션",
+    desc: "시세와 차트, 기본 정보를 확인하고 그 자리에서 시뮬레이션으로 넘어갑니다.",
     href: "/search",
+  },
+  {
+    no: "04",
+    title: "수익률 순위",
+    desc: "주식·ETF·코인의 1·3·5·10년 성적표를 같은 기준으로 비교합니다.",
+    href: "/stocks",
   },
 ];
 
-function CategoryCard({
-  icon,
-  title,
-  desc,
-  href,
-}: {
-  icon: string;
-  title: string;
-  desc: string;
-  href: string;
-}) {
+const POPULAR = ["SPY", "QQQ", "SCHD", "NVDA", "TSLA", "005930.KS", "000660.KS", "BTC-USD"];
+
+function SectionHead({ eyebrow, title, action }: { eyebrow: string; title: ReactNode; action?: ReactNode }) {
   return (
-    <Link
-      href={href}
-      className="group flex min-h-[150px] flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-subtle transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 sm:min-h-[178px] sm:p-6"
-    >
-      <span className="text-3xl leading-none" aria-hidden="true">
-        {icon}
-      </span>
-      <span>
-        <span className="block text-lg font-bold text-primary">{title}</span>
-        <span className="mt-1 block text-sm text-secondary">{desc}</span>
-      </span>
-    </Link>
+    <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
+      <div>
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">{eyebrow}</p>
+        <h2 className="mt-3 text-[26px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[32px]">{title}</h2>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function Services() {
+  return (
+    <section aria-label="서비스">
+      <SectionHead eyebrow="What you can do" title="필요한 만큼만, 바로 계산합니다" />
+      <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => (
+          <Link
+            key={s.href}
+            href={s.href}
+            className="group relative flex min-h-[150px] flex-col justify-between gap-6 bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[240px] sm:p-7"
+          >
+            <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{s.no}</span>
+            <div>
+              <h3 className="text-[20px] font-medium text-primary">{s.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-secondary">{s.desc}</p>
+            </div>
+            <span
+              aria-hidden
+              className="absolute right-6 top-6 text-lg text-secondary transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            >
+              ↗
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PopularReturns() {
+  const items = POPULAR.map((t) => getTicker(t)).filter((t): t is NonNullable<typeof t> => Boolean(t));
+  return (
+    <section aria-label="많이 찾는 수익률">
+      <SectionHead
+        eyebrow="If you bought 10 years ago"
+        title={
+          <>
+            10년 전에 샀다면, <span className="text-secondary">지금은?</span>
+          </>
+        }
+        action={
+          <Link href="/stocks" className="shrink-0 text-sm text-secondary transition hover:text-primary">
+            전체 {allTickers().length}개 →
+          </Link>
+        }
+      />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {items.map((t) => {
+          const p = t.periods[10] ? 10 : t.periods[5] ? 5 : null;
+          const m = p ? t.periods[p] : null;
+          return (
+            <Link
+              key={t.ticker}
+              href={`/stocks/${t.slug}`}
+              className="group rounded-[20px] border border-border bg-card p-5 transition duration-300 hover:-translate-y-0.5 hover:border-border-strong"
+            >
+              <p className="text-[14px] text-secondary transition group-hover:text-primary">{shortName(t)}</p>
+              {m ? (
+                <p className={`mt-3 text-[26px] font-semibold tabular-nums leading-none sm:text-[30px] ${m.total >= 0 ? "text-up" : "text-down"}`}>
+                  {pct(m.total, 0)}
+                </p>
+              ) : null}
+              <p className="mt-2 text-[12px] text-secondary">{p}년 · 배당 재투자</p>
+            </Link>
+          );
+        })}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {FEATURED_PAIRS.slice(0, 6).map(([a, b]) => {
+          const x = getTicker(a);
+          const y = getTicker(b);
+          if (!x || !y) return null;
+          return (
+            <Link
+              key={`${a}-${b}`}
+              href={`/compare/${pairSlug(a, b)}`}
+              className="rounded-full border border-border px-3.5 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary"
+            >
+              {shortName(x)} vs {shortName(y)}
+            </Link>
+          );
+        })}
+        {HUBS.slice(0, 4).map((h) => (
+          <Link
+            key={hubHref(h)}
+            href={hubHref(h)}
+            className="rounded-full border border-border px-3.5 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary"
+          >
+            {h.title} 순위
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
 export default function HomePage() {
   return (
-    <div className="grid gap-8 py-4 sm:gap-10 sm:py-8">
-      <section className="grid gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h1 className="text-3xl font-bold leading-tight text-primary sm:text-[40px]">
-            FIRE LIFE <span aria-hidden="true">🔥</span>
-          </h1>
-          <MarketPulseLine />
-        </div>
-        <p className="text-base text-secondary">
-          자기 자산의 미래를 설계하는 툴
-        </p>
-      </section>
-
+    <div className="grid gap-24 pb-10 sm:gap-32">
+      <Hero />
       <PortfolioDashboard />
-
-      <section aria-label="백테스트 시작">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-          {categories.map((category) => (
-            <CategoryCard key={category.href} {...category} />
-          ))}
+      <Services />
+      <PopularReturns />
+      <section aria-label="시장">
+        <SectionHead eyebrow="Market today" title="오늘의 시장과 뉴스" />
+        <div className="grid gap-5">
+          <MarketIndicesWidget />
+          <NewsFeed />
         </div>
       </section>
-
-      <MarketIndicesWidget />
-
-      <NewsFeed />
     </div>
   );
 }

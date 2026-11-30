@@ -8,6 +8,7 @@ import { TickerSearch } from "@/components/simulator/TickerSearch";
 import { Button } from "@/components/ui/Button";
 import { loadTickerIndex, type TickerMeta } from "@/lib/data/tickerIndex";
 import { useSimulationStore } from "@/store/useSimulationStore";
+import { useStoreHydrated } from "@/hooks/useStoreHydrated";
 
 export default function AdvancedTickersPage() {
   const router = useRouter();
@@ -21,8 +22,10 @@ export default function AdvancedTickersPage() {
   const [tickers, setTickers] = useState<TickerMeta[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const hydrated = useStoreHydrated();
 
   useEffect(() => {
+    if (!hydrated) return;
     if (!startDate) {
       router.replace("/advanced/dates");
       return;
@@ -38,7 +41,7 @@ export default function AdvancedTickersPage() {
         );
       })
       .finally(() => setLoading(false));
-  }, [router, startDate]);
+  }, [hydrated, router, startDate]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -63,26 +66,24 @@ export default function AdvancedTickersPage() {
       <AdvancedStepper currentStep={2} />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
-            종목 선택
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Step 2 · Assets</p>
+          <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary sm:text-[44px]">
+            무엇에 투자할까요?
           </h1>
-          <p className="mt-3 text-base leading-7 text-secondary">
-            시작일 이전에 상장된 종목만 선택할 수 있습니다.
+          <p className="mt-3 text-[15px] leading-7 text-secondary">
+            시작일({startDate}) 이전에 상장된 종목만 고를 수 있어요.
           </p>
           {assetSymbol ? (
             <p className="mt-2 text-sm font-bold text-brand">
               {assetSymbol}이 자동으로 추가되었습니다.
             </p>
           ) : null}
-          <p className="mt-2 text-sm font-bold text-primary">
-            시작일: {startDate}
-          </p>
         </div>
         <Link
           href="/advanced/dates"
-          className="text-sm font-bold text-brand transition hover:text-brand-dark"
+          className="shrink-0 rounded-full border border-border-strong px-4 py-2 text-[13px] font-medium text-primary transition hover:bg-card-subtle"
         >
-          시작일 변경
+          기간 바꾸기
         </Link>
       </div>
 
@@ -107,15 +108,16 @@ export default function AdvancedTickersPage() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
-        <Button asChild href="/advanced/dates" variant="outline">
-          이전
+        <Button asChild href="/advanced/dates" variant="ghost" size="lg">
+          ← 이전
         </Button>
         <Button
           type="button"
+          size="lg"
           disabled={selectedTickers.length < 1}
           onClick={() => router.push("/advanced/setup")}
         >
-          다음
+          금액·비중 정하기 →
         </Button>
       </div>
     </section>

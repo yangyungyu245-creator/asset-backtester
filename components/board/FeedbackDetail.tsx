@@ -117,7 +117,7 @@ export function FeedbackDetail({ id }: { id: string }) {
               ) : null}
             </div>
 
-            <h1 className="mt-4 break-words text-2xl font-bold leading-tight text-primary sm:text-3xl">
+            <h1 className="mt-4 break-words text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-3xl">
               {summary.title}
             </h1>
             <time className="mt-3 block text-sm font-semibold text-secondary">
@@ -131,7 +131,7 @@ export function FeedbackDetail({ id }: { id: string }) {
             {summary.admin_reply ? (
               <section className="mt-6 rounded-xl bg-card-subtle p-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-primary">관리자 답변</h2>
+                  <h2 className="text-sm font-semibold text-primary">관리자 답변</h2>
                   <time className="text-xs font-semibold text-secondary">
                     {formatDate(summary.admin_reply_at)}
                   </time>
@@ -181,7 +181,7 @@ export function FeedbackDetail({ id }: { id: string }) {
           ) : null}
         </div>
 
-        <h1 className="mt-4 break-words text-2xl font-bold leading-tight text-primary sm:text-3xl">
+        <h1 className="mt-4 break-words text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-3xl">
           {post.title}
         </h1>
         <time className="mt-3 block text-sm font-semibold text-secondary">
@@ -195,7 +195,7 @@ export function FeedbackDetail({ id }: { id: string }) {
         {post.admin_reply ? (
           <section className="mt-6 rounded-xl bg-card-subtle p-4">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm font-bold text-primary">관리자 답변</h2>
+              <h2 className="text-sm font-semibold text-primary">관리자 답변</h2>
               <time className="text-xs font-semibold text-secondary">
                 {formatDate(post.admin_reply_at)}
               </time>

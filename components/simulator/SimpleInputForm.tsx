@@ -138,11 +138,7 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
         }
       }}
     >
-      <Card rounded="2xl" padding="lg" className="grid gap-5">
-        <div className="rounded-xl bg-card-subtle p-4 text-sm leading-6 text-secondary">
-          <p>지금부터 {totalYears}년 동안의 적립 시나리오를 시뮬레이션합니다.</p>
-          <p>각 구간별로 다른 적립액을 설정할 수 있습니다.</p>
-        </div>
+      <Card rounded="2xl" padding="lg" className="grid gap-7">
 
         <NumberInput
           id="initialAmount"
@@ -158,34 +154,34 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-primary">
-                적립 일정
+              <h2 className="text-[17px] font-medium text-primary">
+                적립 일정 <span className="ml-1 text-[13px] text-secondary tabular-nums">총 {totalYears}년</span>
               </h2>
-              <p className="mt-1 text-sm text-secondary">
-                예: 1년 100만 → 3년 150만 → 5년 200만
+              <p className="mt-1 text-[13px] text-secondary">
+                구간을 나누면 시기별로 다른 금액을 넣을 수 있어요. 예: 3년 50만 → 7년 100만
               </p>
             </div>
             <button
               type="button"
               onClick={addPeriod}
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-brand transition hover:bg-brand-bg"
+              className="inline-flex h-9 items-center justify-center rounded-full border border-border-strong px-4 text-[13px] font-medium text-primary transition hover:bg-card-subtle"
             >
               + 구간 추가
             </button>
           </div>
 
           <fieldset className="mt-4">
-            <legend className="text-sm font-bold text-primary">
+            <legend className="text-[13px] font-medium text-secondary">
               적립 주기
             </legend>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-card-subtle p-1">
               {contributionFrequencyOptions.map((option) => (
                 <label
                   key={option.value}
-                  className={`flex h-10 cursor-pointer items-center justify-center rounded-md border text-sm transition ${
+                  className={`flex h-9 cursor-pointer items-center justify-center rounded-full border text-[13px] font-medium transition ${
                     input.contributionFrequency === option.value
-                      ? "border-brand bg-brand text-white"
-                      : "border-border text-secondary hover:bg-card-subtle hover:text-primary"
+                      ? "border-transparent bg-primary text-page"
+                      : "border-transparent text-secondary hover:text-primary"
                   }`}
                 >
                   <input
@@ -206,7 +202,7 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
             {input.contributionSchedule.map((period, index) => (
               <div
                 key={period.id}
-                className="grid gap-4 rounded-xl bg-card-subtle p-4 lg:grid-cols-[minmax(0,1fr)_minmax(13rem,0.8fr)_auto] lg:items-end"
+                className="grid gap-4 rounded-2xl border border-border p-4 lg:grid-cols-[minmax(0,1fr)_minmax(13rem,0.8fr)_auto] lg:items-end"
               >
                 <RangeWithNumber
                   id={`durationYears-${period.id}`}
@@ -236,7 +232,7 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
                   type="button"
                   onClick={() => removePeriod(period.id)}
                   disabled={input.contributionSchedule.length < 2}
-                  className="inline-flex h-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-secondary transition hover:bg-card disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-12 items-center justify-center rounded-full px-4 text-[13px] font-medium text-secondary transition hover:bg-card-subtle hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   삭제
                 </button>
@@ -264,17 +260,17 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
         />
 
         <fieldset>
-          <legend className="text-sm font-bold text-primary">
+          <legend className="text-[13px] font-medium text-secondary">
             복리 주기
           </legend>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-card-subtle p-1">
             {frequencyOptions.map((option) => (
               <label
                 key={option.value}
-                className={`flex h-10 cursor-pointer items-center justify-center rounded-md border text-sm transition ${
+                className={`flex h-9 cursor-pointer items-center justify-center rounded-full border text-[13px] font-medium transition ${
                   input.compoundFrequency === option.value
-                    ? "border-brand bg-brand text-white"
-                    : "border-border text-secondary hover:bg-card-subtle hover:text-primary"
+                    ? "border-transparent bg-primary text-page"
+                    : "border-transparent text-secondary hover:text-primary"
                 }`}
               >
                 <input
@@ -291,8 +287,8 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
           </div>
         </fieldset>
 
-        <Button type="submit" disabled={!validation.success} className="w-full">
-          계산하기
+        <Button type="submit" size="lg" disabled={!validation.success} className="w-full">
+          연도별 상세 결과 보기
         </Button>
       </Card>
     </form>

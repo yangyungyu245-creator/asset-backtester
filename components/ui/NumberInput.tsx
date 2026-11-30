@@ -54,15 +54,13 @@ export function NumberInput({
     <div className="min-w-0">
       <label
         htmlFor={id}
-        className="text-sm font-semibold text-primary"
+        className="text-[13px] font-medium text-secondary"
       >
         {label}
       </label>
       <div
-        className={`mt-2 flex h-11 items-center rounded-md border bg-card px-3 transition focus-within:ring-2 focus-within:ring-brand/30 ${
-          isInvalid
-            ? "border-up"
-            : "border-border"
+        className={`mt-2 flex h-12 items-center rounded-xl border bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card ${
+          isInvalid ? "border-up/60" : "border-transparent"
         }`}
       >
         <input
@@ -83,9 +81,9 @@ export function NumberInput({
             onChange(nextValue);
           }}
           step={step}
-          className="min-w-0 flex-1 bg-transparent text-sm text-primary outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[16px] font-medium tabular-nums text-primary outline-none focus-visible:outline-none"
         />
-        <span className="ml-2 text-sm text-secondary">
+        <span className="ml-2 text-[14px] text-secondary">
           {suffix}
         </span>
       </div>

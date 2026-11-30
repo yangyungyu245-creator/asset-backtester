@@ -259,7 +259,7 @@ export function FreeDetail({ id }: { id: string }) {
           ) : null}
         </div>
 
-        <h1 className="mt-4 break-words text-2xl font-bold leading-tight text-primary sm:text-3xl">
+        <h1 className="mt-4 break-words text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-3xl">
           {post.title}
         </h1>
 
@@ -296,7 +296,7 @@ export function FreeDetail({ id }: { id: string }) {
       </article>
 
       <section className="grid gap-4">
-        <h2 className="text-lg font-bold text-primary">댓글 {post.comment_count}개</h2>
+        <h2 className="text-lg font-semibold text-primary">댓글 {post.comment_count}개</h2>
 
         <div className="grid gap-3">
           {parentComments.length > 0 ? (

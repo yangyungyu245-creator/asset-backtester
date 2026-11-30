@@ -14,25 +14,30 @@ type AdvancedStepperProps = {
 
 export function AdvancedStepper({ currentStep }: AdvancedStepperProps) {
   return (
-    <nav aria-label="고급 모드 단계" className="mb-6">
-      <ol className="grid grid-cols-3 gap-2 overflow-x-auto rounded-2xl border border-border bg-card p-2 shadow-subtle">
+    <nav aria-label="고급 모드 단계" className="mb-8">
+      <ol className="grid grid-cols-3 gap-3">
         {steps.map((step) => {
           const isCurrent = step.number === currentStep;
           const isPast = step.number < currentStep;
 
           return (
             <li key={step.href}>
-              <Link
-                href={step.href}
-                className={`flex h-11 min-w-24 items-center justify-center rounded-lg text-sm font-bold transition ${
-                  isCurrent
-                    ? "bg-brand text-white"
-                    : isPast
-                      ? "text-primary hover:bg-card-subtle"
-                      : "text-secondary hover:bg-card-subtle hover:text-primary"
-                }`}
-              >
-                {step.number}. {step.label}
+              <Link href={step.href} className="group block" aria-current={isCurrent ? "step" : undefined}>
+                <span
+                  className={`block h-[3px] rounded-full transition ${
+                    isCurrent ? "bg-primary" : isPast ? "bg-secondary" : "bg-border-strong"
+                  }`}
+                />
+                <span className="mt-3 flex items-baseline gap-2">
+                  <span className="text-[11px] font-medium tabular-nums tracking-[0.2em] text-secondary">0{step.number}</span>
+                  <span
+                    className={`text-[14px] font-medium transition ${
+                      isCurrent ? "text-primary" : "text-secondary group-hover:text-primary"
+                    }`}
+                  >
+                    {step.label}
+                  </span>
+                </span>
               </Link>
             </li>
           );

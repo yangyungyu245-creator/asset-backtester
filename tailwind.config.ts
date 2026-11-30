@@ -11,8 +11,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          "-apple-system",
+          "Pretendard Variable",
           "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
           "Apple SD Gothic Neo",
           "Noto Sans KR",
           "sans-serif",
@@ -24,6 +26,7 @@ const config: Config = {
         card: "var(--bg-card)",
         "card-subtle": "var(--bg-card-subtle)",
         border: "var(--border)",
+        "border-strong": "var(--border-strong)",
         primary: "var(--text-primary)",
         secondary: "var(--text-secondary)",
         surface: {

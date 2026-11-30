@@ -49,7 +49,7 @@ export default function AdvancedResultPage() {
     return (
       <section className="mx-auto grid max-w-xl gap-5 py-16 text-center">
         <div>
-          <h1 className="text-2xl font-semibold text-neutral-950 dark:text-neutral-50">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
             시뮬레이션 중 문제가 발생했습니다
           </h1>
           <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -72,7 +72,7 @@ export default function AdvancedResultPage() {
     return (
       <section className="mx-auto grid max-w-xl gap-5 py-16 text-center">
         <div>
-          <h1 className="text-2xl font-semibold text-neutral-950 dark:text-neutral-50">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
             결과가 없습니다
           </h1>
           <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -160,7 +160,7 @@ export default function AdvancedResultPage() {
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-primary">
+              <h2 className="text-base font-semibold text-primary">
                 초기 투자금 종목별 배분
               </h2>
               <p className="mt-1 text-sm text-secondary">

@@ -38,7 +38,7 @@ export function RangeWithNumber({
       {label ? (
         <label
           htmlFor={`${id}-range`}
-          className="text-sm font-semibold text-primary"
+          className="text-[13px] font-medium text-secondary"
         >
           {label}
         </label>
@@ -52,9 +52,9 @@ export function RangeWithNumber({
           step={step}
           value={value}
           onChange={(event) => update(Number(event.target.value))}
-          className="min-w-0 accent-brand"
+          className="range-premium min-w-0"
         />
-        <label className="flex h-11 min-w-0 items-center rounded-md border border-border bg-card px-3 focus-within:ring-2 focus-within:ring-brand/30">
+        <label className="flex h-12 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
           <input
             id={id}
             type="number"
@@ -63,7 +63,7 @@ export function RangeWithNumber({
             step={step}
             value={value}
             onChange={(event) => update(Number(event.target.value))}
-            className="min-w-0 flex-1 bg-transparent text-right text-sm text-primary outline-none"
+            className="min-w-0 flex-1 bg-transparent text-right text-[16px] font-medium tabular-nums text-primary outline-none focus-visible:outline-none"
           />
           {unit ? (
             <span className="ml-2 shrink-0 text-sm text-secondary">

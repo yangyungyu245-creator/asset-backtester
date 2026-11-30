@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AdPlaceholder } from "@/components/simulator/AdPlaceholder";
+import { ANALYZING_MS, AnalyzingScreen } from "@/components/simulator/AnalyzingScreen";
 import { simulateAdvancedWithBenchmark } from "@/lib/simulation/advanced";
 import { useSimulationStore } from "@/store/useSimulationStore";
+import { useStoreHydrated } from "@/hooks/useStoreHydrated";
 
 function delay(ms: number) {
   return new Promise((resolve) => {
@@ -28,8 +29,8 @@ export default function AdvancedLoadingPage() {
     setSimulationResult,
     setSimulationError,
   } = useSimulationStore();
-  const [countdown, setCountdown] = useState(5);
-  const [isSimulating, setIsSimulating] = useState(true);
+  const [isSlow, setIsSlow] = useState(false);
+  const hydrated = useStoreHydrated();
 
   const input = useMemo(() => {
     const amountTotal = selectedTickers.reduce(
@@ -82,21 +83,21 @@ export default function AdvancedLoadingPage() {
   );
 
   useEffect(() => {
+    if (!hydrated) return undefined;
     if (!startDate || !endDate || selectedTickers.length === 0) {
       router.replace("/advanced/setup");
       return;
     }
 
     let cancelled = false;
-    const timer = window.setInterval(() => {
-      setCountdown((current) => Math.max(0, current - 1));
-    }, 1000);
+    // 정해진 대기 시간이 지나도 계산이 안 끝나면 안내 문구를 바꾼다.
+    const timer = window.setTimeout(() => setIsSlow(true), ANALYZING_MS + 400);
 
     async function runSimulation() {
       try {
         const [result] = await Promise.all([
           simulateAdvancedWithBenchmark(input),
-          delay(5000),
+          delay(ANALYZING_MS),
         ]);
         if (cancelled) {
           return;
@@ -114,10 +115,6 @@ export default function AdvancedLoadingPage() {
           error instanceof Error ? error.message : "시뮬레이션에 실패했습니다.",
         );
         router.replace("/advanced/result");
-      } finally {
-        if (!cancelled) {
-          setIsSimulating(false);
-        }
       }
     }
 
@@ -125,10 +122,11 @@ export default function AdvancedLoadingPage() {
 
     return () => {
       cancelled = true;
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
     };
   }, [
     endDate,
+    hydrated,
     input,
     router,
     selectedTickers.length,
@@ -137,22 +135,5 @@ export default function AdvancedLoadingPage() {
     startDate,
   ]);
 
-  return (
-    <section className="mx-auto grid max-w-2xl gap-6 py-10 text-center">
-      <div>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          결과 분석 중
-        </p>
-        <h1 className="mt-3 text-5xl font-semibold text-neutral-950 dark:text-neutral-50">
-          {countdown}
-        </h1>
-      </div>
-      <AdPlaceholder />
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">
-        {countdown === 0 && isSimulating
-          ? "계산이 조금 더 걸리고 있습니다."
-          : "잠시 후 결과 화면으로 이동합니다."}
-      </p>
-    </section>
-  );
+  return <AnalyzingScreen slow={isSlow} />;
 }

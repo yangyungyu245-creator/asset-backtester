@@ -57,7 +57,7 @@ export function FreeWriteForm() {
     <section className="mx-auto grid max-w-3xl gap-6 py-4 sm:py-8">
       <div>
         <p className="text-sm font-semibold text-secondary">자유게시판</p>
-        <h1 className="mt-3 text-3xl font-bold text-primary">글쓰기</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-primary">글쓰기</h1>
       </div>
 
       <Card rounded="xl" padding="lg">

@@ -41,7 +41,7 @@ export function LoginContent() {
   return (
     <main className="mx-auto grid max-w-md gap-6 py-10">
       <div>
-        <h1 className="text-3xl font-bold text-primary">로그인</h1>
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary">로그인</h1>
         <p className="mt-3 text-sm leading-6 text-secondary">
           관심종목과 시뮬레이션 설정을 저장하세요.
         </p>

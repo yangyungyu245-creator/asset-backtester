@@ -29,7 +29,7 @@ export function TickerPerformanceTable({ rows }: TickerPerformanceTableProps) {
   return (
     <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
       <div>
-        <h2 className="text-[22px] font-bold text-primary">
+        <h2 className="text-[22px] font-semibold text-primary">
           종목별 최종 성과
         </h2>
         <p className="mt-1 text-sm text-secondary">
@@ -62,12 +62,12 @@ export function TickerPerformanceTable({ rows }: TickerPerformanceTableProps) {
                     <div className="min-w-0">
                       <Link
                         href={`/asset/${encodeURIComponent(row.ticker)}`}
-                        className="font-mono font-bold text-primary underline-offset-4 hover:text-brand hover:underline"
+                        className="block max-w-52 truncate text-[14px] font-medium text-primary transition hover:opacity-70"
                       >
-                        {row.ticker}
+                        {row.name_ko || row.name || row.ticker}
                       </Link>
-                      <div className="mt-1 max-w-52 truncate text-xs text-secondary">
-                        {row.name_ko || row.name || "데이터 준비 중"}
+                      <div className="mt-0.5 text-[12px] tabular-nums text-secondary">
+                        {row.ticker}
                       </div>
                     </div>
                   </div>
@@ -75,7 +75,7 @@ export function TickerPerformanceTable({ rows }: TickerPerformanceTableProps) {
                 <td className="px-4 py-3 text-right text-secondary">
                   {formatCompactKRW(row.contributions)}
                 </td>
-                <td className="px-4 py-3 text-right font-bold text-primary">
+                <td className="px-4 py-3 text-right font-semibold tabular-nums text-primary">
                   {formatCompactKRW(row.finalValue)}
                 </td>
                 <td
