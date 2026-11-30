@@ -14,19 +14,21 @@ import {
   simulateSimple,
 } from "@/lib/simulation/simple";
 import { formatKRW } from "@/lib/utils/format";
+import { LivePreview } from "@/components/simulator/LivePreview";
 
 type Phase = "input" | "loading" | "result";
 
+// 빈 화면 대신 바로 의미 있는 숫자가 보이도록 흔한 시나리오로 시작한다.
 const defaultInput: SimpleSimulationInput = {
-  initialAmount: 0,
-  annualRatePercent: 0,
+  initialAmount: 10_000_000,
+  annualRatePercent: 7,
   compoundFrequency: "monthly",
   contributionFrequency: "monthly",
   contributionSchedule: [
     {
       id: "default-period",
       durationYears: 10,
-      monthlyAmount: 0,
+      monthlyAmount: 500_000,
     },
   ],
 };
@@ -79,15 +81,16 @@ export default function SimplePage() {
       <div>
         <Link
           href="/"
-          className="text-sm font-semibold text-secondary transition hover:text-brand"
+          className="text-[13px] font-medium text-secondary transition hover:text-primary"
         >
-          ← 모드 선택으로
+          ← 홈으로
         </Link>
-        <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
+        <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Compound calculator</p>
+        <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary sm:text-[44px]">
           간단 백테스트
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
-          복리 시뮬레이션으로 미래 자산을 빠르게 계산합니다.
+        <p className="mt-3 max-w-2xl text-[15px] leading-7 text-secondary">
+          금액과 수익률만 정하면 복리로 불어나는 자산을 바로 보여드립니다. 값을 바꾸면 오른쪽 결과가 즉시 바뀝니다.
         </p>
       </div>
 
@@ -111,11 +114,14 @@ export default function SimplePage() {
       ) : null}
 
       {phase === "input" ? (
-        <SimpleInputForm
-          input={input}
-          onChange={setInput}
-          onSubmit={() => setPhase("loading")}
-        />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <SimpleInputForm
+            input={input}
+            onChange={setInput}
+            onSubmit={() => setPhase("loading")}
+          />
+          <LivePreview result={result} years={input.contributionSchedule.reduce((sum, item) => sum + item.durationYears, 0)} />
+        </div>
       ) : (
         <div className="grid gap-6">
           <Card rounded="2xl" padding="lg">

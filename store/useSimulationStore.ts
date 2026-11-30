@@ -152,10 +152,11 @@ function createDefaultState(): SimulationState {
     endDate,
     selectedTickers: [],
     allocationMode: "percent",
-    initialAmount: 0,
+    // 처음 온 사람도 바로 의미 있는 결과를 보도록 흔한 시나리오로 시작
+    initialAmount: 10_000_000,
     customInitialAlloc: false,
     initialAllocations: {},
-    contributionSchedule: [createPeriod(startDate, endDate)],
+    contributionSchedule: [createPeriod(startDate, endDate, 500_000)],
     contributionFrequency: "monthly",
     options: {
       reinvestDividends: true,

@@ -71,7 +71,7 @@ export function FeedbackBoard() {
             onClick={() => setFilter(item.value)}
             className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${
               filter === item.value
-                ? "border-brand bg-brand text-white"
+                ? "border-transparent bg-primary text-page"
                 : "border-border bg-card text-secondary hover:bg-card-subtle hover:text-primary"
             }`}
           >

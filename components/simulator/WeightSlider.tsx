@@ -57,7 +57,7 @@ export function WeightSlider({
         <button
           type="button"
           onClick={allocationMode === "percent" ? onDistribute : onDistributeAmounts}
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-brand transition hover:bg-brand-bg"
+          className="inline-flex h-9 items-center justify-center rounded-full border border-border-strong px-4 text-[13px] font-medium text-primary transition hover:bg-card-subtle"
         >
           균등 분배
         </button>
@@ -74,7 +74,7 @@ export function WeightSlider({
             onClick={() => onModeChange(option.value as AllocationMode)}
             className={`h-10 rounded-lg px-4 text-sm font-bold transition ${
               allocationMode === option.value
-                ? "bg-brand text-white"
+                ? "bg-primary text-page"
                 : "bg-card-subtle text-secondary hover:text-primary"
             }`}
           >
@@ -92,14 +92,14 @@ export function WeightSlider({
           return (
             <div
               key={item.ticker}
-              className="grid min-w-0 gap-3 overflow-hidden rounded-xl bg-card-subtle p-4 md:grid-cols-[10rem_minmax(0,1fr)_8rem] md:items-center"
+              className="grid min-w-0 gap-3 overflow-hidden rounded-2xl border border-border p-4 md:grid-cols-[11rem_minmax(0,1fr)_8rem] md:items-center"
             >
               <div className="min-w-0">
-                <p className="font-bold text-primary">
-                  {item.ticker}
+                <p className="truncate text-[15px] font-medium text-primary">
+                  {meta?.name_ko || meta?.name || item.ticker}
                 </p>
-                <p className="truncate text-xs text-secondary">
-                  {meta?.name_ko || meta?.name || "종목"}
+                <p className="truncate text-[12px] tabular-nums text-secondary">
+                  {item.ticker}
                 </p>
               </div>
               {allocationMode === "percent" ? (
@@ -111,9 +111,9 @@ export function WeightSlider({
                     step={1}
                     value={item.weight}
                     onChange={(event) => onChange(item.ticker, Number(event.target.value))}
-                    className="w-full min-w-0 accent-brand"
+                    className="range-premium w-full min-w-0"
                   />
-                  <label className="flex h-11 min-w-0 items-center rounded-md border border-border bg-card px-3 focus-within:ring-2 focus-within:ring-brand/30">
+                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong">
                     <input
                       type="number"
                       min={0}
@@ -132,7 +132,7 @@ export function WeightSlider({
                 </>
               ) : (
                 <div className="md:col-span-2 grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_7rem] sm:items-center">
-                  <label className="flex h-11 min-w-0 items-center rounded-md border border-border bg-card px-3 focus-within:ring-2 focus-within:ring-brand/30">
+                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong">
                     <input
                       type="number"
                       min={0}
@@ -159,7 +159,7 @@ export function WeightSlider({
       </div>
 
       {allocationMode === "percent" ? (
-        <p className={`mt-4 text-sm font-bold ${isValid ? "text-brand" : "text-up"}`}>
+        <p className={`mt-4 text-[13px] font-medium tabular-nums ${isValid ? "text-secondary" : "text-up"}`}>
           {isValid
             ? `합계 ${totalWeight.toFixed(2)}% ✓`
             : diff > 0
@@ -167,7 +167,7 @@ export function WeightSlider({
               : `합계 ${totalWeight.toFixed(2)}% (${Math.abs(diff).toFixed(2)}% 초과)`}
         </p>
       ) : (
-        <p className={`mt-4 text-sm font-bold ${isAmountValid ? "text-brand" : "text-up"}`}>
+        <p className={`mt-4 text-[13px] font-medium tabular-nums ${isAmountValid ? "text-secondary" : "text-up"}`}>
           {isAmountValid
             ? `합계 ${totalAmount.toLocaleString("ko-KR")}원 / ${targetAmount.toLocaleString("ko-KR")}원 ✓`
             : `합계 ${totalAmount.toLocaleString("ko-KR")}원 / ${targetAmount.toLocaleString("ko-KR")}원 (불일치)`}

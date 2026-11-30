@@ -28,23 +28,23 @@ type ButtonLinkProps = ComponentPropsWithoutRef<typeof Link> & {
 };
 
 const baseClass =
-  "inline-flex items-center justify-center rounded-lg border text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-full border text-[14px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "border-brand bg-brand text-white hover:bg-brand-dark",
+  primary: "border-transparent bg-primary text-page hover:opacity-85",
   secondary:
-    "border-transparent bg-neutral-100 text-neutral-900 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700",
+    "border-transparent bg-card-subtle text-primary hover:bg-border",
   ghost:
     "border-transparent bg-transparent text-primary hover:bg-card-subtle",
   danger: "border-up bg-up text-white hover:bg-up/90",
   outline:
-    "border-border bg-transparent text-primary hover:bg-card-subtle",
+    "border-border-strong bg-transparent text-primary hover:bg-card-subtle",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: "h-9 px-3",
-  md: "h-11 px-4",
-  lg: "h-13 min-h-[52px] px-5",
+  md: "h-11 px-5",
+  lg: "h-13 min-h-[52px] px-7 text-[15px]",
 };
 
 export function Button(props: ButtonProps | ButtonHrefProps | ButtonLinkProps) {

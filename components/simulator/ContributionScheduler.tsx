@@ -55,14 +55,14 @@ export function ContributionScheduler({
           <p className="mt-1 text-sm text-secondary">
             시뮬레이션 기간 전체가 빈틈없이 이어져야 합니다.
           </p>
-          <p className="mt-1 text-xs text-brand">
+          <p className="mt-1 text-xs text-secondary">
             앞 구간의 종료 년월을 바꾸면 다음 구간 시작 년월이 자동으로 이어집니다.
           </p>
         </div>
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-brand transition hover:bg-brand-bg"
+          className="inline-flex h-9 items-center justify-center rounded-full border border-border-strong px-4 text-[13px] font-medium text-primary transition hover:bg-card-subtle"
         >
           + 구간 추가
         </button>
@@ -78,7 +78,7 @@ export function ContributionScheduler({
               onClick={() => onFrequencyChange(option.value)}
               className={`h-10 rounded-lg px-4 text-sm font-bold transition ${
                 frequency === option.value
-                  ? "bg-brand text-white"
+                  ? "bg-primary text-page"
                   : "bg-card-subtle text-secondary hover:text-primary"
               }`}
             >
@@ -141,7 +141,7 @@ export function ContributionScheduler({
 
       <p
         className={`mt-4 text-sm ${
-          validation.valid ? "text-brand" : "text-up"
+          validation.valid ? "text-secondary" : "text-up"
         }`}
       >
         {validation.valid ? "적립 구간 검증 통과" : validation.error}

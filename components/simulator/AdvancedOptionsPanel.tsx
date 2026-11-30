@@ -21,7 +21,7 @@ function TooltipIcon({
       <button
         type="button"
         aria-label={label}
-        className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-xs font-semibold leading-none text-secondary transition hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+        className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-xs font-semibold leading-none text-secondary transition hover:text-primary"
       >
         ?
       </button>
@@ -50,7 +50,7 @@ export function AdvancedOptionsPanel({
             onChange={(event) =>
               onChange({ reinvestDividends: event.target.checked })
             }
-            className="mt-1 accent-brand"
+            className="mt-1 accent-[#F4F4F5] [html.light_&]:accent-black"
           />
           <span>
             배당 재투자
@@ -69,7 +69,7 @@ export function AdvancedOptionsPanel({
               onChange={(event) =>
                 onChange({ applyExchangeRate: event.target.checked })
               }
-              className="mt-1 accent-brand"
+              className="mt-1 accent-[#F4F4F5] [html.light_&]:accent-black"
             />
             <span>환율 적용</span>
           </label>
@@ -82,7 +82,7 @@ export function AdvancedOptionsPanel({
             onChange={(event) =>
               onChange({ inflationAdjusted: event.target.checked })
             }
-            className="mt-1 accent-brand"
+            className="mt-1 accent-[#F4F4F5] [html.light_&]:accent-black"
           />
           <span>
             인플레이션 보정

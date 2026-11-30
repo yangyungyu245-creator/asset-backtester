@@ -6,7 +6,6 @@ import type { TickerMeta } from "@/lib/data/tickerIndex";
 import { createSearcher } from "@/lib/data/tickerSearch";
 import { isTickerAvailable } from "@/lib/utils/validation";
 import type { SelectedTicker } from "@/store/useSimulationStore";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { StockLogo } from "@/components/asset/StockLogo";
@@ -80,26 +79,23 @@ export function TickerSearch({
   const canAddMore = selectedTickers.length < 10;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <Card rounded="2xl" padding="lg">
-        <label
-          htmlFor="tickerSearch"
-          className="text-sm font-bold text-primary"
-        >
+        <label htmlFor="tickerSearch" className="sr-only">
           종목 검색
         </label>
         <input
           id="tickerSearch"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="티커 또는 종목명 검색 (예: AAPL, 애플, 삼성전자)"
-          className="mt-2 h-12 w-full rounded-md border border-border bg-card px-4 text-base text-primary outline-none transition placeholder:text-secondary focus:ring-2 focus:ring-brand/30"
+          placeholder="종목명이나 티커로 검색 — 애플, NVDA, 삼성전자"
+          className="h-14 w-full rounded-2xl border border-transparent bg-card-subtle px-5 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card focus-visible:outline-none"
         />
 
-        <div className="mt-5 grid gap-3">
+        <div className="mt-4 grid gap-0.5">
           {!debouncedQuery ? (
-            <p className="text-xs font-bold text-secondary">
-              인기 종목
+            <p className="px-1 pt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-secondary">
+              Popular
             </p>
           ) : null}
           {results.length === 0 ? (
@@ -124,96 +120,86 @@ export function TickerSearch({
             const disabled = !available || selected || !canAddMore;
             const detailHref = `/asset/${encodeURIComponent(ticker.ticker)}`;
 
+            const label = ticker.name_ko || ticker.name;
             return (
               <div
                 key={ticker.ticker}
-                className={`grid gap-3 rounded-xl p-4 transition sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center ${
-                  available
-                    ? "bg-card-subtle hover:bg-brand-bg"
-                    : "bg-card-subtle opacity-60"
-                }`}
+                className={`group flex items-center gap-3 rounded-2xl px-3 py-3 transition sm:px-4 ${
+                  available ? "hover:bg-card-subtle" : "opacity-45"
+                } ${selected ? "bg-card-subtle" : ""}`}
               >
-                <div className="min-w-0">
-                  <StockLogo
-                    symbol={ticker.ticker}
-                    name={ticker.name_ko || ticker.name}
-                    assetType={getTickerAssetType(ticker.category)}
-                    size="sm"
-                    className="mb-2"
-                  />
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href={`/asset/${encodeURIComponent(ticker.ticker)}`}
-                      className="text-base font-bold text-primary underline-offset-4 hover:text-brand hover:underline"
-                    >
-                      {ticker.ticker}
-                    </Link>
-                    <Badge variant="neutral">{ticker.exchange}</Badge>
-                    <span className="text-xs text-secondary">
-                      상장일 {ticker.ipo_date}
-                    </span>
-                  </div>
-                  <p className="mt-1 truncate text-sm font-semibold text-primary">
-                    {ticker.name_ko || ticker.name}
-                  </p>
-                  <p className="truncate text-xs text-secondary">
-                    {ticker.name}
+                <StockLogo
+                  symbol={ticker.ticker}
+                  name={label}
+                  assetType={getTickerAssetType(ticker.category)}
+                  size={40}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15px] font-medium text-primary">{label}</p>
+                  <p className="mt-0.5 truncate text-[12px] text-secondary">
+                    <span className="tabular-nums">{ticker.ticker}</span>
+                    <span className="mx-1.5 opacity-50">·</span>
+                    {ticker.exchange}
+                    <span className="mx-1.5 opacity-50">·</span>
+                    {available ? `${ticker.ipo_date.slice(0, 4)}년 상장` : `${ticker.ipo_date} 상장 · 시작일 이후`}
                   </p>
                 </div>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <Link
-                    href={detailHref}
-                    className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card"
+                <Link
+                  href={detailHref}
+                  className="hidden h-9 items-center rounded-full px-3 text-[13px] font-medium text-secondary transition hover:text-primary sm:inline-flex"
+                >
+                  상세
+                </Link>
+                {available ? (
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => onAdd(ticker.ticker)}
+                    className={`inline-flex h-9 min-w-[72px] items-center justify-center rounded-full px-4 text-[13px] font-semibold transition disabled:cursor-not-allowed ${
+                      selected
+                        ? "border border-border-strong text-secondary"
+                        : "bg-primary text-page hover:opacity-85 disabled:opacity-40"
+                    }`}
                   >
-                    상세보기
-                  </Link>
-                  {available ? (
-                    <button
-                      type="button"
-                      disabled={disabled}
-                      onClick={() => onAdd(ticker.ticker)}
-                      className="inline-flex h-10 items-center justify-center rounded-lg border border-brand bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {selected ? "추가됨" : canAddMore ? "선택" : "최대 10개"}
-                    </button>
-                  ) : (
-                    <span className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-secondary">
-                      선택 불가
-                    </span>
-                  )}
-                </div>
+                    {selected ? "✓ 추가됨" : canAddMore ? "+ 추가" : "최대 10개"}
+                  </button>
+                ) : (
+                  <span className="inline-flex h-9 items-center rounded-full px-3 text-[12px] text-secondary">선택 불가</span>
+                )}
               </div>
             );
           })}
         </div>
       </Card>
 
-      <aside className="rounded-2xl border border-border bg-card p-5 shadow-subtle lg:sticky lg:top-24 lg:self-start">
+      <aside className="surface rounded-[24px] border border-border p-6 shadow-medium lg:sticky lg:top-24 lg:self-start">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-primary">
-            선택된 종목
+          <h2 className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">
+            My portfolio
           </h2>
-          <span className="text-xs text-secondary">
+          <span className="text-[12px] tabular-nums text-secondary">
             {selectedTickers.length} / 10
           </span>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 grid gap-2">
           {selectedTickers.length === 0 ? (
-            <p className="text-sm text-secondary">
-              최소 1개 이상 선택하세요.
+            <p className="rounded-2xl border border-dashed border-border-strong px-4 py-8 text-center text-[13px] leading-relaxed text-secondary">
+              왼쪽에서 종목을 추가하세요.
+              <br />
+              최대 10개까지 담을 수 있어요.
             </p>
           ) : (
             selectedTickers.map((item) => (
               <span
                 key={item.ticker}
-                className="inline-flex items-center gap-2 rounded-sm bg-card-subtle px-3 py-1 text-sm font-bold text-primary"
+                className="flex items-center gap-3 rounded-2xl bg-card-subtle px-3 py-2.5 text-[14px] font-medium text-primary"
               >
-                <StockLogo symbol={item.ticker} size="sm" />
-                {item.ticker}
+                <StockLogo symbol={item.ticker} size={28} />
+                <span className="flex-1 truncate tabular-nums">{item.ticker}</span>
                 <button
                   type="button"
                   onClick={() => onRemove(item.ticker)}
-                  className="text-secondary transition hover:text-up"
+                  className="grid h-7 w-7 place-items-center rounded-full text-secondary transition hover:bg-border hover:text-primary"
                   aria-label={`${item.ticker} 제거`}
                 >
                   ×

@@ -114,16 +114,16 @@ export function toneOf(v: number | null | undefined): "up" | "down" | undefined 
 
 export function CtaBox({ symbol }: { symbol: string }) {
   return (
-    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-brand/30 bg-brand-bg p-5 sm:flex-row sm:items-center">
+    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
       <div>
         <p className="font-bold text-primary">내 조건으로 직접 돌려보기</p>
         <p className="mt-1 text-sm text-secondary">시작일, 적립 금액, 여러 종목 비중까지 바꿔서 백테스트할 수 있습니다. 무료.</p>
       </div>
       <div className="flex shrink-0 gap-2">
-        <Link href={`/asset/${encodeURIComponent(symbol)}`} className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:bg-card-subtle">
+        <Link href={`/asset/${encodeURIComponent(symbol)}`} className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-card-subtle">
           실시간 차트
         </Link>
-        <Link href="/advanced/dates" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark">
+        <Link href="/advanced/dates" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85">
           백테스트 하기 →
         </Link>
       </div>

@@ -191,3 +191,36 @@ html.light .text-ember {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* ---------- 범위 슬라이더 ---------- */
+.range-premium {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+}
+.range-premium::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  border: 4px solid var(--bg-page);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 4px 12px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.range-premium::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.range-premium::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  border: 4px solid var(--bg-page);
+  cursor: pointer;
+}

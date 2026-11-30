@@ -223,7 +223,7 @@ export function AssetChartComparisonPanel({
     <section className="grid gap-3">
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-primary">자산 추이</h2>
+          <h2 className="text-base font-semibold text-primary">내 포트폴리오와 비교</h2>
           <p className="mt-1 text-sm text-secondary">
             저장된 포트폴리오와 현재 시나리오를 같은 기간과 적립 조건으로 비교합니다.
           </p>
@@ -234,7 +234,7 @@ export function AssetChartComparisonPanel({
           onClick={() => setComparisonEnabled((current) => !current)}
           className={`h-10 rounded-lg border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
             comparisonEnabled
-              ? "border-brand bg-brand text-white"
+              ? "border-transparent bg-primary text-page"
               : "border-border bg-card-subtle text-primary hover:bg-card"
           }`}
         >

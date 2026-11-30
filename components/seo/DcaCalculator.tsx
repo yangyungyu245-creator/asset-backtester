@@ -68,7 +68,7 @@ export function DcaCalculator({ name, monthly, currencyNote }: Props) {
                   setCustom("");
                 }}
                 className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
-                  amount === a && !custom ? "bg-brand text-white" : "bg-card-subtle text-secondary hover:text-primary"
+                  amount === a && !custom ? "bg-primary text-page" : "bg-card-subtle text-secondary hover:text-primary"
                 }`}
               >
                 {won(a)}
@@ -96,7 +96,7 @@ export function DcaCalculator({ name, monthly, currencyNote }: Props) {
                 type="button"
                 onClick={() => setSpan(y)}
                 className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
-                  span === y ? "bg-brand text-white" : "bg-card-subtle text-secondary hover:text-primary"
+                  span === y ? "bg-primary text-page" : "bg-card-subtle text-secondary hover:text-primary"
                 }`}
               >
                 {y}년

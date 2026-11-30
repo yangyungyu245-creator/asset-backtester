@@ -24,22 +24,22 @@ export function MetricCard({
 
   return (
     <article
-      className={`animate-[fadeIn_320ms_ease-out_both] rounded-2xl border border-border bg-card p-4 shadow-subtle transition duration-200 hover:bg-card-subtle ${
-        featured ? "col-span-2 lg:col-span-2" : ""
+      className={`animate-[fadeIn_320ms_ease-out_both] rounded-[20px] border border-border p-5 transition duration-200 ${
+        featured ? "surface col-span-2 shadow-medium lg:col-span-2" : "bg-card"
       }`}
       style={{ animationDelay: `${index * 50}ms` }}
     >
-      <p className="text-xs font-bold text-secondary">
+      <p className="text-[12px] font-medium text-secondary">
         {label}
       </p>
       <p
-        className={`mt-2 font-bold tracking-normal text-numeric ${valueColor} ${
-          featured ? "text-3xl md:text-[40px]" : "text-2xl md:text-[28px]"
+        className={`mt-3 font-semibold leading-none tracking-[-0.03em] tabular-nums ${valueColor} ${
+          featured ? "text-[36px] md:text-[48px]" : "text-[24px] md:text-[28px]"
         }`}
       >
         {value}
       </p>
-      <p className="mt-2 min-h-5 text-xs leading-5 text-secondary">
+      <p className="mt-3 min-h-5 text-[12px] leading-5 text-secondary">
         {helper}
       </p>
     </article>
