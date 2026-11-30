@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
+import yahooFinance from "yahoo-finance2";
 import {
   assetDescriptionMap,
   getAssetDisplayName,
@@ -121,6 +122,78 @@ const periodMap: Record<string, { range: string; interval: string }> = {
   "5y": { range: "10y", interval: "1wk" },
   max: { range: "max", interval: "1mo" },
 };
+
+const yahoo = new yahooFinance({ suppressNotices: ["yahooSurvey"] });
+
+type ProfileExtras = {
+  holdings: { symbol: string | null; name: string; percent: number }[];
+  sectorWeights: { key: string; percent: number }[];
+  sharesOutstanding: number | null;
+  listedAt: string | null;
+  issuer: string | null;
+  category: string | null;
+  expenseRatio: number | null;
+  aum: number | null;
+  nav: number | null;
+  description: string | null;
+  sector: string | null;
+  industry: string | null;
+  employees: number | null;
+  headquarters: string | null;
+  website: string | null;
+};
+
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
+const isoDate = (v: unknown) => {
+  if (!v) return null;
+  const t = v instanceof Date ? v.getTime() : typeof v === "number" ? v * 1000 : new Date(String(v)).getTime();
+  return Number.isFinite(t) && t > 0 ? new Date(t).toISOString().slice(0, 10) : null;
+};
+
+/**
+ * 종목정보 탭에 쓰는 프로필(보유 종목, 섹터 비중, 상장일, 발행주식수 등).
+ * 기존 v10 직접 호출은 인증(crumb) 문제로 자주 비어서, 인증을 처리해 주는 yahoo-finance2로 한 번 더 받는다.
+ */
+async function fetchProfileExtras(symbol: string): Promise<ProfileExtras | null> {
+  try {
+    const r: any = await yahoo.quoteSummary(
+      symbol,
+      { modules: ["topHoldings", "fundProfile", "assetProfile", "defaultKeyStatistics", "summaryDetail", "quoteType"] },
+      { validateResult: false },
+    );
+    const holdings = ((r.topHoldings?.holdings ?? []) as Record<string, unknown>[])
+      .map((h) => ({ symbol: str(h.symbol), name: str(h.holdingName) ?? str(h.symbol) ?? "", percent: (num(h.holdingPercent) ?? 0) * 100 }))
+      .filter((h) => h.name && h.percent > 0)
+      .slice(0, 10);
+    const sectorWeights = ((r.topHoldings?.sectorWeightings ?? []) as Record<string, unknown>[])
+      .flatMap((row) => Object.entries(row).map(([key, value]) => ({ key, percent: (num(value) ?? 0) * 100 })))
+      .filter((w) => w.percent > 0.05)
+      .sort((a, b) => b.percent - a.percent);
+    const profile = r.assetProfile ?? {};
+    const expense = num(r.fundProfile?.feesExpensesInvestment?.annualReportExpenseRatio);
+
+    return {
+      holdings,
+      sectorWeights,
+      sharesOutstanding: num(r.defaultKeyStatistics?.sharesOutstanding),
+      listedAt: isoDate(r.quoteType?.firstTradeDateEpochUtc) ?? isoDate(r.defaultKeyStatistics?.fundInceptionDate),
+      issuer: str(r.fundProfile?.family),
+      category: str(r.fundProfile?.categoryName),
+      expenseRatio: expense !== null ? expense * 100 : null,
+      aum: num(r.summaryDetail?.totalAssets) ?? num(r.defaultKeyStatistics?.totalAssets),
+      nav: num(r.summaryDetail?.navPrice),
+      description: str(profile.longBusinessSummary),
+      sector: str(profile.sector),
+      industry: str(profile.industry),
+      employees: num(profile.fullTimeEmployees),
+      headquarters: [profile.city, profile.state, profile.country].filter(Boolean).join(", ") || null,
+      website: str(profile.website),
+    };
+  } catch {
+    return null;
+  }
+}
 
 async function readLocalTicker(symbol: string) {
   try {
@@ -324,10 +397,12 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
   const url = new URL(request.url);
   const period = url.searchParams.get("period") ?? "1y";
   const symbol = decodeURIComponent(params.symbol).trim();
-  const [local, quote, summary, usdKrwQuote] = await Promise.all([
+  const isPlainAsset = !symbol.includes("=X") && !symbol.startsWith("^");
+  const [local, quote, summary, extras, usdKrwQuote] = await Promise.all([
     readLocalTicker(symbol),
     fetchYahooQuote(symbol),
     fetchYahooSummary(symbol),
+    isPlainAsset ? fetchProfileExtras(symbol) : Promise.resolve(null),
     symbol === "KRW=X" ? Promise.resolve(null) : fetchYahooQuote("KRW=X"),
   ]);
   const kind = getAssetKind(symbol, local?.category, quote?.quoteType);
@@ -410,17 +485,20 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
       aum:
         quote?.totalAssets ??
         quote?.netAssets ??
-        rawValue(summary?.summaryDetail?.totalAssets),
-      nav: quote?.navPrice ?? rawValue(summary?.summaryDetail?.navPrice),
+        rawValue(summary?.summaryDetail?.totalAssets) ??
+        extras?.aum ??
+        null,
+      nav: quote?.navPrice ?? rawValue(summary?.summaryDetail?.navPrice) ?? extras?.nav ?? null,
       premiumDiscount:
         latestPrice && quote?.navPrice
           ? ((latestPrice - quote.navPrice) / quote.navPrice) * 100
           : null,
-      expenseRatio: expenseRatio !== null ? formatYield(expenseRatio) : null,
+      expenseRatio: expenseRatio !== null ? formatYield(expenseRatio) : extras?.expenseRatio ?? null,
       underlyingIndex:
         summary?.fundProfile?.fundOverview?.categoryName ??
+        extras?.category ??
         (kind === "index" ? displayName : null),
-      issuer: quote?.fundFamily ?? null,
+      issuer: quote?.fundFamily ?? extras?.issuer ?? null,
       peRatio: quote?.trailingPE ?? rawValue(summary?.summaryDetail?.trailingPE),
       eps: quote?.epsTrailingTwelveMonths ?? quote?.trailingEps ?? null,
       forwardEps: quote?.epsForward ?? null,
@@ -431,8 +509,8 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
         rawValue(summary?.fundProfile?.topHoldings?.equityHoldings?.priceToBook),
       fiftyTwoWeekLow,
       fiftyTwoWeekHigh,
-      sector: quote?.sector ?? summary?.assetProfile?.sector ?? null,
-      industry: quote?.industry ?? summary?.assetProfile?.industry ?? null,
+      sector: quote?.sector ?? summary?.assetProfile?.sector ?? extras?.sector ?? null,
+      industry: quote?.industry ?? summary?.assetProfile?.industry ?? extras?.industry ?? null,
       previousClose: previousClose ?? null,
       dayHigh: quote?.regularMarketDayHigh ?? null,
       dayLow: quote?.regularMarketDayLow ?? null,
@@ -445,12 +523,18 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
       volume: quote?.regularMarketVolume ?? null,
       averageVolume: quote?.averageDailyVolume3Month ?? null,
       description:
-        summary?.assetProfile?.longBusinessSummary ??
         assetDescriptionMap[symbol] ??
+        summary?.assetProfile?.longBusinessSummary ??
+        extras?.description ??
         null,
-      headquarters: getHeadquarters(summary?.assetProfile),
-      employees: summary?.assetProfile?.fullTimeEmployees ?? null,
-      website: summary?.assetProfile?.website ?? null,
+      descriptionIsOriginal: !assetDescriptionMap[symbol],
+      headquarters: getHeadquarters(summary?.assetProfile) ?? extras?.headquarters ?? null,
+      employees: summary?.assetProfile?.fullTimeEmployees ?? extras?.employees ?? null,
+      website: summary?.assetProfile?.website ?? extras?.website ?? null,
+      holdings: extras?.holdings ?? [],
+      sectorWeights: extras?.sectorWeights ?? [],
+      sharesOutstanding: extras?.sharesOutstanding ?? null,
+      listedAt: extras?.listedAt ?? null,
       usdKrw: usdKrwQuote?.regularMarketPrice ?? null,
     },
     updatedAt: new Date().toISOString(),
