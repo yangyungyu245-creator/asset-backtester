@@ -57,10 +57,10 @@ function Services() {
           <Link
             key={s.href}
             href={s.href}
-            className="group relative flex min-h-[150px] flex-col justify-between gap-6 bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[240px] sm:p-7"
+            className="group relative flex min-h-[150px] flex-col bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[240px] sm:p-7"
           >
-            <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{s.no}</span>
-            <div>
+            <span className="flex h-6 items-center text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{s.no}</span>
+            <div className="mt-8 sm:mt-20">
               <h3 className="text-[20px] font-medium text-primary">{s.title}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-secondary">{s.desc}</p>
             </div>

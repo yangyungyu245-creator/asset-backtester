@@ -224,3 +224,17 @@ html.light .text-ember {
   border: 4px solid var(--bg-page);
   cursor: pointer;
 }
+
+/* ---------- 고급 모드 단계 바: 왼쪽에서 오른쪽으로 차오름 ---------- */
+@keyframes step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.step-fill {
+  animation: step-fill 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}

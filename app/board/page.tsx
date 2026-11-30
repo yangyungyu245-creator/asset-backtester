@@ -70,13 +70,14 @@ export default async function BoardPage() {
           <Link
             key={b.href}
             href={b.href}
-            className="group relative flex min-h-[220px] flex-col justify-between bg-page p-7 transition duration-300 hover:bg-card"
+            className="group relative flex min-h-[260px] flex-col bg-page p-7 transition duration-300 hover:bg-card"
           >
-            <span className="flex items-center gap-2">
+            {/* 배지 유무와 상관없이 같은 높이 → 아래 제목이 모든 칸에서 같은 선에 온다 */}
+            <span className="flex h-6 items-center gap-2">
               <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{b.no}</span>
               {b.badge ? <span className="rounded-full bg-brand-bg px-2 py-0.5 text-[11px] font-semibold text-brand">{b.badge}</span> : null}
             </span>
-            <span>
+            <span className="mt-16 block">
               <span className="block text-[22px] font-medium text-primary">{b.title}</span>
               <span className="mt-2 block text-[14px] leading-relaxed text-secondary">{b.desc}</span>
               {b.meta ? <span className="mt-3 block text-[12px] tabular-nums text-secondary">{b.meta}</span> : null}

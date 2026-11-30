@@ -23,11 +23,16 @@ export function AdvancedStepper({ currentStep }: AdvancedStepperProps) {
           return (
             <li key={step.href}>
               <Link href={step.href} className="group block" aria-current={isCurrent ? "step" : undefined}>
-                <span
-                  className={`block h-[3px] rounded-full transition ${
-                    isCurrent ? "bg-primary" : isPast ? "bg-secondary" : "bg-border-strong"
-                  }`}
-                />
+                {/* 트랙 위에 채움 막대. 지금 단계에 들어오면 왼쪽에서 오른쪽으로 차오른다 */}
+                <span className="relative block h-[3px] overflow-hidden rounded-full bg-border-strong">
+                  {isCurrent || isPast ? (
+                    <span
+                      className={`absolute inset-0 origin-left rounded-full ${
+                        isCurrent ? "step-fill bg-primary" : "bg-secondary"
+                      }`}
+                    />
+                  ) : null}
+                </span>
                 <span className="mt-3 flex items-baseline gap-2">
                   <span className="text-[11px] font-medium tabular-nums tracking-[0.2em] text-secondary">0{step.number}</span>
                   <span
