@@ -79,23 +79,21 @@ export function SavedSimulationCard({ item }: { item: SavedSimulation }) {
   }
 
   return (
-    <div className="grid gap-4 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+    <div className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="truncate text-lg font-bold text-primary">{item.name}</p>
-        <p className="mt-1 text-sm text-secondary">
-          {item.mode === "advanced" ? "고급 백테스트" : "간단 백테스트"} ·{" "}
-          {new Date(item.created_at).toLocaleDateString("ko-KR")}
+        <p className="truncate text-[16px] font-medium text-primary">{item.name}</p>
+        <p className="mt-1 text-[12px] tabular-nums text-secondary">
+          {item.mode === "advanced" ? "고급 백테스트" : "간단 백테스트"} · {new Date(item.created_at).toLocaleDateString("ko-KR")} 저장
         </p>
       </div>
-      <div className="flex gap-2">
-        <Button type="button" onClick={restore}>
-          복원
+      <div className="flex shrink-0 gap-2">
+        <Button type="button" size="sm" className="px-4" onClick={restore}>
+          다시 열기
         </Button>
-        <Button type="button" variant="outline" onClick={remove}>
+        <Button type="button" size="sm" variant="ghost" className="px-3 text-secondary" onClick={remove}>
           삭제
         </Button>
       </div>
     </div>
   );
 }
-

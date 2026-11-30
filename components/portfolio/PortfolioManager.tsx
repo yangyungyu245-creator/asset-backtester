@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { StockLogo } from "@/components/asset/StockLogo";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
 import { useQuotes } from "@/hooks/useQuotes";
 import { getSector } from "@/lib/data/sectors";
@@ -93,14 +92,15 @@ const DIVIDEND_MONTHS: Record<string, number[]> = {
   O: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
 };
 
+// 빨강·파랑은 상승·하락 전용이라 분야 색에는 쓰지 않는다
 const SECTOR_COLORS: Record<string, string> = {
-  IT: "#DC2626",
-  첨단기술: "#F59E0B",
-  ETF: "#3B82F6",
-  채권: "#1E40AF",
-  금융: "#10B981",
-  자동차: "#8B5CF6",
-  기타: "#6B7280",
+  IT: "#FF8A5B",
+  첨단기술: "#F2C39B",
+  ETF: "#9AA7B8",
+  채권: "#5F6B7C",
+  금융: "#7FB8A4",
+  자동차: "#B3A4E8",
+  기타: "#3F4753",
 };
 
 const monthLabels = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
@@ -177,20 +177,30 @@ function Modal({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
+    <div
+      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 px-4 py-6 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="surface w-full max-w-lg rounded-[24px] border border-border p-6 shadow-medium sm:p-7">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold text-primary">{title}</h2>
+          <h2 className="text-[20px] font-medium tracking-[-0.02em] text-primary">{title}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md px-2 py-1 text-lg font-bold text-secondary transition hover:bg-card-subtle hover:text-primary"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-secondary transition hover:bg-card-subtle hover:text-primary"
             aria-label="닫기"
           >
-            x
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
           </button>
         </div>
-        <div className="mt-5">{children}</div>
+        <div className="mt-6">{children}</div>
       </div>
     </div>
   );
@@ -486,194 +496,167 @@ export function PortfolioManager() {
 
   if (!authChecked || loading) {
     return (
-      <section className="py-8">
-        <Card rounded="2xl" padding="lg">
-          <p className="text-sm font-semibold text-secondary">
-            포트폴리오를 불러오는 중입니다.
-          </p>
-        </Card>
-      </section>
+      <div className="grid grid-cols-1 gap-8 py-2 sm:py-6" aria-busy="true">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Portfolio</p>
+          <div className="mt-5 h-10 w-56 animate-pulse rounded-xl bg-card-subtle" />
+        </div>
+        <div className="grid gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <div className="h-40 animate-pulse rounded-[24px] bg-card-subtle" />
+          <div className="h-96 animate-pulse rounded-[24px] bg-card-subtle" />
+        </div>
+        <p className="sr-only">포트폴리오를 불러오는 중입니다.</p>
+      </div>
     );
   }
 
   return (
-    <section className="grid gap-6 py-4 sm:py-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
-            내 포트폴리오
+    <div className="grid grid-cols-1 gap-8 py-2 sm:gap-10 sm:py-6">
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Portfolio</p>
+          <h1 className="mt-4 text-[30px] font-medium leading-[1.15] tracking-[-0.035em] text-primary sm:text-[44px]">
+            내 <span className="text-ember">포트폴리오</span>
           </h1>
-          <p className="mt-3 text-base leading-7 text-secondary">
-            실제 보유 종목, 수익률, 예상 배당금을 한 곳에서 관리합니다.
-          </p>
+          <p className="mt-3 text-[15px] leading-7 text-secondary">보유 종목의 평가금액, 수익, 예상 배당금을 한 곳에서 봅니다.</p>
         </div>
-        <Button type="button" onClick={openCreatePortfolio}>
-          새 포트폴리오
-        </Button>
-      </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <CurrencyToggle
+            value={displayCurrency === "KRW" ? "₩" : "$"}
+            ariaLabel="통화 전환"
+            className="!h-11 !rounded-full !border-border-strong !px-4 !font-medium"
+            onToggle={() => setDisplayCurrency((currency) => (currency === "KRW" ? "USD" : "KRW"))}
+          />
+          <Button type="button" onClick={openCreatePortfolio}>
+            새 포트폴리오
+          </Button>
+        </div>
+      </header>
 
       {error ? (
-        <div className="rounded-2xl bg-up-bg p-4 text-sm font-semibold text-up">
+        <p role="alert" className="rounded-xl border border-up/30 bg-up-bg px-4 py-3 text-[13px] leading-6 text-up">
           {error}
-        </div>
+        </p>
       ) : null}
 
       {portfolios.length === 0 ? (
-        <Card rounded="2xl" padding="lg" className="text-center">
-          <p className="text-lg font-bold text-primary">
-            아직 포트폴리오가 없습니다.
-          </p>
-          <p className="mt-2 text-sm text-secondary">
-            첫 포트폴리오를 만들고 보유 종목을 추가해보세요.
-          </p>
-          <Button type="button" className="mt-5" onClick={openCreatePortfolio}>
+        <div className="rounded-[24px] border border-dashed border-border-strong px-6 py-14 text-center">
+          <p className="text-[17px] font-medium text-primary">아직 포트폴리오가 없습니다</p>
+          <p className="mt-2 text-[14px] leading-6 text-secondary">첫 포트폴리오를 만들고 보유 종목을 추가해 보세요.</p>
+          <Button type="button" className="mt-6" onClick={openCreatePortfolio}>
             포트폴리오 만들기
           </Button>
-        </Card>
+        </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[22rem_minmax(0,1fr)]">
-          <div className="grid gap-3 self-start lg:sticky lg:top-24">
-            {portfolios.map((portfolio) => (
-              (() => {
-                const values = getPortfolioDisplayValues(portfolio);
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <div className="grid min-w-0 gap-3 lg:sticky lg:top-24">
+            {portfolios.map((portfolio) => {
+              const values = getPortfolioDisplayValues(portfolio);
+              const selected = selectedPortfolio?.id === portfolio.id;
 
-                return (
-                  <div
-                    key={portfolio.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setSelectedId(portfolio.id)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setSelectedId(portfolio.id);
-                      }
-                    }}
-                    className={`rounded-2xl border p-5 text-left shadow-subtle transition ${
-                      selectedPortfolio?.id === portfolio.id
-                        ? "border-brand bg-brand-bg"
-                        : "border-border bg-card hover:bg-card-subtle"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-lg font-bold text-primary">
-                          {portfolio.name}
-                        </p>
-                        <p className="mt-1 text-xs text-secondary">
-                          {portfolio.holdings.length}개 종목
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 flex-col items-end gap-2">
-                        {portfolio.is_primary ? (
-                          <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-bold text-brand">
-                            메인
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            disabled={saving}
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              makePrimaryPortfolio(portfolio);
-                            }}
-                            className="text-xs font-bold text-secondary transition hover:text-brand disabled:opacity-50"
-                          >
-                            메인으로 설정
-                          </button>
-                        )}
-                        <span className="text-sm font-bold text-brand">상세</span>
-                      </div>
+              return (
+                <div
+                  key={portfolio.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={selected}
+                  onClick={() => setSelectedId(portfolio.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSelectedId(portfolio.id);
+                    }
+                  }}
+                  className={`min-w-0 cursor-pointer rounded-[20px] border p-5 text-left transition duration-300 ${
+                    selected ? "surface border-border-strong shadow-medium" : "border-border hover:bg-card"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2">
+                        <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${selected ? "bg-brand" : "bg-border-strong"}`} />
+                        <span className="truncate text-[16px] font-medium text-primary">{portfolio.name}</span>
+                      </p>
+                      <p className="mt-1 pl-3.5 text-[12px] tabular-nums text-secondary">{portfolio.holdings.length}개 종목</p>
                     </div>
-                    <p className="mt-4 text-2xl font-bold tabular-nums text-primary">
-                      {formatDisplayCurrency(values.totalValue, displayCurrency)}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-3 text-sm font-bold">
-                      <span className={getReturnClass(values.totalReturn)}>
-                        {formatDisplayCurrency(values.totalReturn, displayCurrency)} (
-                        {formatPercent(values.totalReturnPercent)})
-                      </span>
-                      <span className="text-success">
-                        월 배당 {formatDisplayCurrency(values.monthlyDividend, displayCurrency)}
-                      </span>
-                    </div>
+                    {portfolio.is_primary ? (
+                      <span className="shrink-0 rounded-full border border-border-strong px-2.5 py-0.5 text-[11px] font-medium text-primary">메인</span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          makePrimaryPortfolio(portfolio);
+                        }}
+                        className="shrink-0 text-[12px] text-secondary transition hover:text-primary disabled:opacity-50"
+                      >
+                        메인으로
+                      </button>
+                    )}
                   </div>
-                );
-              })()
-            ))}
+                  <p className="mt-5 truncate text-[24px] font-semibold tabular-nums tracking-[-0.02em] text-primary">
+                    {formatDisplayCurrency(values.totalValue, displayCurrency)}
+                  </p>
+                  <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] tabular-nums">
+                    <span className={getReturnClass(values.totalReturn)}>
+                      {formatDisplayCurrency(values.totalReturn, displayCurrency)} ({formatPercent(values.totalReturnPercent)})
+                    </span>
+                    <span className="text-secondary">월 배당 {formatDisplayCurrency(values.monthlyDividend, displayCurrency)}</span>
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           {selectedPortfolio ? (
-            <Card rounded="2xl" padding="lg">
+            <div className="grid min-w-0 gap-5">
               {(() => {
                 const selectedValues = getPortfolioDisplayValues(selectedPortfolio);
 
                 return (
                   <>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <h2 className="text-2xl font-semibold text-primary">
-                          {selectedPortfolio.name}
-                        </h2>
-                        {selectedPortfolio.description ? (
-                          <p className="mt-2 text-sm text-secondary">
-                            {selectedPortfolio.description}
+                    <div className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">총 자산</p>
+                          <p className="mt-3 truncate text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary sm:text-[44px]">
+                            {formatDisplayCurrency(selectedValues.totalValue, displayCurrency)}
                           </p>
-                        ) : null}
+                          <p className={`mt-3 text-[15px] font-medium tabular-nums ${getReturnClass(selectedValues.totalReturn)}`}>
+                            {formatDisplayCurrency(selectedValues.totalReturn, displayCurrency)} ({formatPercent(selectedValues.totalReturnPercent)})
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 gap-1">
+                          <Button type="button" variant="ghost" size="sm" className="px-3 text-secondary" onClick={() => openEditPortfolio(selectedPortfolio)}>
+                            이름 편집
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="px-3 text-secondary hover:text-up"
+                            disabled={saving}
+                            onClick={() => removePortfolio(selectedPortfolio)}
+                          >
+                            삭제
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex flex-wrap gap-2">
-                        <CurrencyToggle
-                          value={displayCurrency === "KRW" ? "₩" : "$"}
-                          ariaLabel="통화 전환"
-                          onToggle={() =>
-                            setDisplayCurrency((currency) => (currency === "KRW" ? "USD" : "KRW"))
-                          }
-                        />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => openEditPortfolio(selectedPortfolio)}
-                        >
-                          편집
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="danger"
-                          size="sm"
-                          disabled={saving}
-                          onClick={() => removePortfolio(selectedPortfolio)}
-                        >
-                          삭제
-                        </Button>
-                      </div>
+                      <p className="mt-4 truncate text-[14px] text-secondary">
+                        {selectedPortfolio.name}
+                        {selectedPortfolio.description ? ` · ${selectedPortfolio.description}` : ""}
+                      </p>
+
+                      <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+                        <Metric label="투자 원금" value={formatDisplayCurrency(selectedValues.totalCost, displayCurrency)} />
+                        <Metric label="예상 연 배당" value={formatDisplayCurrency(selectedValues.annualDividend, displayCurrency)} />
+                        <Metric label="예상 월 배당" value={formatDisplayCurrency(selectedValues.monthlyDividend, displayCurrency)} />
+                      </dl>
                     </div>
 
-                    <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                      <Metric label="총 자산" value={formatDisplayCurrency(selectedValues.totalValue, displayCurrency)} />
-                      <Metric label="총 원금" value={formatDisplayCurrency(selectedValues.totalCost, displayCurrency)} />
-                      <Metric
-                        label="총 수익"
-                        value={`${formatDisplayCurrency(selectedValues.totalReturn, displayCurrency)} (${formatPercent(
-                          selectedValues.totalReturnPercent,
-                        )})`}
-                        valueClass={getReturnClass(selectedValues.totalReturn)}
-                      />
-                    </div>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                      <Metric
-                        label="예상 연간 배당"
-                        value={formatDisplayCurrency(selectedValues.annualDividend, displayCurrency)}
-                        valueClass="text-success"
-                      />
-                      <Metric
-                        label="예상 월 배당"
-                        value={formatDisplayCurrency(selectedValues.monthlyDividend, displayCurrency)}
-                        valueClass="text-success"
-                      />
-                    </div>
                     {selectedPortfolio.holdings.length > 0 ? (
-                      <div className="mt-6 grid gap-4">
+                      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-2">
                         <MonthlyDividendChart
                           holdings={selectedPortfolio.holdings}
                           displayCurrency={displayCurrency}
@@ -691,68 +674,67 @@ export function PortfolioManager() {
                 );
               })()}
 
-              <div className="mt-8 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-bold text-primary">종목별 보유 현황</h3>
-                <Button type="button" variant="ghost" size="sm" onClick={openCreateHolding}>
-                  종목 추가
-                </Button>
-              </div>
-
-              {selectedPortfolio.holdings.length === 0 ? (
-                <div className="mt-4 rounded-xl bg-card-subtle p-6 text-center">
-                  <p className="text-sm font-bold text-primary">
-                    보유 종목을 추가하면 평가금액과 배당금이 계산됩니다.
-                  </p>
+              <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="text-[18px] font-medium text-primary">
+                    보유 종목 <span className="ml-1 text-[14px] tabular-nums text-secondary">{selectedPortfolio.holdings.length}</span>
+                  </h2>
+                  <Button type="button" variant="outline" size="sm" className="px-4" onClick={openCreateHolding}>
+                    + 종목 추가
+                  </Button>
                 </div>
-              ) : (
-                <div className="mt-4 divide-y divide-border">
-                  {selectedPortfolio.holdings.map((holding) => (
-                    <HoldingRow
-                      key={holding.id}
-                      holding={holding}
-                      values={getHoldingDisplayValues(holding)}
-                      displayCurrency={displayCurrency}
-                      onEdit={() => openEditHolding(holding)}
-                      onDelete={() => removeHolding(holding)}
-                    />
-                  ))}
-                </div>
-              )}
 
-              <div className="mt-8">
-                <Button
-                  href={`/advanced/dates?portfolio=${encodeURIComponent(
-                    selectedPortfolio.id,
-                  )}`}
-                  variant="outline"
+                {selectedPortfolio.holdings.length === 0 ? (
+                  <div className="mt-5 rounded-2xl border border-dashed border-border-strong px-6 py-10 text-center">
+                    <p className="text-[14px] text-secondary">보유 종목을 추가하면 평가금액과 배당금이 계산됩니다.</p>
+                  </div>
+                ) : (
+                  <div className="mt-2 divide-y divide-border">
+                    {selectedPortfolio.holdings.map((holding) => (
+                      <HoldingRow
+                        key={holding.id}
+                        holding={holding}
+                        values={getHoldingDisplayValues(holding)}
+                        displayCurrency={displayCurrency}
+                        onEdit={() => openEditHolding(holding)}
+                        onDelete={() => removeHolding(holding)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <div className="flex flex-col items-start justify-between gap-3 rounded-[24px] border border-border p-5 sm:flex-row sm:items-center sm:p-6">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-medium text-primary">이 구성을 10년 전에 샀다면?</p>
+                  <p className="mt-1 text-[13px] text-secondary">지금 보유 비중 그대로 과거 수익률과 하락 폭을 계산합니다.</p>
+                </div>
+                <Link
+                  href={`/advanced/dates?portfolio=${encodeURIComponent(selectedPortfolio.id)}`}
+                  className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85"
                 >
-                  이 포트폴리오로 백테스트
-                </Button>
+                  백테스트 하기 →
+                </Link>
               </div>
-            </Card>
+            </div>
           ) : null}
         </div>
       )}
 
       {showPortfolioModal ? (
-        <Modal
-          title={editingPortfolio ? "포트폴리오 편집" : "새 포트폴리오"}
-          onClose={() => setShowPortfolioModal(false)}
-        >
+        <Modal title={editingPortfolio ? "포트폴리오 편집" : "새 포트폴리오"} onClose={() => setShowPortfolioModal(false)}>
           <form className="grid gap-4" onSubmit={submitPortfolio}>
-            <label className="grid gap-2 text-sm font-bold text-primary">
+            <label className={labelClass}>
               이름
               <input
                 value={portfolioForm.name}
-                onChange={(event) =>
-                  setPortfolioForm((form) => ({ ...form, name: event.target.value }))
-                }
-                className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                onChange={(event) => setPortfolioForm((form) => ({ ...form, name: event.target.value }))}
+                className={inputClass}
                 placeholder="미국 성장주"
               />
             </label>
-            <label className="grid gap-2 text-sm font-bold text-primary">
-              설명
+            <label className={labelClass}>
+              설명 (선택)
               <textarea
                 value={portfolioForm.description}
                 onChange={(event) =>
@@ -761,16 +743,12 @@ export function PortfolioManager() {
                     description: event.target.value,
                   }))
                 }
-                className="min-h-24 rounded-md border border-border bg-card px-3 py-2 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                className={`${inputClass} !h-auto min-h-24 py-3`}
                 placeholder="장기 성장을 위한 핵심 종목"
               />
             </label>
-            <div className="flex justify-end gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => setShowPortfolioModal(false)}
-              >
+            <div className="mt-2 flex justify-end gap-2">
+              <Button type="button" variant="ghost" onClick={() => setShowPortfolioModal(false)}>
                 취소
               </Button>
               <Button type="submit" disabled={saving || !portfolioForm.name.trim()}>
@@ -782,12 +760,9 @@ export function PortfolioManager() {
       ) : null}
 
       {showHoldingModal ? (
-        <Modal
-          title={holdingForm.id ? "종목 수정" : "종목 추가"}
-          onClose={() => setShowHoldingModal(false)}
-        >
+        <Modal title={holdingForm.id ? "종목 수정" : "종목 추가"} onClose={() => setShowHoldingModal(false)}>
           <form className="grid gap-4" onSubmit={submitHolding}>
-            <label className="grid gap-2 text-sm font-bold text-primary">
+            <label className={labelClass}>
               종목 검색
               <input
                 value={tickerQuery}
@@ -798,15 +773,16 @@ export function PortfolioManager() {
                     symbol: event.target.value.toUpperCase(),
                   }));
                 }}
-                className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                className={inputClass}
                 placeholder="NVDA, SCHD, BND"
               />
             </label>
             {tickerResults.length > 0 ? (
-              <div className="grid max-h-52 gap-2 overflow-y-auto rounded-xl bg-card-subtle p-2">
+              <div className="grid max-h-52 gap-1 overflow-y-auto rounded-2xl border border-border p-1.5">
                 {tickerResults.map((ticker) => {
                   const quote = quotes.get(ticker.ticker.toUpperCase());
                   const isUp = (quote?.changePercent ?? 0) >= 0;
+                  const picked = holdingForm.symbol.trim().toUpperCase() === ticker.ticker.toUpperCase();
 
                   return (
                     <button
@@ -820,23 +796,19 @@ export function PortfolioManager() {
                         }));
                         setTickerQuery(ticker.ticker);
                       }}
-                      className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-card"
+                      className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-card-subtle ${picked ? "bg-card-subtle" : ""}`}
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <StockLogo symbol={ticker.ticker} name={ticker.name_ko || ticker.name} />
                         <span className="min-w-0">
-                          <span className="block font-bold text-primary">{ticker.ticker}</span>
-                          <span className="block truncate text-xs text-secondary">
-                            {ticker.name_ko || ticker.name}
-                          </span>
+                          <span className="block text-[14px] font-medium text-primary">{ticker.ticker}</span>
+                          <span className="block truncate text-[12px] text-secondary">{ticker.name_ko || ticker.name}</span>
                         </span>
                       </span>
                       {quote ? (
                         <span className="shrink-0 text-right">
-                          <span className="block text-sm font-bold tabular-nums text-primary">
-                            {formatNativePrice(quote.price, quote.currency)}
-                          </span>
-                          <span className={`block text-xs font-bold tabular-nums ${isUp ? "text-up" : "text-down"}`}>
+                          <span className="block text-[13px] font-medium tabular-nums text-primary">{formatNativePrice(quote.price, quote.currency)}</span>
+                          <span className={`block text-[12px] tabular-nums ${isUp ? "text-up" : "text-down"}`}>
                             {isUp ? "+" : ""}
                             {quote.changePercent.toFixed(2)}%
                           </span>
@@ -847,68 +819,62 @@ export function PortfolioManager() {
                 })}
               </div>
             ) : null}
-            <div className="grid gap-4">
-              <label className="grid gap-2 text-sm font-bold text-primary">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={labelClass}>
                 보유 주수
                 <input
                   type="number"
                   min="0"
                   step="0.000001"
                   value={holdingForm.shares}
-                  onChange={(event) =>
-                    setHoldingForm((form) => ({ ...form, shares: event.target.value }))
-                  }
-                  className="h-11 w-full rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                  onChange={(event) => setHoldingForm((form) => ({ ...form, shares: event.target.value }))}
+                  className={inputClass}
                 />
               </label>
-              <label className="grid gap-2 text-sm font-bold text-primary">
-                평균 매수가
-                <span className="flex min-w-0 gap-2">
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={holdingForm.avgPrice}
-                    onChange={(event) =>
-                      setHoldingForm((form) => ({ ...form, avgPrice: event.target.value }))
-                    }
-                    className="h-11 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
-                  />
-                  <button
-                    type="button"
-                    disabled={!selectedHoldingQuote?.price}
-                    onClick={() =>
-                      setHoldingForm((form) => ({
-                        ...form,
-                        avgPrice: selectedHoldingQuote ? String(selectedHoldingQuote.price) : form.avgPrice,
-                      }))
-                    }
-                    className="h-11 shrink-0 whitespace-nowrap rounded-md border border-border px-3 text-xs font-bold text-primary transition hover:bg-card-subtle disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    현재가 입력
-                  </button>
-                </span>
-                {selectedHoldingQuote ? (
-                  <span className="mt-1 text-xs font-semibold text-secondary">
-                    현재가: {formatNativePrice(selectedHoldingQuote.price, selectedHoldingQuote.currency)}
-                  </span>
-                ) : null}
+              <label className={labelClass}>
+                통화
+                <select
+                  value={holdingForm.currency}
+                  onChange={(event) => setHoldingForm((form) => ({ ...form, currency: event.target.value }))}
+                  className={inputClass}
+                >
+                  <option value="USD">USD</option>
+                  <option value="KRW">KRW</option>
+                </select>
               </label>
             </div>
-            <label className="grid gap-2 text-sm font-bold text-primary">
-              통화
-              <select
-                value={holdingForm.currency}
-                onChange={(event) =>
-                  setHoldingForm((form) => ({ ...form, currency: event.target.value }))
-                }
-                className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
-              >
-                <option value="USD">USD</option>
-                <option value="KRW">KRW</option>
-              </select>
+            <label className={labelClass}>
+              평균 매수가
+              <span className="flex min-w-0 gap-2">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={holdingForm.avgPrice}
+                  onChange={(event) => setHoldingForm((form) => ({ ...form, avgPrice: event.target.value }))}
+                  className={`${inputClass} min-w-0 flex-1`}
+                />
+                <button
+                  type="button"
+                  disabled={!selectedHoldingQuote?.price}
+                  onClick={() =>
+                    setHoldingForm((form) => ({
+                      ...form,
+                      avgPrice: selectedHoldingQuote ? String(selectedHoldingQuote.price) : form.avgPrice,
+                    }))
+                  }
+                  className="h-12 shrink-0 whitespace-nowrap rounded-xl border border-border-strong px-4 text-[13px] font-medium text-primary transition hover:bg-card-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  현재가 입력
+                </button>
+              </span>
+              {selectedHoldingQuote ? (
+                <span className="text-[12px] font-normal tabular-nums text-secondary">
+                  현재가 {formatNativePrice(selectedHoldingQuote.price, selectedHoldingQuote.currency)}
+                </span>
+              ) : null}
             </label>
-            <div className="flex justify-end gap-2">
+            <div className="mt-2 flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={() => setShowHoldingModal(false)}>
                 취소
               </Button>
@@ -919,23 +885,19 @@ export function PortfolioManager() {
           </form>
         </Modal>
       ) : null}
-    </section>
+    </div>
   );
 }
 
-function Metric({
-  label,
-  value,
-  valueClass = "text-primary",
-}: {
-  label: string;
-  value: string;
-  valueClass?: string;
-}) {
+const labelClass = "grid gap-2 text-[13px] font-medium text-secondary";
+const inputClass =
+  "h-12 w-full rounded-xl border border-transparent bg-card-subtle px-4 text-[15px] font-medium text-primary outline-none transition focus:border-border-strong focus:bg-card focus-visible:outline-none";
+
+function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-card-subtle p-4">
-      <p className="text-xs font-bold text-secondary">{label}</p>
-      <p className={`mt-2 text-lg font-bold tabular-nums ${valueClass}`}>{value}</p>
+    <div className="min-w-0 bg-card px-4 py-4">
+      <dt className="text-[12px] text-secondary">{label}</dt>
+      <dd className="mt-1.5 truncate text-[17px] font-medium tabular-nums text-primary">{value}</dd>
     </div>
   );
 }
@@ -971,66 +933,43 @@ function MonthlyDividendChart({
   const currentMonth = new Date().getMonth();
 
   return (
-    <div className="rounded-xl bg-card-subtle p-4">
+    <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-bold text-primary">
-          예상 배당금 <span className="text-xs text-secondary">({displayCurrency})</span>
-        </h3>
-        <span className="rounded bg-card px-2 py-0.5 text-xs font-bold text-secondary">
-          세금 0% 적용
-        </span>
+        <h3 className="text-[15px] font-medium text-primary">월별 예상 배당금</h3>
+        <span className="text-[11px] text-secondary">세전 · {displayCurrency}</span>
       </div>
-      <div
-        className="mt-5 flex items-end gap-1.5"
-        style={{ height: DIVIDEND_CHART_HEIGHT + 30 }}
-      >
+      <div className="mt-5 flex items-end gap-1 sm:gap-1.5" style={{ height: DIVIDEND_CHART_HEIGHT + 30 }}>
         {monthly.map((amount, index) => {
           const hasValue = amount > 0;
           const isCurrentMonth = currentMonth === index;
-          const barHeight = hasValue
-            ? Math.max(
-                DIVIDEND_BAR_MIN_HEIGHT,
-                Math.round((amount / max) * DIVIDEND_CHART_HEIGHT),
-              )
-            : 0;
+          const barHeight = hasValue ? Math.max(DIVIDEND_BAR_MIN_HEIGHT, Math.round((amount / max) * DIVIDEND_CHART_HEIGHT)) : 2;
 
           return (
-            <div
-              key={monthLabels[index]}
-              className="flex min-w-0 flex-1 flex-col items-center justify-end"
-              style={{ height: DIVIDEND_CHART_HEIGHT + 30 }}
-            >
-              <span className="overflow-visible whitespace-nowrap text-[10px] font-semibold tabular-nums text-secondary">
-                {formatDividendAmount(amount, displayCurrency)}
+            <div key={monthLabels[index]} className="flex min-w-0 flex-1 flex-col items-center justify-end" style={{ height: DIVIDEND_CHART_HEIGHT + 30 }}>
+              {/* 좁은 화면에서는 금액 라벨이 서로 겹치므로 이번 달만 보여준다 */}
+              <span
+                className={`whitespace-nowrap text-[10px] tabular-nums ${isCurrentMonth ? "font-medium text-primary" : "hidden text-secondary sm:block"}`}
+              >
+                {hasValue ? formatDividendAmount(amount, displayCurrency) : ""}
               </span>
               <div
-                className="mt-1 transition-all duration-300"
-                style={{
-                  width: "100%",
-                  height: hasValue ? `${barHeight}px` : "2px",
-                  minHeight: hasValue ? `${DIVIDEND_BAR_MIN_HEIGHT}px` : "2px",
-                  backgroundColor: hasValue
-                    ? isCurrentMonth
-                      ? "#FF6B35"
-                      : "#4E5968"
-                    : "#333D4B",
-                  borderRadius: "4px 4px 0 0",
-                  position: "relative",
-                  zIndex: 1,
-                }}
+                className={`mt-1 w-full rounded-t-[4px] transition-all duration-300 ${
+                  hasValue ? (isCurrentMonth ? "bg-brand" : "bg-secondary opacity-50") : "bg-border-strong"
+                }`}
+                style={{ height: barHeight }}
               />
             </div>
           );
         })}
       </div>
-      <div className="mt-2 flex gap-1.5 text-[10px] font-bold text-secondary">
-        {monthLabels.map((month) => (
-          <span key={month} className="flex-1 text-center">
+      <div className="mt-2 flex gap-1 text-[10px] tabular-nums text-secondary sm:gap-1.5">
+        {monthLabels.map((month, index) => (
+          <span key={month} className={`flex-1 text-center ${currentMonth === index ? "font-medium text-primary" : ""}`}>
             {month.replace("월", "")}
           </span>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -1066,12 +1005,12 @@ function SectorBreakdown({
   if (sectorValues.length === 0) return null;
 
   return (
-    <div className="rounded-xl bg-card-subtle p-4">
+    <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-bold text-primary">분야별 비중</h3>
-        <span className="text-xs font-bold text-secondary">{displayCurrency} 기준</span>
+        <h3 className="text-[15px] font-medium text-primary">분야별 비중</h3>
+        <span className="text-[11px] text-secondary">{displayCurrency} 기준</span>
       </div>
-      <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-card">
+      <div className="mt-5 flex h-2 gap-0.5 overflow-hidden rounded-full">
         {sectorValues.map((item) => (
           <div
             key={item.sector}
@@ -1079,24 +1018,24 @@ function SectorBreakdown({
               width: `${item.percent}%`,
               backgroundColor: SECTOR_COLORS[item.sector] ?? SECTOR_COLORS["기타"],
             }}
-            title={`${item.sector} ${item.percent.toFixed(2)}%`}
+            title={`${item.sector} ${item.percent.toFixed(1)}%`}
           />
         ))}
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+      <ul className="mt-5 grid gap-2.5">
         {sectorValues.map((item) => (
-          <div key={item.sector} className="flex items-center gap-1.5">
-            <span
-              className="h-2.5 w-2.5 rounded-sm"
-              style={{ backgroundColor: SECTOR_COLORS[item.sector] ?? SECTOR_COLORS["기타"] }}
-            />
-            <span className="text-xs font-bold text-primary">
-              {item.sector} {item.percent.toFixed(2)}%
+          <li key={item.sector} className="flex items-center justify-between gap-3 text-[13px]">
+            <span className="flex min-w-0 items-center gap-2">
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: SECTOR_COLORS[item.sector] ?? SECTOR_COLORS["기타"] }} />
+              <span className="truncate text-primary">{item.sector}</span>
             </span>
-          </div>
+            <span className="shrink-0 tabular-nums text-secondary">
+              {formatDisplayCurrency(item.value, displayCurrency)} · <span className="text-primary">{item.percent.toFixed(1)}%</span>
+            </span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
 
@@ -1114,50 +1053,35 @@ function HoldingRow({
   onDelete: () => void;
 }) {
   return (
-    <div className="grid gap-4 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-      <div className="min-w-0">
-        <div className="flex items-start gap-3">
-          <StockLogo symbol={holding.symbol} name={holding.name} />
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={`/asset/${encodeURIComponent(holding.symbol)}`}
-                className="font-bold text-primary underline-offset-4 hover:text-brand hover:underline"
-              >
-                {holding.symbol}
-              </Link>
-              <span className="truncate text-sm font-semibold text-primary">
-                {holding.name}
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-secondary">
-              {holding.shares.toLocaleString("ko-KR")}주 · 평균{" "}
-              {formatDisplayCurrency(values.cost / Math.max(holding.shares, 1), displayCurrency)}
-            </p>
-            <p className="mt-2 text-sm text-secondary">
-              현재가 {formatDisplayCurrency(values.currentPrice, displayCurrency)} · 평가{" "}
-              {formatDisplayCurrency(values.currentValue, displayCurrency)}
-            </p>
-            <p className="mt-1 text-sm">
-              <span className={getReturnClass(values.returnAmount)}>
-                {formatDisplayCurrency(values.returnAmount, displayCurrency)} (
-                {formatPercent(values.returnPercent)})
-              </span>
-              <span className="ml-2 text-success">
-                연 배당 {formatDisplayCurrency(values.annualDividendPerShare, displayCurrency)}
-                /주 · {formatPercent(holding.dividendYield)}
-              </span>
-            </p>
-          </div>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-4">
+      <div className="flex min-w-0 items-center gap-3">
+        <StockLogo symbol={holding.symbol} name={holding.name} />
+        <div className="min-w-0">
+          <Link href={`/asset/${encodeURIComponent(holding.symbol)}`} className="block truncate text-[15px] font-medium text-primary underline-offset-4 hover:underline">
+            {holding.name}
+          </Link>
+          <p className="mt-0.5 truncate text-[12px] tabular-nums text-secondary">
+            {holding.symbol} · {holding.shares.toLocaleString("ko-KR")}주 · 평균 {formatDisplayCurrency(values.cost / Math.max(holding.shares, 1), displayCurrency)}
+          </p>
         </div>
       </div>
-      <div className="flex gap-2 md:justify-end">
-        <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+      <div className="min-w-0 text-right">
+        <p className="truncate text-[15px] font-medium tabular-nums text-primary">{formatDisplayCurrency(values.currentValue, displayCurrency)}</p>
+        <p className={`mt-0.5 truncate text-[12px] tabular-nums ${getReturnClass(values.returnAmount)}`}>
+          {formatDisplayCurrency(values.returnAmount, displayCurrency)} ({formatPercent(values.returnPercent)})
+        </p>
+      </div>
+      <p className="min-w-0 truncate text-[12px] tabular-nums text-secondary">
+        현재가 {formatDisplayCurrency(values.currentPrice, displayCurrency)} · 연 배당 {formatDisplayCurrency(values.annualDividendPerShare, displayCurrency)}/주 (
+        {holding.dividendYield.toFixed(1)}%)
+      </p>
+      <div className="flex shrink-0 justify-end gap-3 text-[12px]">
+        <button type="button" onClick={onEdit} className="text-secondary transition hover:text-primary">
           수정
-        </Button>
-        <Button type="button" variant="danger" size="sm" onClick={onDelete}>
+        </button>
+        <button type="button" onClick={onDelete} className="text-secondary transition hover:text-up">
           삭제
-        </Button>
+        </button>
       </div>
     </div>
   );

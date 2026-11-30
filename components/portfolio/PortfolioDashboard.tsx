@@ -45,10 +45,10 @@ function formatDisplayMoney(value: number, currency: DisplayCurrency) {
 }
 
 function getHeatColor(changePercent: number) {
-  if (Math.abs(changePercent) < 0.01) return "rgba(107, 118, 132, 0.3)";
+  if (Math.abs(changePercent) < 0.01) return "rgba(120, 130, 145, 0.32)";
 
-  const alpha = Math.min(0.9, 0.3 + Math.abs(changePercent) * 0.06);
-  const rgb = changePercent >= 0 ? "220, 38, 38" : "34, 197, 94";
+  const alpha = Math.min(0.88, 0.34 + Math.abs(changePercent) * 0.07);
+  const rgb = changePercent >= 0 ? "226, 76, 76" : "66, 133, 244";
   return `rgba(${rgb}, ${alpha})`;
 }
 
@@ -122,7 +122,7 @@ function PortfolioTreemap({ items, masked }: { items: TreemapItem[]; masked: boo
 
   if (items.length === 0) {
     return (
-      <div className="flex min-h-[180px] items-center justify-center rounded-lg bg-card-subtle px-4 text-sm text-secondary">
+      <div className="flex min-h-[180px] items-center justify-center rounded-2xl bg-card-subtle px-4 text-sm text-secondary">
         가격 정보를 불러오는 중입니다.
       </div>
     );
@@ -131,13 +131,13 @@ function PortfolioTreemap({ items, masked }: { items: TreemapItem[]; masked: boo
   return (
     <div
       ref={ref}
-      className="relative w-full overflow-hidden rounded-xl bg-card-subtle"
+      className="relative w-full overflow-hidden rounded-2xl bg-card-subtle"
       style={{ height }}
     >
       {root?.children?.map((sector) => (
         <div
           key={(sector.data as TreemapGroup).name}
-          className="absolute overflow-hidden rounded-[3px] bg-black/10"
+          className="absolute overflow-hidden rounded-[6px] bg-black/10"
           style={{
             left: sector.x0,
             top: sector.y0,
@@ -145,7 +145,7 @@ function PortfolioTreemap({ items, masked }: { items: TreemapItem[]; masked: boo
             height: sector.y1 - sector.y0,
           }}
         >
-          <div className="h-[18px] truncate px-1.5 py-0.5 text-[10px] font-semibold text-white/55">
+          <div className="h-[18px] truncate px-1.5 py-0.5 text-[10px] font-medium tracking-[0.04em] text-white/55">
             {(sector.data as TreemapGroup).name}
           </div>
 
@@ -211,7 +211,7 @@ function TreemapCell({
   return (
     <Link
       href={`/asset/${encodeURIComponent(data.symbol)}`}
-      className="absolute flex min-w-0 flex-col justify-end overflow-hidden rounded-[3px] p-2 text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white/45"
+      className="absolute flex min-w-0 flex-col justify-end overflow-hidden rounded-[6px] p-2 text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white/45"
       style={{
         left: leaf.x0 - sector.x0,
         top: leaf.y0 - sector.y0,
@@ -221,14 +221,14 @@ function TreemapCell({
       }}
     >
       <span
-        className="truncate font-black leading-tight"
+        className="truncate font-semibold leading-tight tracking-[-0.01em]"
         style={{ fontSize: fontSize.symbol }}
       >
         {data.symbol}
       </span>
       {showPercent && (
         <span
-          className="mt-0.5 truncate font-bold leading-tight text-white/90"
+          className="mt-0.5 truncate font-medium tabular-nums leading-tight text-white/90"
           style={{ fontSize: fontSize.percent }}
         >
           {formatPercent(data.changePercent)}
@@ -236,7 +236,7 @@ function TreemapCell({
       )}
       {showValue && (
         <span
-          className="mt-0.5 truncate font-bold leading-tight text-white/75"
+          className="mt-0.5 truncate font-medium tabular-nums leading-tight text-white/70"
           style={{ fontSize: fontSize.value }}
         >
           <MaskedValue masked={masked}>{data.displayValue}</MaskedValue>
@@ -258,6 +258,7 @@ export function PortfolioDashboard() {
 
     async function loadDashboard() {
       try {
+
         const portfolios = await getPortfolios();
         const displayPortfolio =
           portfolios.find((item) => item.is_primary) ?? portfolios[0];
@@ -397,110 +398,97 @@ export function PortfolioDashboard() {
   const isTotalReturnPositive = dashboardData.totalReturnKrw >= 0;
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-subtle">
-      <div className="grid gap-5 p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex min-w-0 items-center gap-2 text-sm font-semibold">
-              <span className="text-secondary">내 포트폴리오</span>
-              <span className="text-secondary">·</span>
-              <Link href="/portfolio" className="truncate text-primary hover:text-brand">
-                {portfolio.name}
-              </Link>
-            </div>
-            <Link
-              href="/portfolio"
-              className="mt-2 flex min-w-0 items-baseline gap-2"
-            >
-              <span className="min-w-0 truncate text-3xl font-black tracking-normal text-primary text-numeric sm:text-4xl">
-                <MaskedValue masked={isMasked}>
-                  {formatDisplayMoney(displayedTotalValue, displayCurrency)}
-                </MaskedValue>
-              </span>
-              <span className="shrink-0 text-base font-bold text-secondary">&gt;</span>
-            </Link>
-            <div className="relative mt-1 h-6 min-w-0 text-sm font-semibold">
-              <div
-                className={`absolute inset-0 transition-opacity duration-700 ${
-                  showDaily ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <span className={isDailyPositive ? "text-up" : "text-down"}>
-                  일간 수익 {displayedDailyReturn >= 0 ? "+" : "-"}
-                  <MaskedValue masked={isMasked}>
-                    {formatDisplayMoney(Math.abs(displayedDailyReturn), displayCurrency)}
-                  </MaskedValue>{" "}
-                  ({formatPercent(dashboardData.todayReturnPercent)})
-                </span>
-              </div>
-
-              <div
-                className={`absolute inset-0 transition-opacity duration-700 ${
-                  showDaily ? "opacity-0" : "opacity-100"
-                }`}
-              >
-                <span className={isTotalReturnPositive ? "text-up" : "text-down"}>
-                  총 수익 {displayedTotalReturn >= 0 ? "+" : "-"}
-                  <MaskedValue masked={isMasked}>
-                    {formatDisplayMoney(Math.abs(displayedTotalReturn), displayCurrency)}
-                  </MaskedValue>{" "}
-                  ({formatPercent(dashboardData.totalReturnPercent)})
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsMasked((value) => !value)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition hover:bg-card-subtle hover:text-primary"
-              aria-label={isMasked ? "금액 보이기" : "금액 숨기기"}
-            >
-              {isMasked ? (
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="5" y="9" width="10" height="8" rx="1" />
-                  <path d="M7 9V6a3 3 0 016 0v3" />
-                </svg>
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="5" y="9" width="10" height="8" rx="1" />
-                  <path d="M7 9V6a3 3 0 016 0" />
-                </svg>
-              )}
-            </button>
-            <CurrencyToggle
-              value={displayCurrency === "KRW" ? "₩" : "$"}
-              ariaLabel="통화 전환"
-              onToggle={() =>
-                setDisplayCurrency((currency) => (currency === "KRW" ? "USD" : "KRW"))
-              }
-            />
-          </div>
+    <section aria-label="내 포트폴리오">
+      <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">My portfolio</p>
+          <h2 className="mt-3 truncate text-[26px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[32px]">{portfolio.name}</h2>
         </div>
-
-        <PortfolioTreemap items={dashboardData.treemapItems} masked={isMasked} />
+        <Link href="/portfolio" className="shrink-0 text-sm text-secondary transition hover:text-primary">
+          자세히 보기 →
+        </Link>
       </div>
 
-      <Link
-        href="/portfolio"
-        className="flex items-center justify-between gap-4 border-t border-border px-5 py-3 transition hover:bg-card-subtle sm:px-6"
-      >
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-sm font-bold text-primary">
-            {month}월 예상 배당금
+      <div className="surface overflow-hidden rounded-[24px] border border-border shadow-medium">
+        <div className="grid gap-6 p-5 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">총 자산</p>
+              <Link href="/portfolio" className="mt-3 block min-w-0">
+                <span className="block truncate text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary sm:text-[44px]">
+                  <MaskedValue masked={isMasked}>{formatDisplayMoney(displayedTotalValue, displayCurrency)}</MaskedValue>
+                </span>
+              </Link>
+              <div className="relative mt-3 h-6 min-w-0 text-[14px] font-medium tabular-nums">
+                <div className={`absolute inset-0 truncate transition-opacity duration-700 ${showDaily ? "opacity-100" : "opacity-0"}`}>
+                  <span className="mr-2 text-secondary">오늘</span>
+                  <span className={isDailyPositive ? "text-up" : "text-down"}>
+                    {displayedDailyReturn >= 0 ? "+" : "-"}
+                    <MaskedValue masked={isMasked}>{formatDisplayMoney(Math.abs(displayedDailyReturn), displayCurrency)}</MaskedValue> (
+                    {formatPercent(dashboardData.todayReturnPercent)})
+                  </span>
+                </div>
+                <div className={`absolute inset-0 truncate transition-opacity duration-700 ${showDaily ? "opacity-0" : "opacity-100"}`}>
+                  <span className="mr-2 text-secondary">누적</span>
+                  <span className={isTotalReturnPositive ? "text-up" : "text-down"}>
+                    {displayedTotalReturn >= 0 ? "+" : "-"}
+                    <MaskedValue masked={isMasked}>{formatDisplayMoney(Math.abs(displayedTotalReturn), displayCurrency)}</MaskedValue> (
+                    {formatPercent(dashboardData.totalReturnPercent)})
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsMasked((value) => !value)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-secondary transition hover:bg-card-subtle hover:text-primary"
+                aria-label={isMasked ? "금액 보이기" : "금액 숨기기"}
+                aria-pressed={isMasked}
+              >
+                {isMasked ? (
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                    <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z" />
+                    <circle cx="10" cy="10" r="2.2" />
+                    <path d="M3.5 3.5l13 13" />
+                  </svg>
+                ) : (
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z" />
+                    <circle cx="10" cy="10" r="2.2" />
+                  </svg>
+                )}
+              </button>
+              <CurrencyToggle
+                value={displayCurrency === "KRW" ? "₩" : "$"}
+                ariaLabel="통화 전환"
+                className="!rounded-full !border-border-strong !font-medium"
+                onToggle={() => setDisplayCurrency((currency) => (currency === "KRW" ? "USD" : "KRW"))}
+              />
+            </div>
+          </div>
+
+          <PortfolioTreemap items={dashboardData.treemapItems} masked={isMasked} />
+        </div>
+
+        <Link
+          href="/portfolio"
+          className="group flex items-center justify-between gap-4 border-t border-border px-5 py-4 transition hover:bg-card-subtle sm:px-7"
+        >
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="truncate text-[14px] text-primary">{month}월 예상 배당금</span>
+            <span className="shrink-0 text-[11px] text-secondary">세전</span>
           </span>
-          <span className="shrink-0 rounded bg-card-subtle px-1.5 py-0.5 text-xs font-semibold text-secondary">
-            세금 0% 적용
+          <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium tabular-nums text-primary">
+            <MaskedValue masked={isMasked}>
+              {formatDisplayMoney(displayCurrency === "KRW" ? dashboardData.monthlyDividendKrw : dashboardData.monthlyDividendUsd, displayCurrency)}
+            </MaskedValue>
+            <span aria-hidden className="text-secondary transition group-hover:translate-x-0.5 group-hover:text-primary">
+              →
+            </span>
           </span>
-        </span>
-        <span className="shrink-0 text-base font-black text-primary">
-          {formatDisplayMoney(
-            displayCurrency === "KRW" ? dashboardData.monthlyDividendKrw : dashboardData.monthlyDividendUsd,
-            displayCurrency,
-          )}{" "}
-          &gt;
-        </span>
-      </Link>
+        </Link>
+      </div>
     </section>
   );
 }
