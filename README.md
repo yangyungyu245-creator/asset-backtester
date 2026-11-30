@@ -100,4 +100,4 @@ npm run dev
 
 ## Credits
 
-Made by 양클로드 x FIRE LIFE
+Made by ANIMA x FIRE LIFE

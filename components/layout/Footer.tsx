@@ -77,7 +77,7 @@ export function Footer() {
             <Link href="/privacy" className="font-medium text-primary/80 transition hover:text-primary">
               개인정보처리방침
             </Link>
-            <span className="mx-2">·</span>made by 양클로드
+            <span className="mx-2">·</span>made by ANIMA
           </p>
         </div>
       </div>
