@@ -42,8 +42,8 @@
 
 ## 등록 순서
 
-1. Search Console: 도메인 속성 대신 **URL 접두어** `https://firelife.vercel.app/` → HTML 태그 방식 → content 값을 환경변수에 → 재배포 → 확인 → 사이트맵 `sitemap.xml` 제출.
-2. 네이버 서치어드바이저: 사이트 등록 → HTML 태그 → 환경변수 → 확인 → 요청 › 사이트맵 제출 `https://firelife.vercel.app/sitemap.xml`.
+1. Search Console: 도메인 속성 대신 **URL 접두어** `https://firezok.kr/` → HTML 태그 방식 → content 값을 환경변수에 → 재배포 → 확인 → 사이트맵 `sitemap.xml` 제출.
+2. 네이버 서치어드바이저: 사이트 등록 → HTML 태그 → 환경변수 → 확인 → 요청 › 사이트맵 제출 `https://firezok.kr/sitemap.xml`.
 3. 애드센스는 색인이 쌓인 뒤(설계 문서 기준 월 1만 세션)에 신청한다. 승인되면 환경변수 두 개.
 
 ## 법적 문구
@@ -59,3 +59,10 @@
 - 전략 페이지(`/strategies/...`, 설계 문서 약 20개)
 - 증권사 제휴 박스 (제휴 프로그램 확보 후)
 - 사이트맵 유형별 분리 (지금 2,300개로 한도 50,000에 한참 못 미쳐 불필요)
+
+## 도메인 (2026-11-30 변경)
+
+- 사이트 이름과 주소는 `lib/site.ts` 한 곳에서 정한다 (`next.config.js`에 주소가 한 번 더 적혀 있다 — 리다이렉트용).
+- `firelife.vercel.app` → `firezok.kr` 308 영구 이동. 단 `google….html`, `naver….html` 소유 확인 파일은 예외
+  (예전 Search Console 속성을 살려 둬야 "주소 변경" 도구를 쓸 수 있다).
+- 새 도메인은 Search Console·네이버에 **새 속성으로 다시 등록**하고 사이트맵을 다시 제출한다.

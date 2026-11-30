@@ -46,7 +46,7 @@ export function Footer() {
             <p className="max-w-[260px] text-[14px] leading-relaxed text-secondary">
               과거로 검증하고, 미래를 설계하세요.
               <br />
-              경제적 자유를 향한 여정, FIRE LIFE와 함께.
+              경제적 자유를 향한 여정, 파이어족과 함께.
             </p>
           </div>
           {columns.map((c) => (

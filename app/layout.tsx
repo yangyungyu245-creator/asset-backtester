@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { SITE_NAME, SITE_NAME_EN, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -7,15 +8,20 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://firelife.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "FIRE LIFE",
-    template: "%s | FIRE LIFE",
+    default: `${SITE_NAME} — 과거로 검증하는 투자 백테스트`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "자기 자산의 미래를 설계하기 위한 툴. 간단 복리 계산, 실제 시장 데이터 기반 백테스트, 종목 정보 탐색을 제공합니다.",
   keywords: [
-    "FIRE LIFE",
+    SITE_NAME,
+    SITE_NAME_EN,
+    "FIRE족",
+    "파이어족 계산기",
+    "조기은퇴 계산기",
     "자산 시뮬레이션",
     "복리 계산기",
     "주식 백테스트",
@@ -23,17 +29,17 @@ export const metadata: Metadata = {
     "DCA 시뮬레이션",
   ],
   openGraph: {
-    title: "FIRE LIFE",
+    title: SITE_NAME,
     description:
-      "경제적 자유를 향한 여정, FIRE LIFE와 함께. 자산의 미래를 계산하고 실제 시장 데이터로 점검하세요.",
+      "경제적 자유를 향한 여정, 파이어족과 함께. 자산의 미래를 계산하고 실제 시장 데이터로 점검하세요.",
     type: "website",
     locale: "ko_KR",
-    siteName: "FIRE LIFE",
+    siteName: SITE_NAME,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FIRE LIFE",
+    title: SITE_NAME,
     description:
       "간단 복리 계산과 실제 종목 데이터 기반 백테스트를 한 곳에서 확인하세요.",
     images: ["/opengraph-image"],

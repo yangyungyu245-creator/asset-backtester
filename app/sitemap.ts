@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { HUBS, MARKET_HUBS } from "@/lib/seo/catalog";
 import { allPairSlugs, allTickers, dataEnd, hubHref, isIndexable } from "@/lib/seo/data";
 
-const baseUrl = "https://firelife.vercel.app";
+import { SITE_URL } from "@/lib/site";
+
+const baseUrl = SITE_URL;
 
 /**
  * 한 파일에 약 2,300개. 사이트맵 한 개 한도(50,000개)보다 훨씬 작아서 쪼개지 않는다.

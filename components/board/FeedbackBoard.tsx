@@ -50,7 +50,7 @@ export function FeedbackBoard() {
     <section className="mx-auto grid max-w-5xl gap-6 py-4 sm:py-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-secondary">FIRE LIFE 게시판</p>
+          <p className="text-sm font-semibold text-secondary">파이어족 게시판</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
             건의/문의 게시판
           </h1>

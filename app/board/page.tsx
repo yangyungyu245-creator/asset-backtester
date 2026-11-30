@@ -11,7 +11,7 @@ export default async function BoardPage() {
   return (
     <section className="mx-auto grid max-w-5xl gap-6 py-4 sm:py-8">
       <div>
-        <p className="text-sm font-semibold text-secondary">FIRE LIFE 커뮤니티</p>
+        <p className="text-sm font-semibold text-secondary">파이어족 커뮤니티</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
           게시판
         </h1>

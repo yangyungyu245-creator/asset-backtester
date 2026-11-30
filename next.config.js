@@ -1,4 +1,23 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+
+// 예전 주소(firelife.vercel.app)로 들어오면 같은 경로의 새 도메인으로 영구 이동.
+// 검색엔진 소유 확인 파일(google…html, naver…html)은 예외 — 예전 속성의 소유권이 살아 있어야
+// Search Console "주소 변경" 도구를 쓸 수 있다.
+// 값은 lib/site.ts와 같아야 한다 (next.config는 TS를 import하지 못해 여기 한 번 더 적는다).
+const SITE_URL = "https://firezok.kr";
+const LEGACY_HOST = "firelife.vercel.app";
+
+const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!google[0-9a-f]+\\.html$|naver[0-9a-f]+\\.html$).*)",
+        has: [{ type: "host", value: LEGACY_HOST }],
+        destination: `${SITE_URL}/:path`,
+        permanent: true,
+      },
+    ];
+  },
+};
 
 module.exports = nextConfig;

@@ -917,7 +917,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
               <h2 className="text-[22px] font-semibold text-primary">가격 차트</h2>
               <p className="mt-1 text-sm text-secondary">
                 {asset?.chartSource === "local"
-                  ? "FIRE LIFE 보유 가격 데이터를 사용합니다."
+                  ? "파이어족 보유 가격 데이터를 사용합니다."
                   : asset?.chartSource === "yahoo"
                     ? "Yahoo Finance 차트 데이터를 사용합니다."
                     : "차트 데이터가 아직 준비되지 않았습니다."}

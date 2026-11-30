@@ -61,7 +61,7 @@ export function Header() {
           href="/"
           className="rounded-lg"
           onClick={() => setIsOpen(false)}
-          aria-label="FIRE LIFE 홈"
+          aria-label="파이어족 홈"
         >
           <Wordmark />
         </Link>
