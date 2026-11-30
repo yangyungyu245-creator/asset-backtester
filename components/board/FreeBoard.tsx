@@ -86,7 +86,7 @@ export function FreeBoard() {
     <section className="mx-auto grid max-w-3xl gap-5 py-4 sm:py-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-secondary">FIRE LIFE 커뮤니티</p>
+          <p className="text-sm font-semibold text-secondary">파이어족 커뮤니티</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
             자유게시판
           </h1>

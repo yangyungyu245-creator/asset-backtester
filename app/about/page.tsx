@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "소개",
-  description: "FIRE LIFE의 투자 시뮬레이션, 종목 검색, 포트폴리오, 배당, 뉴스 기능을 소개합니다.",
+  description: "파이어족의 투자 시뮬레이션, 종목 검색, 포트폴리오, 배당, 뉴스 기능을 소개합니다.",
 };
 
 const features = [
@@ -64,7 +64,7 @@ export default function AboutPage() {
         </Badge>
         <div>
           <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-5xl">
-            FIRE LIFE 🔥
+            파이어족 🔥
           </h1>
           <p className="mt-4 text-lg font-semibold leading-8 text-secondary">
             자산의 미래를 계산하고, 실제 시장 데이터로 점검하고, 내 포트폴리오를 꾸준히 관리하는 투자 도구입니다.

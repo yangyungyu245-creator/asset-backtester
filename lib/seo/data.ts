@@ -7,7 +7,7 @@ import {
   type Hub,
 } from "@/lib/seo/catalog";
 
-export const SITE_URL = "https://firelife.vercel.app";
+export { SITE_URL } from "@/lib/site";
 export const PERIODS = [1, 3, 5, 10] as const;
 export type Period = (typeof PERIODS)[number];
 

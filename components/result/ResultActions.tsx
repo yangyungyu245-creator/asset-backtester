@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SITE_HOST, SITE_NAME } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { encodeScenario } from "@/lib/share/encodeScenario";
 import type { SimulationPoint } from "@/lib/simulation/types";
@@ -215,7 +216,7 @@ export function ResultActions() {
 
     context.fillStyle = "#F2F4F6";
     context.font = "900 56px sans-serif";
-    context.fillText("FIRE LIFE 결과", 104, 132);
+    context.fillText(`${SITE_NAME} 결과`, 104, 132);
 
     context.fillStyle = "#B0B8C1";
     context.font = "28px sans-serif";
@@ -287,7 +288,7 @@ export function ResultActions() {
 
     context.fillStyle = "#B0B8C1";
     context.font = "22px sans-serif";
-    context.fillText("firelife.vercel.app · Yahoo Finance 데이터 · made by 양클로드", 104, 830);
+    context.fillText(`${SITE_HOST} · Yahoo Finance 데이터 · made by 양클로드`, 104, 830);
 
     const link = document.createElement("a");
     link.download = `fire-life-${new Date().toISOString().slice(0, 10)}.png`;

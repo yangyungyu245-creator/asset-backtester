@@ -1,4 +1,5 @@
-/** FIRE LIFE 마크: 불꽃을 위로 오르는 차트 선으로 그린 것. */
+import { SITE_NAME_EN } from "@/lib/site";
+/** 파이어족(FIREZOK) 마크: 불꽃을 위로 오르는 차트 선으로 그린 것. */
 export function LogoMark({ size = 22, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
@@ -21,7 +22,7 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className="text-[13px] font-semibold tracking-[0.22em] text-primary">FIRE LIFE</span>
+      <span className="text-[13px] font-semibold tracking-[0.22em] text-primary">{SITE_NAME_EN}</span>
     </span>
   );
 }

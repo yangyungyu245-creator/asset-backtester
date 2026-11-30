@@ -26,7 +26,7 @@ type SavedSimulation = {
 
 export const metadata: Metadata = {
   title: "마이페이지",
-  description: "관심종목과 저장된 FIRE LIFE 시뮬레이션을 확인합니다.",
+  description: "관심종목과 저장된 파이어족 시뮬레이션을 확인합니다.",
 };
 
 function formatDate(value?: string) {

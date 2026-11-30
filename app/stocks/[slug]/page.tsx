@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StockLogo } from "@/components/asset/StockLogo";
@@ -285,8 +286,8 @@ export default function StockPage({ params }: Props) {
           headline: `${name} ${lp ?? ""}년 수익률 백테스트`,
           dateModified: t.dataEnd,
           inLanguage: "ko-KR",
-          author: { "@type": "Organization", name: "FIRE LIFE", url: SITE_URL },
-          publisher: { "@type": "Organization", name: "FIRE LIFE", url: SITE_URL },
+          author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+          publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           mainEntityOfPage: `${SITE_URL}/stocks/${t.slug}`,
           about: { "@type": "FinancialProduct", name: t.name, alternateName: [t.nameKo, t.ticker] },
         }}

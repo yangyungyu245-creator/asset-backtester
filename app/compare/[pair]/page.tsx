@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { StockLogo } from "@/components/asset/StockLogo";
@@ -271,7 +272,7 @@ export default function ComparePage({ params }: Props) {
           headline: `${na} vs ${nb} 비교`,
           dateModified: a.dataEnd,
           inLanguage: "ko-KR",
-          publisher: { "@type": "Organization", name: "FIRE LIFE", url: SITE_URL },
+          publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           mainEntityOfPage: `${SITE_URL}/compare/${parsed.canonical}`,
         }}
       />
