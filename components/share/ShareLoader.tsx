@@ -49,7 +49,7 @@ function ShareLoaderContent() {
       {error ? (
         <>
           <div>
-            <h1 className="text-2xl font-semibold text-neutral-950 dark:text-neutral-50">
+            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
               공유 URL을 열 수 없습니다
             </h1>
             <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">

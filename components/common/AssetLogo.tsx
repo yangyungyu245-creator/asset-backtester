@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { stockDomains } from "@/lib/data/stock-logos";
 
 export type AssetLogoType = "stock" | "etf" | "index" | "fx" | "crypto" | "other";
@@ -42,7 +42,8 @@ function getLogoUrl(symbol: string): string | null {
     return `https://img.logo.dev/${encodeURIComponent(domain)}?${params.toString()}`;
   }
 
-  return `https://logo.clearbit.com/${domain}`;
+  // Clearbit 무료 로고 API는 종료됐다. 토큰이 없으면 이니셜 배지로.
+  return null;
 }
 
 const BADGE_COLORS = [
@@ -96,13 +97,21 @@ export function AssetLogo({
   className = "",
 }: AssetLogoProps) {
   const [useFallback, setUseFallback] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const pixelSize = resolveSize(size);
   const logoUrl = getLogoUrl(symbol);
+
+  // 하이드레이션 전에 실패한 이미지는 onError를 놓친다. 마운트 때 한 번 더 확인.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setUseFallback(true);
+  }, [logoUrl]);
 
   if (logoUrl && !useFallback) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
+        ref={imgRef}
         src={logoUrl}
         alt={name || symbol}
         width={pixelSize}
@@ -117,17 +126,23 @@ export function AssetLogo({
   }
 
   const [color1, color2] = getHashColor(symbol);
-  const text = getBadgeText(symbol);
+  // 국내·일본 종목은 숫자 코드 대신 이름 첫 글자("00" → "삼성")
+  const text =
+    /^\d/.test(symbol.trim()) && name && name !== symbol
+      ? name.replace(/\s/g, "").slice(0, pixelSize < 30 ? 1 : 2)
+      : getBadgeText(symbol);
   const fontSize = pixelSize < 32 ? 10 : pixelSize < 48 ? 12 : 14;
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-subtle ring-1 ring-white/15 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full font-semibold tracking-tight ${className}`}
       style={{
         width: pixelSize,
         height: pixelSize,
         minWidth: pixelSize,
-        background: `linear-gradient(135deg, ${color1}, ${color2})`,
+        background: `linear-gradient(135deg, ${color1}2E, ${color2}1A)`,
+        boxShadow: `inset 0 0 0 1px ${color1}40`,
+        color: color1,
         fontSize,
       }}
       aria-label={name || symbol}

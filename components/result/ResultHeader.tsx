@@ -40,7 +40,7 @@ export function ResultHeader({
   return (
     <header className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-3xl font-bold tracking-normal text-primary sm:text-[40px]">
+        <h1 className="text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
           고급 백테스트 결과
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-secondary">

@@ -63,7 +63,7 @@ export default function AboutPage() {
           경제적 자유를 향한 여정
         </Badge>
         <div>
-          <h1 className="text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-5xl">
             FIRE LIFE 🔥
           </h1>
           <p className="mt-4 text-lg font-semibold leading-8 text-secondary">
@@ -82,7 +82,7 @@ export default function AboutPage() {
                 {feature.icon}
               </div>
               <div className="min-w-0">
-                <h2 className="text-xl font-bold text-primary">{feature.title}</h2>
+                <h2 className="text-xl font-semibold text-primary">{feature.title}</h2>
                 <ul className="mt-3 grid gap-2 text-sm leading-6 text-secondary">
                   {feature.lines.map((line) => (
                     <li key={line}>{line}</li>

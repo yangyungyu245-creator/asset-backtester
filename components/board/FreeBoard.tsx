@@ -87,7 +87,7 @@ export function FreeBoard() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-secondary">FIRE LIFE 커뮤니티</p>
-          <h1 className="mt-3 text-3xl font-bold text-primary sm:text-[40px]">
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
             자유게시판
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
@@ -134,7 +134,7 @@ export function FreeBoard() {
 
       {hotPosts.length > 0 ? (
         <Card rounded="xl" className="bg-card-subtle">
-          <h2 className="text-sm font-bold text-brand">실시간 인기 글</h2>
+          <h2 className="text-sm font-semibold text-brand">실시간 인기 글</h2>
           <div className="mt-3 grid gap-1">
             {hotPosts.map((post) => (
               <Link
@@ -159,7 +159,7 @@ export function FreeBoard() {
       ) : null}
 
       <section className="grid gap-3">
-        <h2 className="text-base font-bold text-primary">전체 글</h2>
+        <h2 className="text-base font-semibold text-primary">전체 글</h2>
         {loading ? (
           <Card rounded="xl" className="p-8 text-center text-sm text-secondary">
             불러오는 중입니다...

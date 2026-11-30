@@ -158,7 +158,7 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-primary">
+              <h2 className="text-lg font-semibold text-primary">
                 적립 일정
               </h2>
               <p className="mt-1 text-sm text-secondary">

@@ -72,7 +72,7 @@ export default function AdvancedDatesPage() {
     <section className="min-w-0 overflow-hidden py-4 sm:py-8">
       <AdvancedStepper currentStep={1} />
       <div>
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
           시뮬레이션 기간
         </h1>
         <p className="mt-3 text-base leading-7 text-secondary">

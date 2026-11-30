@@ -83,7 +83,7 @@ export default function SimplePage() {
         >
           ← 모드 선택으로
         </Link>
-        <h1 className="mt-4 text-3xl font-bold text-primary sm:text-[40px]">
+        <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
           간단 백테스트
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
@@ -162,7 +162,7 @@ export default function SimplePage() {
           <Card rounded="2xl" padding="lg">
             <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-[22px] font-bold text-primary">
+                <h2 className="text-[22px] font-semibold text-primary">
                   자산 추이
                 </h2>
                 <p className="text-sm text-secondary">
@@ -175,7 +175,7 @@ export default function SimplePage() {
 
           <Card rounded="2xl" padding="sm" className="overflow-hidden">
             <div className="border-b border-border p-5">
-              <h2 className="text-[22px] font-bold text-primary">
+              <h2 className="text-[22px] font-semibold text-primary">
                 연도별 상세
               </h2>
             </div>

@@ -207,7 +207,7 @@ export default function SearchPage() {
   return (
     <div className="grid gap-6 py-4 sm:py-8">
       <section className="grid gap-3">
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
           종목 검색
         </h1>
         <p className="text-base text-secondary">
@@ -229,7 +229,7 @@ export default function SearchPage() {
 
         {showPopular ? (
           <section className="mt-5">
-            <h2 className="mb-3 text-base font-bold text-primary">인기 종목</h2>
+            <h2 className="mb-3 text-base font-semibold text-primary">인기 종목</h2>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {popularTickers.map((ticker) => (
                 <div

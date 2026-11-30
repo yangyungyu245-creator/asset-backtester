@@ -71,7 +71,7 @@ export default async function MyPage() {
   return (
     <section className="grid gap-6 py-4 sm:py-8">
       <div>
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
           마이페이지
         </h1>
         <p className="mt-3 text-sm leading-6 text-secondary">
@@ -101,7 +101,7 @@ export default async function MyPage() {
       <Card rounded="2xl" padding="lg">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-primary">
+            <h2 className="text-xl font-semibold text-primary">
               관심종목
             </h2>
             <p className="mt-1 text-sm text-secondary">{watchlist.length}개</p>
@@ -157,7 +157,7 @@ export default async function MyPage() {
       <Card rounded="2xl" padding="lg">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-primary">
+            <h2 className="text-xl font-semibold text-primary">
               저장된 시뮬레이션
             </h2>
             <p className="mt-1 text-sm text-secondary">

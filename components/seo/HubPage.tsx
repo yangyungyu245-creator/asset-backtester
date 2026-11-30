@@ -25,7 +25,7 @@ export function HubPage({
     <article className="grid grid-cols-1 gap-5">
       <Breadcrumbs items={[{ name: "종목 수익률", href: "/stocks" }, { name: crumbLabel, href }]} />
       <header className="grid gap-3">
-        <h1 className="text-2xl font-extrabold text-primary sm:text-3xl">{title} 수익률 순위</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary sm:text-3xl">{title} 수익률 순위</h1>
         <p className="text-[15px] leading-relaxed text-secondary">
           {intro} {koDate(dataEnd)} 기준, 배당 재투자 수정주가로 계산했습니다.
         </p>

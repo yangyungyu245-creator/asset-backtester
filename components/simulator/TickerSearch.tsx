@@ -190,7 +190,7 @@ export function TickerSearch({
 
       <aside className="rounded-2xl border border-border bg-card p-5 shadow-subtle lg:sticky lg:top-24 lg:self-start">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-bold text-primary">
+          <h2 className="text-sm font-semibold text-primary">
             선택된 종목
           </h2>
           <span className="text-xs text-secondary">

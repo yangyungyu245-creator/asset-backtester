@@ -48,7 +48,7 @@ export function Section({ title, children, id, aside }: { title: string; childre
   return (
     <section id={id} className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-bold text-primary">{title}</h2>
+        <h2 className="text-lg font-semibold text-primary">{title}</h2>
         {aside}
       </div>
       {children}

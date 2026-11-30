@@ -63,7 +63,7 @@ export default function AdvancedTickersPage() {
       <AdvancedStepper currentStep={2} />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
             종목 선택
           </h1>
           <p className="mt-3 text-base leading-7 text-secondary">

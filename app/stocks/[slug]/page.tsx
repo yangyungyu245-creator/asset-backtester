@@ -116,7 +116,7 @@ export default function StockPage({ params }: Props) {
             <p className="text-xs font-semibold text-secondary">
               {categoryLabel(t.category)} · {t.ticker} · 종가 {priceText(t)} ({koDate(t.dataEnd)})
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold leading-tight text-primary sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-3xl">
               {name} {lp ? `${lp}년 수익률 백테스트` : "수익률"}
             </h1>
           </div>

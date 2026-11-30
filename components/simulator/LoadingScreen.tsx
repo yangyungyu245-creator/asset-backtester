@@ -31,7 +31,7 @@ export function LoadingScreen({ onDone }: LoadingScreenProps) {
         <p className="text-sm text-neutral-500 dark:text-neutral-400">
           결과 분석 중...
         </p>
-        <h1 className="mt-3 text-5xl font-semibold text-neutral-950 dark:text-neutral-50">
+        <h1 className="mt-3 text-5xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
           {countdown}
         </h1>
       </div>

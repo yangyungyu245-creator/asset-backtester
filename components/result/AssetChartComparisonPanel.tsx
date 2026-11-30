@@ -223,7 +223,7 @@ export function AssetChartComparisonPanel({
     <section className="grid gap-3">
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-bold text-primary">자산 추이</h2>
+          <h2 className="text-base font-semibold text-primary">자산 추이</h2>
           <p className="mt-1 text-sm text-secondary">
             저장된 포트폴리오와 현재 시나리오를 같은 기간과 적립 조건으로 비교합니다.
           </p>

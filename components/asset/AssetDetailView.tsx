@@ -169,7 +169,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
           <div>
             <p className="text-sm text-info">{asset?.assetType ?? "자산 상세"}</p>
-            <h1 className="mt-2 break-words text-3xl font-semibold text-neutral-950 dark:text-neutral-50">
+            <h1 className="mt-2 break-words text-3xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
               {asset?.nameKo || asset?.name || symbol}
             </h1>
             <p className="mt-2 font-mono text-sm text-neutral-500 dark:text-neutral-400">

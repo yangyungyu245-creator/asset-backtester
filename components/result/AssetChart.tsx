@@ -174,7 +174,7 @@ export function AssetChart({ data, futureStartDate, comparisons = [] }: AssetCha
     <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-[22px] font-bold text-primary">
+          <h2 className="text-[22px] font-semibold text-primary">
             자산 추이
           </h2>
           <p className="mt-1 text-sm text-secondary">

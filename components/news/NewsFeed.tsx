@@ -97,7 +97,7 @@ export default function NewsFeed() {
   if (loading) {
     return (
       <section className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
-        <h2 className="text-[22px] font-bold leading-tight text-primary">경제 뉴스</h2>
+        <h2 className="text-[22px] font-semibold leading-tight text-primary">경제 뉴스</h2>
         <div className="mt-4 space-y-1">
           {Array.from({ length: 4 }, (_, index) => (
             <NewsSkeleton key={index} />
@@ -115,7 +115,7 @@ export default function NewsFeed() {
     <section className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h2 className="text-[22px] font-bold leading-tight text-primary">경제 뉴스</h2>
+          <h2 className="text-[22px] font-semibold leading-tight text-primary">경제 뉴스</h2>
           <p className="mt-1 text-sm text-secondary">주요 경제/증시 헤드라인</p>
         </div>
       </div>

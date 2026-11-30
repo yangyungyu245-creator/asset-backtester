@@ -253,7 +253,7 @@ export default function AdvancedSetupPage() {
     <section className="py-4 sm:py-8">
       <AdvancedStepper currentStep={3} />
       <div>
-        <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
           투자 금액과 비중
         </h1>
         <p className="mt-3 text-base leading-7 text-secondary">
@@ -333,7 +333,7 @@ export default function AdvancedSetupPage() {
         <Card rounded="2xl" padding="lg">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-[22px] font-bold text-primary">
+              <h2 className="text-[22px] font-semibold text-primary">
                 포트폴리오 저장
               </h2>
               <p className="mt-1 text-sm text-secondary">
@@ -369,7 +369,7 @@ export default function AdvancedSetupPage() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-bold text-primary">
+              <h2 className="text-xl font-semibold text-primary">
                 포트폴리오에서 불러오기
               </h2>
               <button

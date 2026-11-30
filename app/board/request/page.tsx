@@ -22,7 +22,7 @@ export default async function BoardRequestPage({ searchParams }: RequestPageProp
           <p className="text-sm font-semibold text-secondary">
             커뮤니티 종목 요청
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-normal text-primary sm:text-[40px]">
+          <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
             종목 추가 요청
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">

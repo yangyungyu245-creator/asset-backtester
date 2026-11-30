@@ -670,7 +670,7 @@ function SimulationPanel({ symbol }: { symbol: string }) {
   return (
     <div className="grid gap-4">
       <Card rounded="2xl" padding="lg" className="bg-brand-bg">
-        <h2 className="text-[22px] font-bold text-primary">
+        <h2 className="text-[22px] font-semibold text-primary">
           이 종목으로 시뮬레이션
         </h2>
         <p className="mt-2 text-sm leading-6 text-secondary">
@@ -807,7 +807,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
                 assetType={asset?.kind}
                 size="lg"
               />
-              <h1 className="break-words text-[28px] font-bold leading-tight text-primary">
+              <h1 className="break-words text-[28px] font-semibold tracking-[-0.03em] leading-tight text-primary">
                 {displayName}
               </h1>
               <Badge variant="neutral" className="font-mono">{symbol}</Badge>
@@ -914,7 +914,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
         <Card rounded="2xl" padding="lg">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
             <div>
-              <h2 className="text-[22px] font-bold text-primary">가격 차트</h2>
+              <h2 className="text-[22px] font-semibold text-primary">가격 차트</h2>
               <p className="mt-1 text-sm text-secondary">
                 {asset?.chartSource === "local"
                   ? "FIRE LIFE 보유 가격 데이터를 사용합니다."
@@ -1006,7 +1006,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
           {asset.fields.description ? (
             <Card rounded="2xl" padding="lg">
               <div className="flex items-center gap-2">
-                <h2 className="text-[22px] font-bold text-primary">기업 개요</h2>
+                <h2 className="text-[22px] font-semibold text-primary">기업 개요</h2>
                 <Badge variant="neutral">원문</Badge>
               </div>
               <p className="mt-3 line-clamp-[8] text-sm leading-7 text-secondary">
@@ -1016,7 +1016,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
           ) : null}
 
           <Card rounded="2xl" padding="lg">
-            <h2 className="text-[22px] font-bold text-primary">주요 지표</h2>
+            <h2 className="text-[22px] font-semibold text-primary">주요 지표</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {metricItems.map(([label, value]) => (
                 <KeyMetricCard key={label} label={label} value={value} />
@@ -1025,7 +1025,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
           </Card>
 
           <Card rounded="2xl" padding="lg">
-            <h2 className="text-[22px] font-bold text-primary">기업 정보</h2>
+            <h2 className="text-[22px] font-semibold text-primary">기업 정보</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {companyItems.map(([label, value]) => (
                 <KeyMetricCard key={label} label={label} value={String(value)} />

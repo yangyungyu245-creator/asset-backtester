@@ -200,7 +200,7 @@ export function MarketIndicesWidget() {
     <section className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-[22px] font-bold leading-tight text-primary">
+          <h2 className="text-[22px] font-semibold leading-tight text-primary">
             오늘의 시장
           </h2>
           <p className="mt-1 text-sm text-secondary">

@@ -141,7 +141,7 @@ export default function ComparePage({ params }: Props) {
           <span className="text-sm font-bold text-secondary">VS</span>
           <StockLogo symbol={b.ticker} name={b.nameKo} size="md" />
         </div>
-        <h1 className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary sm:text-3xl">
           {na} vs {nb} 비교{p ? ` — ${p}년 수익률과 위험` : ""}
         </h1>
         <p className="text-sm text-secondary">

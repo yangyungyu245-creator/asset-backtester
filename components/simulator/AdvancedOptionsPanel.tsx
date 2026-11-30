@@ -39,7 +39,7 @@ export function AdvancedOptionsPanel({
 }: AdvancedOptionsPanelProps) {
   return (
     <Card rounded="2xl" padding="lg">
-      <h2 className="text-[22px] font-bold text-primary">
+      <h2 className="text-[22px] font-semibold text-primary">
         고급 옵션
       </h2>
       <div className="mt-5 grid gap-4">

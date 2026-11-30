@@ -154,7 +154,7 @@ export function AddToPortfolioButton({
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-bold text-primary">
+              <h2 className="text-xl font-semibold text-primary">
                 포트폴리오에 {symbol} 추가
               </h2>
               <button

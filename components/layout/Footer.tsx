@@ -1,51 +1,74 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/brand/Logo";
+
+const columns: { title: string; links: [string, string][] }[] = [
+  {
+    title: "서비스",
+    links: [
+      ["/simple", "간단 백테스트"],
+      ["/advanced/dates", "고급 백테스트"],
+      ["/search", "종목 검색"],
+      ["/board", "게시판"],
+      ["/request", "종목 추가 요청"],
+    ],
+  },
+  {
+    title: "수익률",
+    links: [
+      ["/stocks", "종목별 10년 수익률"],
+      ["/sectors/semiconductor", "반도체 순위"],
+      ["/etf/index", "지수 ETF 비교"],
+      ["/etf/dividend", "배당 ETF 비교"],
+      ["/etf/leveraged", "레버리지 ETF"],
+      ["/sectors/crypto", "비트코인·가상자산"],
+    ],
+  },
+  {
+    title: "많이 찾는 비교",
+    links: [
+      ["/compare/qqq-vs-spy", "QQQ vs SPY"],
+      ["/compare/schd-vs-spy", "SCHD vs SPY"],
+      ["/compare/jepi-vs-schd", "JEPI vs SCHD"],
+      ["/compare/amd-vs-nvda", "NVDA vs AMD"],
+      ["/compare/000660-ks-vs-005930-ks", "삼성전자 vs SK하이닉스"],
+      ["/compare", "전체 비교 →"],
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card-subtle px-4 py-10 text-xs text-secondary sm:px-6">
-      <div className="mx-auto grid w-full max-w-5xl gap-8 md:grid-cols-[1.1fr_1.4fr_auto] md:items-start">
-        <div className="grid gap-2">
-          <p className="font-extrabold tracking-wide text-primary">🔥 FIRE LIFE</p>
-          <p>경제적 자유를 향한 여정, FIRE LIFE와 함께</p>
-        </div>
-
-        <div className="grid gap-2">
-          <p>데이터: Yahoo Finance · 매주 월요일 새벽 3시(KST) 자동 갱신</p>
-          <p>
-            본 시뮬레이션은 과거 데이터 기반 추정이며 실제 투자 결과를 보장하지
-            않습니다.
-          </p>
-        </div>
-
-        <nav className="grid gap-1.5 md:col-span-3 md:grid-cols-4" aria-label="수익률 바로가기">
-          {[
-            ["/stocks", "종목별 10년 수익률"],
-            ["/compare", "종목 비교"],
-            ["/compare/qqq-vs-spy", "QQQ vs SPY"],
-            ["/compare/schd-vs-spy", "SCHD vs SPY"],
-            ["/sectors/semiconductor", "반도체 수익률 순위"],
-            ["/etf/index", "지수 ETF 비교"],
-            ["/etf/dividend", "배당 ETF 비교"],
-            ["/etf/leveraged", "레버리지 ETF 장기 수익률"],
-            ["/stocks/nvda", "엔비디아 10년 수익률"],
-            ["/stocks/005930-ks", "삼성전자 10년 수익률"],
-            ["/stocks/spy", "S&P500 10년 수익률"],
-            ["/sectors/crypto", "비트코인 수익률"],
-          ].map(([href, label]) => (
-            <Link key={href} href={href} className="transition hover:text-primary">
-              {label}
-            </Link>
+    <footer className="mt-24 border-t border-border">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-16 sm:px-6">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_repeat(3,1fr)]">
+          <div className="grid content-start gap-4">
+            <Wordmark />
+            <p className="max-w-[260px] text-[14px] leading-relaxed text-secondary">
+              과거로 검증하고, 미래를 설계하세요.
+              <br />
+              경제적 자유를 향한 여정, FIRE LIFE와 함께.
+            </p>
+          </div>
+          {columns.map((c) => (
+            <nav key={c.title} aria-label={c.title} className="grid content-start gap-3">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-secondary">{c.title}</p>
+              {c.links.map(([href, label]) => (
+                <Link key={href} href={href} className="w-fit text-[14px] text-secondary transition hover:text-primary">
+                  {label}
+                </Link>
+              ))}
+            </nav>
           ))}
-        </nav>
+        </div>
 
-        <div className="grid gap-2 md:text-right">
-          <p>made by 양클로드</p>
-          <Link
-            href="/request"
-            className="font-semibold text-brand transition hover:text-brand-dark"
-          >
-            종목 추가 요청 →
-          </Link>
+        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-[12px] leading-relaxed text-secondary md:flex-row md:items-center md:justify-between">
+          <p>데이터 Yahoo Finance · 매주 월요일 03:00(KST) 자동 갱신 · 과거 데이터 기반 추정이며 실제 투자 결과를 보장하지 않습니다.</p>
+          <p className="shrink-0">
+            <Link href="/about" className="transition hover:text-primary">
+              소개
+            </Link>
+            <span className="mx-2">·</span>made by 양클로드
+          </p>
         </div>
       </div>
     </footer>

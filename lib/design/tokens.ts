@@ -49,7 +49,8 @@ export const radius = {
 };
 
 export const shadow = {
-  subtle: "0 1px 3px rgba(0, 0, 0, 0.04)",
-  medium: "0 4px 12px rgba(0, 0, 0, 0.08)",
-  strong: "0 8px 24px rgba(0, 0, 0, 0.12)",
+  subtle: "0 1px 2px rgba(0, 0, 0, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.35)",
+  medium: "0 2px 4px rgba(0, 0, 0, 0.12), 0 16px 40px -20px rgba(0, 0, 0, 0.5)",
+  strong: "0 4px 8px rgba(0, 0, 0, 0.16), 0 24px 64px -24px rgba(0, 0, 0, 0.6)",
+  glow: "0 0 0 1px rgba(255, 107, 53, 0.35), 0 12px 40px -12px rgba(255, 107, 53, 0.45)",
 };

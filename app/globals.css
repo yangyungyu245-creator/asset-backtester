@@ -4,19 +4,22 @@
 
 :root {
   color-scheme: dark;
-  --bg-page: #111114;
-  --bg-card: #18181D;
-  --bg-card-subtle: #24242C;
-  --text-primary: #FFFFFF;
-  --text-secondary: #B0B8C1;
-  --border: #2D2D36;
+  --bg-page: #000000;
+  --bg-card: #0D0D10;
+  --bg-card-subtle: #16161A;
+  --text-primary: #F4F4F5;
+  --text-secondary: #8E8E96;
+  --border: #1F1F24;
+  --border-strong: #2E2E35;
+  --glow: rgba(255, 255, 255, 0.035);
+  --card-highlight: rgba(255, 255, 255, 0.035);
   --chart-value: #38bdf8;
   --chart-down: #3182F6;
   --chart-contribution: #94a3b8;
   --chart-grid: rgba(148, 163, 184, 0.2);
   --chart-axis: #a3a3a3;
-  --donut-stroke: #18181D;
-  --tooltip-bg: #18181D;
+  --donut-stroke: #0D0D10;
+  --tooltip-bg: #16161A;
   --tooltip-text: #f5f5f5;
 }
 
@@ -27,20 +30,69 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--bg-page);
+  background:
+    radial-gradient(1100px 520px at 50% -180px, var(--glow), transparent 70%),
+    var(--bg-page);
+  background-repeat: no-repeat;
   color: var(--text-primary);
-  font-family: -apple-system, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR",
-    sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-feature-settings: "ss05", "tnum" 0;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums,
+.text-numeric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 107, 53, 0.7);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* 카드 위쪽 가장자리의 은은한 하이라이트 — 깊이감 */
+.surface {
+  background: linear-gradient(180deg, var(--card-highlight), transparent 120px), var(--bg-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html.light {
   color-scheme: light;
-  --bg-page: #FFFFFF;
+  --bg-page: #F7F8FA;
   --bg-card: #FFFFFF;
   --bg-card-subtle: #F2F4F6;
   --text-primary: #191F28;
   --text-secondary: #6B7684;
   --border: #E5E8EB;
+  --border-strong: #D1D6DB;
+  --glow: rgba(255, 107, 53, 0.07);
+  --card-highlight: rgba(255, 255, 255, 0);
   --chart-value: #2563eb;
   --chart-down: #3182F6;
   --chart-contribution: #64748b;
@@ -52,7 +104,6 @@ html.light {
 }
 
 html.light body {
-  background: var(--bg-page);
   color: var(--text-primary);
 }
 
@@ -91,4 +142,52 @@ input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   margin: 0;
   appearance: none;
+}
+
+/* ---------- 홈 히어로: 떠다니는 카드 ---------- */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(0, var(--dy, -12px), 0) rotate(calc(var(--r, 0deg) + var(--dr, 1.2deg)));
+  }
+}
+
+.drift {
+  animation: drift var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.text-ember {
+  background: linear-gradient(100deg, #ff8a5b 0%, #ffb38a 45%, #ffd9c2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .text-ember {
+  background: linear-gradient(100deg, #e5571e 0%, #ff6b35 50%, #ff9a6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }

@@ -180,7 +180,7 @@ function Modal({
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
       <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-bold text-primary">{title}</h2>
+          <h2 className="text-xl font-semibold text-primary">{title}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -500,7 +500,7 @@ export function PortfolioManager() {
     <section className="grid gap-6 py-4 sm:py-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-primary sm:text-[40px]">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-[40px]">
             내 포트폴리오
           </h1>
           <p className="mt-3 text-base leading-7 text-secondary">
@@ -612,7 +612,7 @@ export function PortfolioManager() {
                   <>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h2 className="text-2xl font-bold text-primary">
+                        <h2 className="text-2xl font-semibold text-primary">
                           {selectedPortfolio.name}
                         </h2>
                         {selectedPortfolio.description ? (

@@ -16,7 +16,7 @@ export default function CompareIndex() {
     <article className="grid grid-cols-1 gap-5">
       <Breadcrumbs items={[{ name: "종목 비교", href: "/compare" }]} />
       <header className="grid gap-2">
-        <h1 className="text-2xl font-extrabold text-primary sm:text-3xl">종목 비교</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary sm:text-3xl">종목 비교</h1>
         <p className="text-[15px] text-secondary">
           {targets.length}개 인기 종목의 모든 조합을 비교할 수 있습니다. {koDate(dataEnd)} 기준.
         </p>

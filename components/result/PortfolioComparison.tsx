@@ -173,7 +173,7 @@ export function PortfolioComparison({
   return (
     <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
       <div>
-        <h2 className="text-[22px] font-bold text-primary">
+        <h2 className="text-[22px] font-semibold text-primary">
           포트폴리오 변화
         </h2>
         <p className="mt-1 text-sm text-secondary">

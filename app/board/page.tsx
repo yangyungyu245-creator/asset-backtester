@@ -12,7 +12,7 @@ export default async function BoardPage() {
     <section className="mx-auto grid max-w-5xl gap-6 py-4 sm:py-8">
       <div>
         <p className="text-sm font-semibold text-secondary">FIRE LIFE 커뮤니티</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-normal text-primary sm:text-[40px]">
+        <h1 className="mt-3 text-3xl font-semibold tracking-normal text-primary sm:text-[40px]">
           게시판
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-secondary">
@@ -25,7 +25,7 @@ export default async function BoardPage() {
           <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-primary">자유게시판</h2>
+                <h2 className="text-xl font-semibold text-primary">자유게시판</h2>
                 <p className="mt-2 text-sm leading-6 text-secondary">
                   투자 이야기와 서비스 사용 팁을 익명으로 자유롭게 나눠보세요.
                 </p>
@@ -41,7 +41,7 @@ export default async function BoardPage() {
           <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-primary">건의/문의 게시판</h2>
+                <h2 className="text-xl font-semibold text-primary">건의/문의 게시판</h2>
                 <p className="mt-2 text-sm leading-6 text-secondary">
                   기능 요청, 버그 신고, 개선 사항을 남겨주세요.
                 </p>
@@ -57,7 +57,7 @@ export default async function BoardPage() {
           <Card rounded="2xl" padding="lg" className="transition hover:bg-card-subtle">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-primary">종목 요청</h2>
+                <h2 className="text-xl font-semibold text-primary">종목 요청</h2>
                 <p className="mt-2 text-sm leading-6 text-secondary">
                   추가하고 싶은 종목을 요청하세요.
                 </p>

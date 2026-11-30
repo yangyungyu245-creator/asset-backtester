@@ -67,7 +67,7 @@ export function YearlyTable({ rows, timeSeries, initialAmount }: YearlyTableProp
     <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-subtle">
       <div className="flex flex-col gap-4 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-[22px] font-bold text-primary">
+          <h2 className="text-[22px] font-semibold text-primary">
             상세 내역
           </h2>
           <p className="mt-1 text-sm text-secondary">

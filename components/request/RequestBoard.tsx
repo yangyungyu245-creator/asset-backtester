@@ -97,7 +97,7 @@ export function RequestBoard({
 
       <section className="grid gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-primary">
+          <h2 className="text-base font-semibold text-primary">
             요청 목록
           </h2>
           <span className="text-sm text-secondary">
@@ -156,7 +156,7 @@ export function RequestBoard({
                 </p>
                 <h2
                   id="requestFormTitle"
-                  className="mt-1 text-xl font-bold text-primary"
+                  className="mt-1 text-xl font-semibold text-primary"
                 >
                   새 요청 작성
                 </h2>

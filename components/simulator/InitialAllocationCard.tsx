@@ -49,7 +49,7 @@ export function InitialAllocationCard({
     <Card rounded="2xl" padding="lg">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-[22px] font-bold text-primary">
+          <h2 className="text-[22px] font-semibold text-primary">
             초기 투자금 배분
           </h2>
           <p className="mt-1 text-sm text-secondary">

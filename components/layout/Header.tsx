@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { Wordmark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { isAuthConfigured } from "@/lib/auth/status";
 import { createClient } from "@/lib/supabase/client";
@@ -54,21 +55,19 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-page/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/65 backdrop-blur-xl backdrop-saturate-150 [html.light_&]:border-black/[0.06] [html.light_&]:bg-white/75">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-lg text-base text-primary focus:outline-none focus:ring-2 focus:ring-brand/35"
+          className="rounded-lg"
           onClick={() => setIsOpen(false)}
+          aria-label="FIRE LIFE 홈"
         >
-          <span className="text-2xl leading-none" aria-hidden="true">
-            🔥
-          </span>
-          <span className="font-extrabold tracking-wide">FIRE LIFE</span>
+          <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <nav className="flex items-center gap-1" aria-label="주요 메뉴">
+        <div className="hidden items-center gap-1 md:flex">
+          <nav className="mr-3 flex items-center gap-0.5" aria-label="주요 메뉴">
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
@@ -78,10 +77,8 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-3 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand/35 ${
-                    active
-                      ? "bg-card-subtle text-primary"
-                      : "text-secondary hover:bg-card-subtle hover:text-primary"
+                  className={`relative rounded-full px-3.5 py-2 text-[14px] font-medium transition duration-200 ${
+                    active ? "text-primary" : "text-secondary hover:text-primary"
                   }`}
                 >
                   {item.label}
@@ -93,24 +90,22 @@ export function Header() {
             <>
               <Link
                 href="/portfolio"
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand/35 ${
-                  pathname.startsWith("/portfolio")
-                    ? "bg-card-subtle text-primary"
-                    : "text-secondary hover:bg-card-subtle hover:text-primary"
+                className={`rounded-full px-3.5 py-2 text-[14px] font-medium transition ${
+                  pathname.startsWith("/portfolio") ? "text-primary" : "text-secondary hover:text-primary"
                 }`}
               >
                 포트폴리오
               </Link>
               <Link
                 href="/mypage"
-                className="max-w-[150px] truncate rounded-lg px-3 py-2 text-sm font-semibold text-secondary transition hover:bg-card-subtle hover:text-primary focus:outline-none focus:ring-2 focus:ring-brand/35"
+                className="max-w-[150px] truncate rounded-full px-3.5 py-2 text-[14px] font-medium text-secondary transition hover:text-primary"
               >
                 {userLabel}
               </Link>
               <button
                 type="button"
                 onClick={signOut}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-secondary transition hover:bg-card-subtle hover:text-primary focus:outline-none focus:ring-2 focus:ring-brand/35"
+                className="rounded-full px-3.5 py-2 text-[14px] font-medium text-secondary transition hover:text-primary"
               >
                 로그아웃
               </button>
@@ -118,7 +113,7 @@ export function Header() {
           ) : (
             <Link
               href={loginHref}
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-secondary transition hover:bg-card-subtle hover:text-primary focus:outline-none focus:ring-2 focus:ring-brand/35"
+              className="rounded-full border border-border-strong px-4 py-1.5 text-[13px] font-medium text-primary transition hover:bg-white/5 [html.light_&]:hover:bg-black/5"
             >
               로그인
             </Link>
@@ -133,7 +128,7 @@ export function Header() {
             aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition hover:bg-white/5"
           >
             <span className="grid gap-1.5" aria-hidden="true">
               <span
@@ -158,7 +153,7 @@ export function Header() {
 
       {isOpen ? (
         <nav
-          className="border-t border-border bg-page px-4 py-3 md:hidden"
+          className="h-[calc(100vh-64px)] overflow-y-auto border-t border-white/[0.06] bg-page px-4 py-6 md:hidden"
           aria-label="주요 메뉴"
         >
           <div className="mx-auto grid w-full max-w-5xl gap-2">
@@ -172,10 +167,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`rounded-xl px-4 py-4 text-base font-bold transition focus:outline-none focus:ring-2 focus:ring-brand/35 ${
-                    active
-                      ? "bg-card-subtle text-primary"
-                      : "text-primary hover:bg-card-subtle"
+                  className={`rounded-xl px-2 py-3 text-[26px] font-medium tracking-[-0.03em] transition ${
+                    active ? "text-primary" : "text-secondary hover:text-primary"
                   }`}
                 >
                   {item.label}

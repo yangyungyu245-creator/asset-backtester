@@ -35,7 +35,7 @@ export default function StocksIndex() {
     <article className="grid grid-cols-1 gap-5">
       <Breadcrumbs items={[{ name: "종목 수익률", href: "/stocks" }]} />
       <header className="grid gap-2">
-        <h1 className="text-2xl font-extrabold text-primary sm:text-3xl">종목별 수익률 백테스트</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary sm:text-3xl">종목별 수익률 백테스트</h1>
         <p className="text-[15px] text-secondary">
           {all.length}개 종목의 과거 수익률을 같은 기준으로 계산했습니다. {koDate(dataEnd)} 기준 · 매주 갱신.
         </p>
