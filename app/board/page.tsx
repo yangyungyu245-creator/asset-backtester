@@ -29,14 +29,21 @@ export default async function BoardPage() {
       badge: "메인",
     },
     {
-      href: "/board/feedback",
+      href: "/hall",
       no: "02",
+      title: "명예의 전당",
+      desc: "내 포트폴리오를 출품하면 최근 10년 성적으로 자동 채점해 순위를 매깁니다. 숫자는 조작할 수 없어요.",
+      badge: "NEW",
+    },
+    {
+      href: "/board/feedback",
+      no: "03",
       title: "건의 · 문의",
       desc: "필요한 기능, 불편한 점, 버그를 알려주세요. 운영자가 직접 답합니다.",
     },
     {
       href: "/board/request",
-      no: "03",
+      no: "04",
       title: "종목 요청",
       desc: "아직 없는 종목을 요청하면 매주 데이터 갱신 때 추가를 검토합니다.",
       meta: `${requests.length}건 접수`,
@@ -58,7 +65,7 @@ export default async function BoardPage() {
         </p>
       </header>
 
-      <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {boards.map((b) => (
           <Link
             key={b.href}

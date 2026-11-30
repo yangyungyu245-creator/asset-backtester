@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TickerChips } from "@/components/community/PostText";
+import { stripMarker } from "@/lib/hall/portfolio";
 import { getHotPosts, getPosts } from "@/lib/free-board/actions";
 import type { FreeBoardSort, FreePost } from "@/lib/types/free-board";
 
@@ -42,7 +43,7 @@ function PostRow({ post }: { post: FreePost }) {
             {post.title}
           </h3>
           <p className="mt-1.5 line-clamp-2 whitespace-pre-wrap break-words text-[14px] leading-6 text-secondary">
-            {post.content}
+            {stripMarker(post.content)}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Meta post={post} />
