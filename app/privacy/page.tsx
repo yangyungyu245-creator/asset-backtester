@@ -60,7 +60,7 @@ export default function PrivacyPage() {
                 <Link href="/board/feedback" className="text-primary underline underline-offset-4">
                   건의·문의 게시판
                 </Link>
-                (비공개 글)으로 보내 주세요. 본인이 쓴 게시글·댓글은 화면에서 직접 지울 수 있습니다.
+                (비공개 글)으로 보내 주세요. 저장한 데이터와 내가 쓴 글은 <strong>마이페이지 → 내 데이터 삭제</strong>에서 직접 한 번에 지울 수 있습니다.
               </p>
             </>
           ),

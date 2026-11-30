@@ -3,6 +3,7 @@ import { HUBS, MARKET_HUBS } from "@/lib/seo/catalog";
 import { allPairSlugs, allTickers, dataEnd, hubHref, isIndexable } from "@/lib/seo/data";
 
 import { SITE_URL } from "@/lib/site";
+import { STRATEGIES } from "@/lib/strategies/catalog";
 
 const baseUrl = SITE_URL;
 
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.6,
   }));
 
-  const hubs = ["/stocks", "/compare", "/hall", "/board", ...HUBS.map(hubHref), ...MARKET_HUBS.map((m) => `/markets/${m.slug}`)].map((path) => ({
+  const hubs = ["/stocks", "/compare", "/hall", "/board", "/strategies", ...STRATEGIES.map((s) => `/strategies/${s.slug}`), ...HUBS.map(hubHref), ...MARKET_HUBS.map((m) => `/markets/${m.slug}`)].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: updated,
     changeFrequency: "weekly" as const,

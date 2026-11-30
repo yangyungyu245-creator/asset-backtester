@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { parseMarker, stripMarker } from "@/lib/hall/portfolio";
 import { scorePortfolio, type HallScore } from "@/lib/hall/score";
 import { dataEnd, drop, koDate, pct } from "@/lib/seo/data";
+import { STRATEGIES } from "@/lib/strategies/catalog";
 
 export const revalidate = 300;
 
@@ -220,6 +221,38 @@ export default async function HallPage({ searchParams }: { searchParams: { sort?
           ) : null}
         </>
       )}
+
+      {/* 기준선: 사용자 출품작이 아니라, 넘어야 할 "유명한 전략"들. 전당이 비어 보여도 비교 기준은 항상 있다 */}
+      <section aria-label="기준선">
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Benchmarks</p>
+            <h2 className="mt-2 text-[22px] font-medium tracking-[-0.03em] text-primary">넘어야 할 기준선</h2>
+            <p className="mt-1 text-[13px] text-secondary">출품작이 아니라 비교용입니다. 같은 규칙으로 채점한 유명한 전략들.</p>
+          </div>
+          <Link href="/strategies" className="shrink-0 text-[13px] text-secondary transition hover:text-primary">
+            전략 자세히 →
+          </Link>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {STRATEGIES.map((s) => ({ s, score: scorePortfolio(s.holdings) }))
+            .filter((x): x is { s: (typeof STRATEGIES)[number]; score: HallScore } => !("error" in x.score))
+            .sort((a, b) => b.score.cagr - a.score.cagr)
+            .map(({ s, score }) => (
+              <Link
+                key={s.slug}
+                href={`/strategies/${s.slug}`}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 transition hover:border-border-strong"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-[14px] font-medium text-primary">{s.title}</span>
+                  <span className="mt-0.5 block text-[12px] tabular-nums text-secondary">최대낙폭 -{drop(score.mdd)}</span>
+                </span>
+                <span className={`shrink-0 text-[16px] font-semibold tabular-nums ${score.cagr >= 0 ? "text-up" : "text-down"}`}>연 {pct(score.cagr)}</span>
+              </Link>
+            ))}
+        </div>
+      </section>
 
       <p className="rounded-xl bg-card-subtle px-4 py-3 text-[12px] leading-6 text-secondary">
         채점 기준: {koDate(dataEnd)} 데이터 기준 최근 10년 월말 수정주가, 첫 달 비중대로 매수 후 보유, 각 종목 거래 통화 기준(환율 제외), 세금·수수료
