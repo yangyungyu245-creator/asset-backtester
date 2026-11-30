@@ -14,7 +14,7 @@ const navItems = [
   { href: "/advanced/dates", label: "고급 모드", match: "/advanced" },
   { href: "/search", label: "종목 검색" },
   { href: "/stocks", label: "수익률 순위", match: "/stocks" },
-  { href: "/board", label: "게시판", match: "/board" },
+  { href: "/board", label: "커뮤니티", match: "/board" },
   { href: "/about", label: "소개" },
 ];
 

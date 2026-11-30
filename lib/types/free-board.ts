@@ -27,4 +27,4 @@ export type FreeLike = {
   created_at: string;
 };
 
-export type FreeBoardSort = "latest" | "popular";
+export type FreeBoardSort = "latest" | "popular" | "comments";

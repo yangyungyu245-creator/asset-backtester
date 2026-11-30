@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.6,
   }));
 
-  const hubs = ["/stocks", "/compare", ...HUBS.map(hubHref), ...MARKET_HUBS.map((m) => `/markets/${m.slug}`)].map((path) => ({
+  const hubs = ["/stocks", "/compare", "/hall", "/board", ...HUBS.map(hubHref), ...MARKET_HUBS.map((m) => `/markets/${m.slug}`)].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: updated,
     changeFrequency: "weekly" as const,

@@ -3,6 +3,7 @@ import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StockLogo } from "@/components/asset/StockLogo";
+import { TickerTalk } from "@/components/community/TickerTalk";
 import { AdSlot } from "@/components/seo/AdSlot";
 import { DcaCalculator } from "@/components/seo/DcaCalculator";
 import { GrowthChart } from "@/components/seo/GrowthChart";
@@ -239,6 +240,8 @@ export default function StockPage({ params }: Props) {
       </Section>
 
       <CtaBox symbol={t.ticker} />
+
+      <TickerTalk ticker={t.ticker} name={short} />
 
       {pairs.length ? (
         <Section title={`${josa(short, "과", "와")} 비교해 보기`}>

@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
+import { PostText } from "@/components/community/PostText";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -241,11 +244,11 @@ export function FreeDetail({ id }: { id: string }) {
 
   return (
     <section className="mx-auto grid max-w-3xl gap-6 py-4 sm:py-8">
-      <Button href="/board/free" variant="ghost" className="w-fit">
-        목록으로
-      </Button>
+      <Link href="/board/free" className="w-fit text-[13px] text-secondary transition hover:text-primary">
+        ← 라운지
+      </Link>
 
-      <article className="rounded-xl border border-border bg-card p-5 shadow-subtle sm:p-7">
+      <article className="rounded-[24px] border border-border bg-card p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-secondary">
           <span>익명</span>
           <span aria-hidden="true">·</span>
@@ -263,9 +266,11 @@ export function FreeDetail({ id }: { id: string }) {
           {post.title}
         </h1>
 
-        <div className="mt-6 whitespace-pre-wrap break-words border-y border-border py-6 text-base leading-8 text-primary">
-          {post.content}
-        </div>
+        <PostText
+          text={post.content}
+          className="mt-6 whitespace-pre-wrap break-words border-y border-border py-6 text-[16px] leading-8 text-primary"
+        />
+        <p className="mt-3 text-[12px] text-secondary">개인 의견이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
