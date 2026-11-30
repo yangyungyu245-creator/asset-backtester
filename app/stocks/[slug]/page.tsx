@@ -12,6 +12,7 @@ import { YearlyBars } from "@/components/seo/YearlyBars";
 import {
   PERIODS,
   SITE_URL,
+  alignSeries,
   allTickers,
   benchmarkFor,
   benchmarkLabel,
@@ -31,6 +32,7 @@ import {
   pairSlug,
   pairsFor,
   pct,
+  periodSeries,
   priceText,
   rankKey,
   shortName,
@@ -96,10 +98,11 @@ export default function StockPage({ params }: Props) {
         .sort((a, b) => rankKey(b) - rankKey(a))
         .slice(0, 6)
     : [];
-  const chartMonths = lp ? lp * 12 + 1 : t.monthly.length;
-  const own = t.monthly.slice(-chartMonths);
-  const benchSeries = bench ? bench.monthly.filter(([mm]) => own.some(([o]) => o === mm)) : [];
-  const alignedOwn = bench ? own.filter(([mm]) => benchSeries.some(([b]) => b === mm)) : own;
+  const ownFull = lp ? periodSeries(t, lp) : [];
+  const benchFull = lp && bench ? periodSeries(bench, lp) : [];
+  const aligned = benchFull.length > 1 ? alignSeries(ownFull, benchFull) : { a: ownFull, b: [] as [string, number][] };
+  const alignedOwn = aligned.a;
+  const benchSeries = aligned.b;
 
   return (
     <article className="grid grid-cols-1 gap-5">

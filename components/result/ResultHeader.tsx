@@ -47,6 +47,9 @@ export function ResultHeader({
         <p className="mt-3 max-w-3xl text-[14px] leading-6 text-secondary">
           {summary}
         </p>
+        <p className="mt-2 text-[12px] leading-5 text-secondary">
+          데이터: Yahoo Finance 수정주가(배당·분할 반영) · 세금·수수료 제외 · 과거 성과이며 미래 수익을 보장하지 않습니다
+        </p>
         {options.inflationAdjusted ? (
           <p className="mt-2 text-[12px] text-secondary">
             실질가치 표시 중: 시작 시점 기준, 연 2% 인플레이션을 가정해 환산했습니다.

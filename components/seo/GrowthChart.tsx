@@ -98,7 +98,7 @@ export function GrowthChart({ series, log = false, title }: { series: Series[]; 
             {s.label} {`${s.vals[s.vals.length - 1] >= 100 ? "+" : ""}${Math.round(s.vals[s.vals.length - 1] - 100).toLocaleString("ko-KR")}%`}
           </span>
         ))}
-        <span>{useLog ? "로그 눈금 · " : ""}월말 수정주가 기준, 시작=0%</span>
+        <span>{useLog ? "로그 눈금 · " : ""}시작일 가격=0%, 이후 월말 수정주가</span>
       </figcaption>
     </figure>
   );

@@ -114,6 +114,7 @@ export default function AboutPage() {
             ["갱신", `매주 월요일 03:00 (KST) 자동 · 현재 기준일 ${koDate(dataEnd)}`],
             ["환율", "원/달러·원/엔 일별 환율로 원화 환산 (선택)"],
             ["빠진 것", "세금, 거래 수수료, 환전 비용은 반영하지 않습니다"],
+            ["검증", "매 배포마다 모든 종목·기간의 수익률·최대낙폭을 다른 방식으로 다시 계산해 일치하는지 자동 검사합니다"],
           ].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[88px_1fr] gap-4 bg-card px-5 py-4">
               <dt className="text-secondary">{k}</dt>
