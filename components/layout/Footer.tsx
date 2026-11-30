@@ -7,6 +7,7 @@ const columns: { title: string; links: [string, string][] }[] = [
     links: [
       ["/simple", "간단 백테스트"],
       ["/advanced/dates", "고급 백테스트"],
+      ["/fire", "파이어족 계산기"],
       ["/search", "종목 검색"],
       ["/board", "커뮤니티"],
       ["/request", "종목 추가 요청"],

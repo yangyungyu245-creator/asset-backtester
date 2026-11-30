@@ -73,6 +73,18 @@ function Services() {
           </Link>
         ))}
       </div>
+      <Link
+        href="/fire"
+        className="group mt-3 flex items-center justify-between gap-4 rounded-[24px] border border-border px-6 py-5 transition duration-300 hover:bg-card sm:px-7"
+      >
+        <span className="min-w-0">
+          <span className="block text-[16px] font-medium text-primary">파이어족 계산기</span>
+          <span className="mt-1 block text-[14px] leading-relaxed text-secondary">얼마를 모으면 일을 그만둘 수 있는지, 지금 속도로 몇 년 걸리는지 계산합니다.</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-lg text-secondary transition duration-300 group-hover:translate-x-0.5 group-hover:text-primary">
+          →
+        </span>
+      </Link>
     </section>
   );
 }
