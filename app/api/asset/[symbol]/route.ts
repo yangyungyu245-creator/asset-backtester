@@ -8,6 +8,7 @@ import {
   getAssetKind,
   getAssetKindLabel,
 } from "@/lib/data/assetDetail";
+import { getFallbackDescription, getKoreanDescription } from "@/lib/data/descriptions";
 import type { TickerData } from "@/lib/simulation/types";
 
 export const runtime = "nodejs";
@@ -460,6 +461,19 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
     summary?.fundProfile?.feesExpensesInvestment?.annualReportExpenseRatio,
   );
 
+  // 설명: 직접 쓴 한글 한 줄 → (없으면) 업종 정보로 만든 한 문장. 야후의 영문 소개는 "원문"으로 따로 내려준다.
+  const originalDescription = summary?.assetProfile?.longBusinessSummary ?? extras?.description ?? null;
+  const koreanDescription =
+    getKoreanDescription(symbol) ??
+    assetDescriptionMap[symbol] ??
+    getFallbackDescription({
+      kind,
+      sector: quote?.sector ?? summary?.assetProfile?.sector ?? extras?.sector,
+      industry: quote?.industry ?? summary?.assetProfile?.industry ?? extras?.industry,
+      issuer: quote?.fundFamily ?? extras?.issuer,
+      category: summary?.fundProfile?.fundOverview?.categoryName ?? extras?.category,
+    });
+
   return NextResponse.json({
     symbol,
     kind,
@@ -522,12 +536,9 @@ export async function GET(request: Request, { params }: AssetRouteContext) {
           : latestChartDate,
       volume: quote?.regularMarketVolume ?? null,
       averageVolume: quote?.averageDailyVolume3Month ?? null,
-      description:
-        assetDescriptionMap[symbol] ??
-        summary?.assetProfile?.longBusinessSummary ??
-        extras?.description ??
-        null,
-      descriptionIsOriginal: !assetDescriptionMap[symbol],
+      description: koreanDescription ?? originalDescription,
+      descriptionIsOriginal: !koreanDescription && Boolean(originalDescription),
+      descriptionOriginal: koreanDescription ? originalDescription : null,
       headquarters: getHeadquarters(summary?.assetProfile) ?? extras?.headquarters ?? null,
       employees: summary?.assetProfile?.fullTimeEmployees ?? extras?.employees ?? null,
       website: summary?.assetProfile?.website ?? extras?.website ?? null,
