@@ -75,6 +75,9 @@ export default function FirePage() {
           <Link href="/strategies" className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-card-subtle">
             전략 비교
           </Link>
+          <Link href="/lab/retire" className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-card-subtle">
+            성공 확률 보기
+          </Link>
           <Link href="/advanced/dates" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85">
             백테스트 하기 →
           </Link>

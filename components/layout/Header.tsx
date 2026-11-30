@@ -16,6 +16,7 @@ const navItems = [
   { href: "/stocks", label: "수익률 순위", match: "/stocks" },
   { href: "/board", label: "커뮤니티", match: "/board" },
   { href: "/strategies", label: "전략", match: "/strategies" },
+  { href: "/lab", label: "실험실", match: "/lab|/tools|/methodology" },
 ];
 
 export function Header() {
@@ -71,7 +72,7 @@ export function Header() {
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.match ? pathname.startsWith(item.match) : false);
+                (item.match ? item.match.split("|").some((prefix) => pathname.startsWith(prefix)) : false);
 
               return (
                 <Link
@@ -160,7 +161,7 @@ export function Header() {
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.match ? pathname.startsWith(item.match) : false);
+                (item.match ? item.match.split("|").some((prefix) => pathname.startsWith(prefix)) : false);
 
               return (
                 <Link
