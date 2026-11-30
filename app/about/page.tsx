@@ -89,9 +89,9 @@ export default function AboutPage() {
         <h2 className="mt-3 text-[28px] font-medium tracking-[-0.03em] text-primary sm:text-[36px]">파이어족에서 할 수 있는 것</h2>
         <div className="mt-10 grid gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
-            <Link key={f.href} href={f.href} className="group relative flex min-h-[200px] flex-col justify-between bg-page p-7 transition duration-300 hover:bg-card">
-              <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{String(i + 1).padStart(2, "0")}</span>
-              <span>
+            <Link key={f.href} href={f.href} className="group relative flex min-h-[220px] flex-col bg-page p-7 transition duration-300 hover:bg-card">
+              <span className="flex h-6 items-center text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-14 block">
                 <span className="block text-[20px] font-medium text-primary">{f.title}</span>
                 <span className="mt-2 block text-[14px] leading-relaxed text-secondary">{f.desc}</span>
               </span>
