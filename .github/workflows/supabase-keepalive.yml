@@ -1,0 +1,21 @@
+name: Supabase keepalive
+
+# Supabase 무료 플랜은 약 7일 동안 요청이 없으면 프로젝트를 일시정지한다.
+# (2026-11-30에 실제로 정지돼 로그인·게시판이 전부 막혔다.)
+# 3일마다 DB를 조회하는 페이지를 한 번 불러 깨워 둔다.
+# /hall?keepalive=… 는 쿼리 문자열 때문에 매번 서버에서 렌더되고, 그때 free_posts를 조회한다.
+
+on:
+  schedule:
+    - cron: "17 2 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping site (DB query)
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://firezok.kr/hall?keepalive=$(date +%s)")
+          echo "hall: $code"
+          test "$code" = "200"

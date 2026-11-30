@@ -35,7 +35,12 @@ async function loadEntries(): Promise<Entry[]> {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
   try {
-    const supabase = createClient(url, key, { auth: { persistSession: false } });
+    // Next 14는 서버의 fetch를 기본 캐시한다. 60초마다 새로 읽게 해 새 출품작이 바로 보이고,
+    // keepalive 워크플로의 요청이 실제로 DB까지 닿게 한다.
+    const supabase = createClient(url, key, {
+      auth: { persistSession: false },
+      global: { fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60 } }) },
+    });
     const { data, error } = await supabase
       .from("free_posts")
       .select("id,title,content,like_count,comment_count,created_at")
