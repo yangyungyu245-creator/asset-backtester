@@ -32,6 +32,9 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt).*)"],
+  // SEO 정적 페이지는 로그인 세션 갱신이 필요 없다. 미들웨어를 건너뛰어 첫 바이트를 빠르게.
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|ads.txt|stocks|compare|sectors|etf|markets|api/og).*)",
+  ],
 };
 

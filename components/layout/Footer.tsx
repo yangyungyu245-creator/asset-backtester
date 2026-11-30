@@ -17,6 +17,27 @@ export function Footer() {
           </p>
         </div>
 
+        <nav className="grid gap-1.5 md:col-span-3 md:grid-cols-4" aria-label="수익률 바로가기">
+          {[
+            ["/stocks", "종목별 10년 수익률"],
+            ["/compare", "종목 비교"],
+            ["/compare/qqq-vs-spy", "QQQ vs SPY"],
+            ["/compare/schd-vs-spy", "SCHD vs SPY"],
+            ["/sectors/semiconductor", "반도체 수익률 순위"],
+            ["/etf/index", "지수 ETF 비교"],
+            ["/etf/dividend", "배당 ETF 비교"],
+            ["/etf/leveraged", "레버리지 ETF 장기 수익률"],
+            ["/stocks/nvda", "엔비디아 10년 수익률"],
+            ["/stocks/005930-ks", "삼성전자 10년 수익률"],
+            ["/stocks/spy", "S&P500 10년 수익률"],
+            ["/sectors/crypto", "비트코인 수익률"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="transition hover:text-primary">
+              {label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="grid gap-2 md:text-right">
           <p>made by 양클로드</p>
           <Link
