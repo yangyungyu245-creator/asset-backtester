@@ -70,6 +70,11 @@ type AssetDetail = {
     employees: number | null;
     website: string | null;
     usdKrw: number | null;
+    descriptionIsOriginal?: boolean;
+    holdings?: { symbol: string | null; name: string; percent: number }[];
+    sectorWeights?: { key: string; percent: number }[];
+    sharesOutstanding?: number | null;
+    listedAt?: string | null;
   };
   warnings: string[];
 };
@@ -547,23 +552,21 @@ function AssetChartSvg({
   );
 }
 
-function KeyMetricCard({ label, value }: { label: string; value: string }) {
+function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-card-subtle p-4">
-      <p className="text-xs font-semibold text-secondary">{label}</p>
-      <p className="mt-2 break-words text-base font-bold text-primary text-numeric">
-        {value}
-      </p>
+    <div className="flex items-baseline justify-between gap-4 py-2 text-[13px]">
+      <span className="shrink-0 text-secondary">{label}</span>
+      <span className="min-w-0 truncate text-right font-medium tabular-nums text-primary">{value}</span>
     </div>
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function MetaCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-4 py-1.5 text-sm">
-      <span className="text-secondary">{label}</span>
-      <span className="text-right font-semibold text-primary text-numeric">{value}</span>
-    </div>
+    <section className="min-w-0 rounded-[20px] border border-border p-5">
+      <h3 className="mb-2 text-[11px] font-medium uppercase tracking-[0.2em] text-secondary">{title}</h3>
+      <div className="divide-y divide-border">{children}</div>
+    </section>
   );
 }
 
@@ -591,34 +594,44 @@ function AssetMetaCards({
   const dividendYield = quote?.trailingAnnualDividendYield || f.dividendYield;
   const exDividendDate = quote?.exDividendDate ?? f.exDividendDate;
   const dividendDate = quote?.dividendDate ?? f.dividendDate;
+  const isFund = asset.kind === "etf";
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card rounded="2xl" padding="lg">
-        <h3 className="mb-3 text-sm font-semibold text-secondary">기업 정보</h3>
-        <InfoRow label="시가총액" value={formatCompact(marketCap, quote?.currency ?? asset.currency) || "-"} />
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+      <MetaCard title="시세">
+        <InfoRow label={isFund ? "운용자산" : "시가총액"} value={formatCompact(isFund ? f.aum ?? marketCap : marketCap, quote?.currency ?? asset.currency) || "-"} />
         <InfoRow label="52주 최고" value={isFiniteNumber(fiftyTwoWeekHigh) && fiftyTwoWeekHigh > 0 ? `${formatMoney(fiftyTwoWeekHigh, asset, currencyMode)} ${getUnit(asset, currencyMode)}` : "-"} />
         <InfoRow label="52주 최저" value={isFiniteNumber(fiftyTwoWeekLow) && fiftyTwoWeekLow > 0 ? `${formatMoney(fiftyTwoWeekLow, asset, currencyMode)} ${getUnit(asset, currencyMode)}` : "-"} />
         <InfoRow label="거래량" value={formatVolume(volume)} />
         <InfoRow label="3개월 평균" value={formatVolume(averageVolume)} />
-      </Card>
+      </MetaCard>
 
-      <Card rounded="2xl" padding="lg">
-        <h3 className="mb-3 text-sm font-semibold text-secondary">밸류에이션</h3>
-        <InfoRow label="PER" value={isFiniteNumber(peRatio) && peRatio > 0 ? peRatio.toFixed(2) : "-"} />
-        <InfoRow label="추정 PER" value={isFiniteNumber(forwardPE) && forwardPE > 0 ? forwardPE.toFixed(2) : "-"} />
-        <InfoRow label="PBR" value={isFiniteNumber(priceToBook) && priceToBook > 0 ? priceToBook.toFixed(2) : "-"} />
-        <InfoRow label="EPS" value={isFiniteNumber(eps) && eps !== 0 ? `${formatNumber(eps, 2)} ${quote?.currency ?? asset.currency ?? ""}`.trim() : "-"} />
-        <InfoRow label="베타" value={isFiniteNumber(beta) && beta > 0 ? beta.toFixed(2) : "-"} />
-      </Card>
+      <MetaCard title={isFund ? "펀드" : "밸류에이션"}>
+        {isFund ? (
+          <>
+            <InfoRow label="운용보수" value={isFiniteNumber(f.expenseRatio) ? `${f.expenseRatio.toFixed(2)}%` : "-"} />
+            <InfoRow label="NAV" value={isFiniteNumber(f.nav) ? `${formatMoney(f.nav, asset, currencyMode)} ${getUnit(asset, currencyMode)}` : "-"} />
+            <InfoRow label="운용사" value={f.issuer ?? "-"} />
+            <InfoRow label="PER" value={isFiniteNumber(peRatio) && peRatio > 0 ? peRatio.toFixed(2) : "-"} />
+            <InfoRow label="베타" value={isFiniteNumber(beta) && beta > 0 ? beta.toFixed(2) : "-"} />
+          </>
+        ) : (
+          <>
+            <InfoRow label="PER" value={isFiniteNumber(peRatio) && peRatio > 0 ? peRatio.toFixed(2) : "-"} />
+            <InfoRow label="추정 PER" value={isFiniteNumber(forwardPE) && forwardPE > 0 ? forwardPE.toFixed(2) : "-"} />
+            <InfoRow label="PBR" value={isFiniteNumber(priceToBook) && priceToBook > 0 ? priceToBook.toFixed(2) : "-"} />
+            <InfoRow label="EPS" value={isFiniteNumber(eps) && eps !== 0 ? `${formatNumber(eps, 2)} ${quote?.currency ?? asset.currency ?? ""}`.trim() : "-"} />
+            <InfoRow label="베타" value={isFiniteNumber(beta) && beta > 0 ? beta.toFixed(2) : "-"} />
+          </>
+        )}
+      </MetaCard>
 
-      <Card rounded="2xl" padding="lg">
-        <h3 className="mb-3 text-sm font-semibold text-secondary">배당</h3>
+      <MetaCard title="배당">
         <InfoRow label="연 배당금" value={isFiniteNumber(dividendRate) && dividendRate > 0 ? `${formatMoney(dividendRate, asset, currencyMode)} ${getUnit(asset, currencyMode)}` : "없음"} />
         <InfoRow label="배당수익률" value={isFiniteNumber(dividendYield) && dividendYield > 0 ? `${dividendYield.toFixed(2)}%` : "-"} />
         <InfoRow label="배당락일" value={formatUnixDate(exDividendDate)} />
         <InfoRow label="지급일" value={formatUnixDate(dividendDate)} />
-      </Card>
+      </MetaCard>
     </div>
   );
 }
@@ -626,81 +639,297 @@ function AssetMetaCards({
 function buildMetricItems(asset: AssetDetail, currencyMode: CurrencyMode) {
   const f = asset.fields;
   const items = [
-    ["시가총액", formatCompact(f.marketCap, asset.currency)],
     ["PER (TTM)", isFiniteNumber(f.peRatio) ? f.peRatio.toFixed(2) : ""],
-    ["배당수익률", formatPercent(f.dividendYield)],
-    ["EPS (TTM)", isFiniteNumber(f.eps) ? `${formatNumber(f.eps, 2)} ${asset.currency ?? ""}`.trim() : ""],
+    ["추정 PER", isFiniteNumber(f.forwardPE) ? f.forwardPE.toFixed(2) : ""],
     ["PBR", isFiniteNumber(f.priceToBook) ? f.priceToBook.toFixed(2) : ""],
+    ["EPS (TTM)", isFiniteNumber(f.eps) ? `${formatNumber(f.eps, 2)} ${asset.currency ?? ""}`.trim() : ""],
+    ["배당수익률", isFiniteNumber(f.dividendYield) && f.dividendYield > 0 ? `${f.dividendYield.toFixed(2)}%` : ""],
+    ["베타", isFiniteNumber(f.beta) && f.beta > 0 ? f.beta.toFixed(2) : ""],
     [
-      "52주 최고/최저",
+      "52주 최고 / 최저",
       isFiniteNumber(f.fiftyTwoWeekHigh) && isFiniteNumber(f.fiftyTwoWeekLow)
-        ? `${formatMoney(f.fiftyTwoWeekHigh, asset, currencyMode)} / ${formatMoney(
-            f.fiftyTwoWeekLow,
-            asset,
-            currencyMode,
-          )} ${getUnit(asset, currencyMode)}`
+        ? `${formatMoney(f.fiftyTwoWeekHigh, asset, currencyMode)} / ${formatMoney(f.fiftyTwoWeekLow, asset, currencyMode)} ${getUnit(asset, currencyMode)}`
         : "",
     ],
     ["일 거래량", formatCompact(f.volume)],
-    ["평균 거래량", formatCompact(f.averageVolume)],
-    ["운용자산", formatCompact(f.aum, asset.currency)],
-    ["운용보수", formatPercent(f.expenseRatio)],
-    ["NAV", f.nav ? `${formatNumber(f.nav, 2)} ${asset.currency ?? ""}`.trim() : ""],
+    ["평균 거래량 (3개월)", formatCompact(f.averageVolume)],
+    ["운용보수", isFiniteNumber(f.expenseRatio) ? `${f.expenseRatio.toFixed(2)}%` : ""],
   ];
   return items.filter(([, value]) => value) as Array<[string, string]>;
 }
 
-function buildCompanyItems(asset: AssetDetail) {
-  const f = asset.fields;
-  const items = [
-    ["섹터", f.sector],
-    ["산업", f.industry],
-    ["거래소", asset.exchange],
-    ["통화", asset.currency],
-    ["본사", f.headquarters],
-    ["직원 수", isFiniteNumber(f.employees) ? `${formatNumber(f.employees, 0)}명` : ""],
-    ["운용사", f.issuer],
-    ["기초지수", f.underlyingIndex],
-    ["최근 거래일", f.latestTradingDate],
-  ];
-  return items.filter(([, value]) => value) as Array<[string, string]>;
+/** 큰 원화 금액을 조·억 단위로 (예: 167.1조원, 3,250억원) */
+function formatKrwLarge(value: number) {
+  if (value >= 1e12) return `${(value / 1e12).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}조원`;
+  if (value >= 1e8) return `${Math.round(value / 1e8).toLocaleString("ko-KR")}억원`;
+  return `${Math.round(value / 1e4).toLocaleString("ko-KR")}만원`;
 }
 
-function SimulationPanel({ symbol }: { symbol: string }) {
+const SECTOR_LABELS: Record<string, string> = {
+  technology: "기술",
+  financial_services: "금융",
+  healthcare: "헬스케어",
+  consumer_cyclical: "경기소비재",
+  consumer_defensive: "필수소비재",
+  communication_services: "커뮤니케이션",
+  industrials: "산업재",
+  energy: "에너지",
+  utilities: "유틸리티",
+  realestate: "부동산",
+  basic_materials: "소재",
+};
+
+// 빨강·파랑은 상승·하락 전용이라 범주 색으로는 쓰지 않는다
+const SLICE_COLORS = ["#FF8A5B", "#F2C39B", "#7FB8A4", "#B3A4E8", "#E8D27A", "#9AA7B8", "#C98BB0", "#A9C08A", "#6F8FAF", "#D9A679"];
+const REST_COLOR = "#2E343D";
+
+function Donut({ slices }: { slices: { percent: number; color: string }[] }) {
+  const r = 42;
+  const c = 2 * Math.PI * r;
+  let offset = 0;
   return (
-    <div className="grid gap-4">
-      <Card rounded="2xl" padding="lg" className="bg-brand-bg">
-        <h2 className="text-[22px] font-semibold text-primary">
-          이 종목으로 시뮬레이션
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-secondary">
-          실제 시장 데이터 또는 단순 복리 가정으로 미래 자산을 계산해보세요.
-        </p>
-      </Card>
+    <svg viewBox="0 0 120 120" className="h-[150px] w-[150px] shrink-0 -rotate-90" role="img" aria-label="보유 비중 도넛 그래프">
+      {slices.map((slice, index) => {
+        const length = (slice.percent / 100) * c;
+        const el = (
+          <circle
+            key={index}
+            cx="60"
+            cy="60"
+            r={r}
+            fill="none"
+            stroke={slice.color}
+            strokeWidth="14"
+            strokeDasharray={`${Math.max(0, length - 1)} ${c - Math.max(0, length - 1)}`}
+            strokeDashoffset={-offset}
+          />
+        );
+        offset += length;
+        return el;
+      })}
+    </svg>
+  );
+}
 
-      <div className="grid gap-3 md:grid-cols-2">
-        <Card rounded="2xl" padding="lg">
-          <div className="text-3xl" aria-hidden="true">📊</div>
-          <h3 className="mt-4 text-lg font-bold text-primary">간단 백테스트</h3>
-          <p className="mt-2 text-sm leading-6 text-secondary">
-            가정한 수익률로 빠르게 복리 결과를 확인합니다.
-          </p>
-          <Button className="mt-5 w-full" href={`/simple?asset=${encodeURIComponent(symbol)}`}>
-            시작 →
-          </Button>
-        </Card>
-        <Card rounded="2xl" padding="lg">
-          <div className="text-3xl" aria-hidden="true">📈</div>
-          <h3 className="mt-4 text-lg font-bold text-primary">고급 백테스트</h3>
-          <p className="mt-2 text-sm leading-6 text-secondary">
-            실제 시장 데이터로 과거부터 현재까지 성과를 점검합니다.
-          </p>
-          <Button className="mt-5 w-full" href={`/advanced/dates?asset=${encodeURIComponent(symbol)}`}>
-            시작 →
-          </Button>
-        </Card>
-      </div>
+function AssetInfoPanel({
+  asset,
+  symbol,
+  displayName,
+  currencyMode,
+  metricItems,
+}: {
+  asset: AssetDetail;
+  symbol: string;
+  displayName: string;
+  currencyMode: CurrencyMode;
+  metricItems: Array<[string, string]>;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const f = asset.fields;
+  const isFund = asset.kind === "etf";
+  const showKrw = currencyMode === "krw" || asset.currency === "KRW";
+  const bigMoney = (value: number | null | undefined) => {
+    if (!isFiniteNumber(value) || value <= 0) return "";
+    const converted = convertValue(value, asset, currencyMode);
+    return showKrw && isFiniteNumber(converted) ? formatKrwLarge(converted) : formatCompact(value, asset.currency);
+  };
+  const price = (value: number | null | undefined) =>
+    isFiniteNumber(value) && value > 0 ? `${formatMoney(value, asset, currencyMode)}${getUnit(asset, currencyMode) === "원" ? "원" : ` ${getUnit(asset, currencyMode)}`}` : "";
+  const listed = f.listedAt ? `${Number(f.listedAt.slice(0, 4))}년 ${Number(f.listedAt.slice(5, 7))}월 ${Number(f.listedAt.slice(8, 10))}일` : "";
+
+  const facts = (
+    isFund
+      ? [
+          ["운용자산", bigMoney(f.aum)],
+          ["운용사", f.issuer ?? ""],
+          ["NAV", price(f.nav)],
+          ["운용보수", isFiniteNumber(f.expenseRatio) ? `연 ${f.expenseRatio.toFixed(2)}%` : ""],
+          ["상장일", listed],
+          ["분류", f.underlyingIndex ?? ""],
+          ["거래소", asset.exchange ?? ""],
+          ["거래 통화", asset.currency ?? ""],
+        ]
+      : [
+          ["시가총액", bigMoney(f.marketCap)],
+          ["발행주식수", isFiniteNumber(f.sharesOutstanding) ? `${formatNumber(f.sharesOutstanding, 0)}주` : ""],
+          ["섹터", f.sector ?? ""],
+          ["산업", f.industry ?? ""],
+          ["상장일", listed],
+          ["직원 수", isFiniteNumber(f.employees) ? `${formatNumber(f.employees, 0)}명` : ""],
+          ["본사", f.headquarters ?? ""],
+          ["거래소", asset.exchange ?? ""],
+        ]
+  ).filter(([, value]) => value) as Array<[string, string]>;
+
+  const holdings = f.holdings ?? [];
+  const holdingSum = holdings.reduce((sum, h) => sum + h.percent, 0);
+  // 레버리지 상품처럼 합이 100%를 넘으면 도넛은 합계 기준으로 나눈다(목록 숫자는 원래 값 그대로)
+  const scale = holdingSum > 100 ? 100 / holdingSum : 1;
+  const slices = holdings.map((h, index) => ({ percent: h.percent * scale, color: SLICE_COLORS[index % SLICE_COLORS.length] }));
+  if (holdingSum < 100) slices.push({ percent: 100 - holdingSum, color: REST_COLOR });
+  const sectors = (f.sectorWeights ?? []).slice(0, 8);
+  const maxSector = Math.max(...sectors.map((s) => s.percent), 1);
+
+  return (
+    <div className="grid grid-cols-1 gap-5">
+      <section className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 className="text-[22px] font-medium tracking-[-0.02em] text-primary">{displayName}</h2>
+          <span className="text-[14px] tabular-nums text-secondary">{symbol}</span>
+        </div>
+        <p className="mt-1 text-[12px] text-secondary">
+          출처: Yahoo Finance{f.latestTradingDate ? ` · ${f.latestTradingDate} 기준` : ""}
+        </p>
+
+        {f.description ? (
+          <div className="mt-5 rounded-2xl bg-card-subtle px-5 py-4">
+            <p className={`text-[14px] leading-7 text-primary ${expanded ? "" : "line-clamp-3"}`}>{f.description}</p>
+            {f.descriptionIsOriginal ? (
+              <div className="mt-2 flex items-center justify-between gap-3 text-[12px] text-secondary">
+                <span>영문 원문</span>
+                <button type="button" onClick={() => setExpanded((v) => !v)} className="text-secondary underline-offset-4 transition hover:text-primary hover:underline">
+                  {expanded ? "접기" : "더 보기"}
+                </button>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {facts.length > 0 ? (
+          <dl className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex items-baseline justify-between gap-4 border-b border-border py-3 text-[14px]">
+                <dt className="shrink-0 text-secondary">{label}</dt>
+                <dd className="min-w-0 truncate text-right font-medium tabular-nums text-primary">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {f.website ? (
+          <Link href={f.website} target="_blank" rel="noreferrer" className="mt-5 inline-block text-[13px] text-secondary underline-offset-4 transition hover:text-primary hover:underline">
+            공식 홈페이지 ↗
+          </Link>
+        ) : null}
+      </section>
+
+      {isFund ? (
+        <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-7">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-[18px] font-medium text-primary">보유 비중 Top 10</h2>
+            <span className="text-[12px] text-secondary">출처: Yahoo Finance · 운용사 공시 기준이라 한두 달 늦을 수 있습니다</span>
+          </div>
+          {holdings.length > 0 ? (
+            <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-8">
+              <Donut slices={slices} />
+              <ul className="w-full min-w-0 divide-y divide-border">
+                {holdings.map((h, index) => {
+                  const row = (
+                    <>
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: SLICE_COLORS[index % SLICE_COLORS.length] }} />
+                        <span className="min-w-0 truncate text-[14px] text-primary">{h.name}</span>
+                        {h.symbol ? <span className="hidden shrink-0 text-[12px] tabular-nums text-secondary sm:inline">{h.symbol}</span> : null}
+                      </span>
+                      <span className="shrink-0 text-[14px] font-medium tabular-nums text-primary">{h.percent.toFixed(2)}%</span>
+                    </>
+                  );
+                  return (
+                    <li key={`${h.name}-${index}`}>
+                      {h.symbol ? (
+                        <Link href={`/asset/${encodeURIComponent(h.symbol)}`} className="flex items-center justify-between gap-4 py-3 transition hover:opacity-75">
+                          {row}
+                        </Link>
+                      ) : (
+                        <div className="flex items-center justify-between gap-4 py-3">{row}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : (
+            <p className="mt-4 rounded-2xl border border-dashed border-border-strong px-5 py-6 text-[13px] leading-6 text-secondary">
+              이 상품은 개별 보유 종목 정보가 제공되지 않습니다. 레버리지·인버스처럼 스왑 계약으로 지수를 따라가는 상품에서 흔한 경우입니다.
+            </p>
+          )}
+
+          {sectors.length > 0 ? (
+            <div className="mt-8">
+              <h3 className="text-[15px] font-medium text-primary">업종 비중</h3>
+              <ul className="mt-4 grid gap-3">
+                {sectors.map((s) => (
+                  <li key={s.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-[13px]">
+                    <span className="truncate text-secondary">{SECTOR_LABELS[s.key] ?? s.key}</span>
+                    <span className="h-1.5 overflow-hidden rounded-full bg-border-strong">
+                      <span className="block h-full rounded-full bg-primary" style={{ width: `${(s.percent / maxSector) * 100}%` }} />
+                    </span>
+                    <span className="text-right tabular-nums text-primary">{s.percent.toFixed(1)}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      {metricItems.length > 0 ? (
+        <section className="min-w-0">
+          <h2 className="mb-4 text-[18px] font-medium text-primary">주요 지표</h2>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-border bg-border lg:grid-cols-4">
+            {metricItems.map(([label, value]) => (
+              <div key={label} className="min-w-0 bg-page px-5 py-4">
+                <dt className="truncate text-[12px] text-secondary">{label}</dt>
+                <dd className="mt-1.5 break-words text-[15px] font-medium tabular-nums text-primary">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
     </div>
+  );
+}
+
+function SimulationPanel({ symbol, displayName }: { symbol: string; displayName: string }) {
+  const options = [
+    {
+      no: "01",
+      title: "간단 백테스트",
+      desc: "가정한 수익률로 복리 결과를 빠르게 확인합니다.",
+      href: `/simple?asset=${encodeURIComponent(symbol)}`,
+    },
+    {
+      no: "02",
+      title: "고급 백테스트",
+      desc: "실제 시장 데이터로 과거부터 현재까지 성과를 점검합니다.",
+      href: `/advanced/dates?asset=${encodeURIComponent(symbol)}`,
+    },
+  ];
+
+  return (
+    <section>
+      <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Simulate</p>
+      <h2 className="mt-3 text-[24px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[30px]">
+        <span className="text-ember">{displayName}</span>에 투자했다면
+      </h2>
+      <p className="mt-3 text-[14px] leading-7 text-secondary">두 가지 방법으로 계산해 볼 수 있습니다. 과거 수익률이 미래를 보장하지는 않습니다.</p>
+
+      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-2">
+        {options.map((o) => (
+          <Link key={o.no} href={o.href} className="group relative flex min-h-[170px] flex-col justify-between bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[210px] sm:p-7">
+            <span className="flex items-center justify-between">
+              <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{o.no}</span>
+              <span aria-hidden className="text-lg text-secondary transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary">
+                ↗
+              </span>
+            </span>
+            <span>
+              <span className="block text-[20px] font-medium text-primary">{o.title}</span>
+              <span className="mt-2 block text-[14px] leading-relaxed text-secondary">{o.desc}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -793,7 +1022,6 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
   const convertedPeriodChange = convertValue(periodChange.change, asset, currencyMode);
   const periodLabel = periodLabelMap.get(period) ?? period;
   const metricItems = asset ? buildMetricItems(asset, currencyMode) : [];
-  const companyItems = asset ? buildCompanyItems(asset) : [];
 
   return (
     <div className="grid gap-5 py-4 pb-24 sm:gap-6 sm:py-8 md:pb-8">
@@ -898,9 +1126,10 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
               key={item.value}
               type="button"
               onClick={() => setTab(item.value)}
-              className={`border-b-2 py-4 text-sm font-bold transition ${
+              aria-pressed={tab === item.value}
+              className={`border-b-2 py-4 text-[14px] font-medium transition ${
                 tab === item.value
-                  ? "border-brand text-primary"
+                  ? "border-primary text-primary"
                   : "border-transparent text-secondary hover:text-primary"
               }`}
             >
@@ -1002,53 +1231,10 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
       ) : null}
 
       {tab === "info" && asset ? (
-        <div className="grid gap-5">
-          {asset.fields.description ? (
-            <Card rounded="2xl" padding="lg">
-              <div className="flex items-center gap-2">
-                <h2 className="text-[22px] font-semibold text-primary">기업 개요</h2>
-                <Badge variant="neutral">원문</Badge>
-              </div>
-              <p className="mt-3 line-clamp-[8] text-sm leading-7 text-secondary">
-                {asset.fields.description}
-              </p>
-            </Card>
-          ) : null}
-
-          <Card rounded="2xl" padding="lg">
-            <h2 className="text-[22px] font-semibold text-primary">주요 지표</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {metricItems.map(([label, value]) => (
-                <KeyMetricCard key={label} label={label} value={value} />
-              ))}
-            </div>
-          </Card>
-
-          <Card rounded="2xl" padding="lg">
-            <h2 className="text-[22px] font-semibold text-primary">기업 정보</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {companyItems.map(([label, value]) => (
-                <KeyMetricCard key={label} label={label} value={String(value)} />
-              ))}
-              {asset.fields.website ? (
-                <Link
-                  href={asset.fields.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl bg-card-subtle p-4 transition hover:bg-brand-bg"
-                >
-                  <p className="text-xs font-semibold text-secondary">홈페이지</p>
-                  <p className="mt-2 break-words text-base font-bold text-brand">
-                    바로가기 →
-                  </p>
-                </Link>
-              ) : null}
-            </div>
-          </Card>
-        </div>
+        <AssetInfoPanel asset={asset} symbol={symbol} displayName={displayName} currencyMode={currencyMode} metricItems={metricItems} />
       ) : null}
 
-      {tab === "simulate" ? <SimulationPanel symbol={symbol} /> : null}
+      {tab === "simulate" ? <SimulationPanel symbol={symbol} displayName={displayName} /> : null}
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-page/95 p-3 backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-5xl gap-2">

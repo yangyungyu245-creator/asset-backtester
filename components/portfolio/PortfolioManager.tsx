@@ -6,6 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import { StockLogo } from "@/components/asset/StockLogo";
 import { Button } from "@/components/ui/Button";
 import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
+import { useDividendSchedules } from "@/hooks/useDividendSchedules";
 import { useQuotes } from "@/hooks/useQuotes";
 import { getSector } from "@/lib/data/sectors";
 import { createSearcher } from "@/lib/data/tickerSearch";
@@ -53,6 +54,10 @@ type HoldingDisplayValues = {
   annualDividend: number;
   monthlyDividend: number;
   annualDividendPerShare: number;
+  /** 달(0=1월)별 예상 배당금, 표시 통화 */
+  dividendByMonth: number[];
+  /** 배당 기록을 못 가져와 연 배당을 12로 나눈 추정치인지 */
+  dividendEstimated: boolean;
 };
 
 type PortfolioDisplayValues = {
@@ -76,22 +81,6 @@ const emptyHoldingForm: HoldingFormState = {
   currency: "USD",
 };
 
-const DIVIDEND_MONTHS: Record<string, number[]> = {
-  AAPL: [2, 5, 8, 11],
-  MSFT: [2, 5, 8, 11],
-  JNJ: [2, 5, 8, 11],
-  JPM: [0, 3, 6, 9],
-  V: [2, 5, 8, 11],
-  KO: [2, 5, 8, 11],
-  PG: [1, 4, 7, 10],
-  SPY: [2, 5, 8, 11],
-  VOO: [2, 5, 8, 11],
-  QQQ: [2, 5, 8, 11],
-  SCHD: [2, 5, 8, 11],
-  JEPI: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-  O: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-};
-
 // 빨강·파랑은 상승·하락 전용이라 분야 색에는 쓰지 않는다
 const SECTOR_COLORS: Record<string, string> = {
   IT: "#FF8A5B",
@@ -106,10 +95,6 @@ const SECTOR_COLORS: Record<string, string> = {
 const monthLabels = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
 const DIVIDEND_CHART_HEIGHT = 160;
 const DIVIDEND_BAR_MIN_HEIGHT = 4;
-
-function getDividendMonths(symbol: string) {
-  return DIVIDEND_MONTHS[symbol.toUpperCase()] ?? [2, 5, 8, 11];
-}
 
 function formatDisplayCurrency(value: number, currency: DisplayCurrency) {
   return new Intl.NumberFormat("ko-KR", {
@@ -249,6 +234,11 @@ export function PortfolioManager() {
     return Array.from(new Set(symbols.map((symbol) => symbol.trim().toUpperCase()).filter(Boolean))).slice(0, 100);
   }, [holdingForm.symbol, selectedPortfolio, tickerResults]);
   const { quotes } = useQuotes(quoteSymbols, 60_000);
+  const allHoldingSymbols = useMemo(
+    () => portfolios.flatMap((portfolio) => portfolio.holdings.map((holding) => holding.symbol)),
+    [portfolios],
+  );
+  const { schedules, loaded: dividendsLoaded } = useDividendSchedules(allHoldingSymbols);
   const exchangeRate = quotes.get("KRW=X")?.price || 1380;
   const selectedHoldingQuote = holdingForm.symbol
     ? quotes.get(holdingForm.symbol.trim().toUpperCase())
@@ -261,7 +251,14 @@ export function PortfolioManager() {
     const currentValue = holding.shares * currentPrice;
     const cost = holding.shares * holding.avg_price;
     const returnAmount = currentValue - cost;
-    const annualDividend = holding.annualDividend;
+    // 배당은 최근 12개월 실제 지급 기록 × 보유 주수. 기록을 못 가져온 종목만 시세의 연 배당률로 추정한다.
+    const schedule = schedules.get(holding.symbol.toUpperCase());
+    const dividendEstimated = !schedule && dividendsLoaded && holding.annualDividend > 0;
+    const annualDividendPerShareNative = schedule ? schedule.annual : holding.annualDividendPerShare;
+    const annualDividend = annualDividendPerShareNative * holding.shares;
+    const byMonthNative = schedule
+      ? schedule.byMonth.map((perShare) => perShare * holding.shares)
+      : Array.from({ length: 12 }, () => annualDividend / 12);
 
     return {
       currentPrice: convertNativeAmount(currentPrice, nativeCurrency, displayCurrency, exchangeRate),
@@ -271,12 +268,9 @@ export function PortfolioManager() {
       returnPercent: cost > 0 ? (returnAmount / cost) * 100 : 0,
       annualDividend: convertNativeAmount(annualDividend, nativeCurrency, displayCurrency, exchangeRate),
       monthlyDividend: convertNativeAmount(annualDividend / 12, nativeCurrency, displayCurrency, exchangeRate),
-      annualDividendPerShare: convertNativeAmount(
-        holding.annualDividendPerShare,
-        nativeCurrency,
-        displayCurrency,
-        exchangeRate,
-      ),
+      annualDividendPerShare: convertNativeAmount(annualDividendPerShareNative, nativeCurrency, displayCurrency, exchangeRate),
+      dividendByMonth: byMonthNative.map((amount) => convertNativeAmount(amount, nativeCurrency, displayCurrency, exchangeRate)),
+      dividendEstimated,
     };
   }
 
@@ -602,7 +596,7 @@ export function PortfolioManager() {
                     <span className={getReturnClass(values.totalReturn)}>
                       {formatDisplayCurrency(values.totalReturn, displayCurrency)} ({formatPercent(values.totalReturnPercent)})
                     </span>
-                    <span className="text-secondary">월 배당 {formatDisplayCurrency(values.monthlyDividend, displayCurrency)}</span>
+                    <span className="text-secondary">연 배당 {formatDisplayCurrency(values.annualDividend, displayCurrency)}</span>
                   </p>
                 </div>
               );
@@ -651,7 +645,7 @@ export function PortfolioManager() {
                       <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
                         <Metric label="투자 원금" value={formatDisplayCurrency(selectedValues.totalCost, displayCurrency)} />
                         <Metric label="예상 연 배당" value={formatDisplayCurrency(selectedValues.annualDividend, displayCurrency)} />
-                        <Metric label="예상 월 배당" value={formatDisplayCurrency(selectedValues.monthlyDividend, displayCurrency)} />
+                        <Metric label="월평균 배당" value={formatDisplayCurrency(selectedValues.monthlyDividend, displayCurrency)} />
                       </dl>
                     </div>
 
@@ -911,23 +905,19 @@ function MonthlyDividendChart({
   displayCurrency: DisplayCurrency;
   getHoldingDisplayValues: (holding: HoldingWithStats) => HoldingDisplayValues;
 }) {
-  const monthly = useMemo(() => {
+  const { monthly, estimated } = useMemo(() => {
     const values = Array.from({ length: 12 }, () => 0);
+    let estimated = false;
 
     holdings.forEach((holding) => {
-      const months = getDividendMonths(holding.symbol);
-      if (months.length === 0) return;
-
-      const annualDividend = getHoldingDisplayValues(holding).annualDividend;
-      if (annualDividend <= 0) return;
-
-      const perPayment = annualDividend / months.length;
-      months.forEach((month) => {
-        values[month] += perPayment;
+      const display = getHoldingDisplayValues(holding);
+      if (display.dividendEstimated) estimated = true;
+      display.dividendByMonth.forEach((amount, month) => {
+        values[month] += amount;
       });
     });
 
-    return values;
+    return { monthly: values, estimated };
   }, [getHoldingDisplayValues, holdings]);
   const max = Math.max(...monthly, 1);
   const currentMonth = new Date().getMonth();
@@ -969,6 +959,10 @@ function MonthlyDividendChart({
           </span>
         ))}
       </div>
+      <p className="mt-4 text-[11px] leading-5 text-secondary">
+        최근 12개월 실제 배당 기록이 그대로 반복된다고 보고 계산합니다. 달은 배당락일 기준이며 실제 입금은 보통 1~4주 뒤입니다.
+        {estimated ? " 일부 종목은 배당 기록을 불러오지 못해 연 배당을 12로 나눈 추정치입니다." : ""}
+      </p>
     </section>
   );
 }
