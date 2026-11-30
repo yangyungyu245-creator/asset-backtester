@@ -152,7 +152,7 @@ export default function AboutPage() {
           </Link>
           에 남겨 주세요. Instagram @firelife.app
         </p>
-        <p>모든 내용은 정보 제공 목적이며 투자 권유가 아닙니다. made by 양클로드</p>
+        <p>모든 내용은 정보 제공 목적이며 투자 권유가 아닙니다. made by ANIMA</p>
       </footer>
     </article>
   );

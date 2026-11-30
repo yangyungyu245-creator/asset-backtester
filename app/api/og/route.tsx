@@ -5,7 +5,7 @@ import { decodeScenario } from "@/lib/share/decodeScenario";
 
 export const runtime = "edge";
 
-const OG_STATIC_TEXT = "공유 URL 형식을 확인해 주세요.공유된 시나리오를 열어 결과를 확인하세요.데이터 · 배당/환율/리밸런싱 옵션 지원만원실제 종목 데이터 기반 백테스트양클로드억원원월 적립 $초기 $포트폴리오 백테스트";
+const OG_STATIC_TEXT = "공유 URL 형식을 확인해 주세요.공유된 시나리오를 열어 결과를 확인하세요.데이터 · 배당/환율/리밸런싱 옵션 지원만원실제 종목 데이터 기반 백테스트ANIMA억원원월 적립 $초기 $포트폴리오 백테스트";
 
 const size = {
   width: 1200,
@@ -70,7 +70,7 @@ export async function GET(request: Request) {
       >
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <div style={{ fontSize: 30, color: "#a3a3a3" }}>{`🔥 ${SITE_NAME}`}</div>
-          <div style={{ fontSize: 24, color: "#38bdf8" }}>made by 양클로드</div>
+          <div style={{ fontSize: 24, color: "#38bdf8" }}>made by ANIMA</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.15 }}>
