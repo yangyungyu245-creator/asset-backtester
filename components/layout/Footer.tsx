@@ -16,6 +16,7 @@ const columns: { title: string; links: [string, string][] }[] = [
     title: "수익률",
     links: [
       ["/stocks", "종목별 10년 수익률"],
+      ["/strategies", "투자 전략 비교"],
       ["/sectors/semiconductor", "반도체 순위"],
       ["/etf/index", "지수 ETF 비교"],
       ["/etf/dividend", "배당 ETF 비교"],

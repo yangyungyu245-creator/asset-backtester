@@ -50,6 +50,11 @@ jobs:
           cd scripts
           python fetch_data.py --stage full --force
 
+      # 미국 종목 분기 실적 (SEC EDGAR 공시). 실패해도 가격 갱신은 계속한다 — 지난주 실적이 그대로 남는다.
+      - name: Fetch fundamentals (SEC EDGAR)
+        continue-on-error: true
+        run: node scripts/fetch_fundamentals.mjs
+
       - name: Check for changes
         id: changes
         run: |

@@ -15,7 +15,7 @@ const navItems = [
   { href: "/search", label: "종목 검색" },
   { href: "/stocks", label: "수익률 순위", match: "/stocks" },
   { href: "/board", label: "커뮤니티", match: "/board" },
-  { href: "/about", label: "소개" },
+  { href: "/strategies", label: "전략", match: "/strategies" },
 ];
 
 export function Header() {

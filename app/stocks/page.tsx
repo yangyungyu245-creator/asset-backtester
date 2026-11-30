@@ -88,6 +88,14 @@ export default function StocksIndex() {
         </div>
       </Section>
 
+      <Link href="/strategies" className="flex items-center justify-between rounded-2xl border border-border bg-card p-5 transition hover:border-border-strong sm:p-6">
+        <span>
+          <span className="block text-lg font-semibold text-primary">유명한 투자 전략, 같은 자로 재 보기</span>
+          <span className="mt-1 block text-sm text-secondary">S&amp;P500, 60/40, 올웨더, QQQ+SCHD… 10년 연평균과 최대낙폭 비교</span>
+        </span>
+        <span aria-hidden className="text-lg text-secondary">→</span>
+      </Link>
+
       <Section title="많이 찾는 비교" aside={<Link href="/compare" className="text-xs font-semibold text-brand">전체 비교 →</Link>}>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURED_PAIRS.map(([x, y]) => {

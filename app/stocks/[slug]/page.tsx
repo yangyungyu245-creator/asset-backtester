@@ -6,6 +6,8 @@ import { StockLogo } from "@/components/asset/StockLogo";
 import { TickerTalk } from "@/components/community/TickerTalk";
 import { AdSlot } from "@/components/seo/AdSlot";
 import { DcaCalculator } from "@/components/seo/DcaCalculator";
+import { Earnings } from "@/components/seo/Earnings";
+import { getFundamentals } from "@/lib/seo/fundamentals";
 import { GrowthChart } from "@/components/seo/GrowthChart";
 import { Breadcrumbs, CtaBox, Disclaimer, FaqBlock, JsonLd, Section, Stat, toneOf } from "@/components/seo/SeoBits";
 import { YearlyBars } from "@/components/seo/YearlyBars";
@@ -91,6 +93,7 @@ export default function StockPage({ params }: Props) {
   const facts = headlineFacts(t);
   const yfacts = yearlyFacts(t);
   const faqItems = faqs(t);
+  const fundamentals = getFundamentals(t.ticker);
   const pairs = pairsFor(t.ticker, 6);
   const peers = primaryHub
     ? hubTickers(primaryHub)
@@ -222,6 +225,8 @@ export default function StockPage({ params }: Props) {
           />
         </Section>
       ) : null}
+
+      {fundamentals ? <Earnings name={short} f={fundamentals} /> : null}
 
       <Section title="연도별 수익률">
         {yfacts.length ? (

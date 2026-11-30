@@ -6,7 +6,7 @@ export function RankTable({ tickers }: { tickers: SeoTicker[] }) {
   const rows = [...tickers].sort((a, b) => rankKey(b) - rankKey(a));
   return (
     <div className="-mx-2 overflow-x-auto">
-      <table className="w-full min-w-[600px] text-sm">
+      <table className="w-full min-w-[680px] text-sm">
         <thead>
           <tr className="text-left text-xs text-secondary">
             <th className="px-2 py-2 font-semibold">#</th>
@@ -16,6 +16,7 @@ export function RankTable({ tickers }: { tickers: SeoTicker[] }) {
             <th className="px-2 py-2 text-right font-semibold">5년 연평균</th>
             <th className="px-2 py-2 text-right font-semibold">10년 연평균</th>
             <th className="px-2 py-2 text-right font-semibold">최대낙폭</th>
+            <th className="px-2 py-2 text-right font-semibold" title="연평균 수익률 ÷ 최대낙폭. 높을수록 같은 하락을 견디고 더 많이 번 종목">위험 대비</th>
           </tr>
         </thead>
         <tbody>
@@ -41,6 +42,9 @@ export function RankTable({ tickers }: { tickers: SeoTicker[] }) {
                 <td className="px-2 py-2.5 text-right tabular-nums">{cell(t.periods[5]?.cagr)}</td>
                 <td className="px-2 py-2.5 text-right font-bold tabular-nums">{cell(t.periods[10]?.cagr)}</td>
                 <td className="px-2 py-2.5 text-right tabular-nums text-down">{lp ? `-${drop(t.periods[lp]!.mdd)}` : "—"}</td>
+                <td className="px-2 py-2.5 text-right tabular-nums text-secondary">
+                  {lp && t.periods[lp]!.mdd < 0 ? (t.periods[lp]!.cagr / Math.abs(t.periods[lp]!.mdd)).toFixed(2) : "—"}
+                </td>
               </tr>
             );
           })}

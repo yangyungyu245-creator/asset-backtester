@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SavedSimulationCard } from "@/components/saved/SavedSimulationCard";
+import { DeleteMyData } from "@/components/account/DeleteMyData";
 import { StockLogo } from "@/components/asset/StockLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -195,6 +196,8 @@ export default async function MyPage() {
           </div>
         )}
       </Card>
+
+      <DeleteMyData />
     </section>
   );
 }

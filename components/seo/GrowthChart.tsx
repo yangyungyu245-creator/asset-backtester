@@ -18,7 +18,7 @@ function niceTicks(min: number, max: number, count = 4) {
   return out;
 }
 
-export function GrowthChart({ series, log = false, title }: { series: Series[]; log?: boolean; title: string }) {
+export function GrowthChart({ series, log = false, title, note }: { series: Series[]; log?: boolean; title: string; note?: string }) {
   const months = series[0]?.points.map(([m]) => m) ?? [];
   if (months.length < 2) return null;
   const norm = series.map((s) => {
@@ -98,7 +98,7 @@ export function GrowthChart({ series, log = false, title }: { series: Series[]; 
             {s.label} {`${s.vals[s.vals.length - 1] >= 100 ? "+" : ""}${Math.round(s.vals[s.vals.length - 1] - 100).toLocaleString("ko-KR")}%`}
           </span>
         ))}
-        <span>{useLog ? "로그 눈금 · " : ""}시작일 가격=0%, 이후 월말 수정주가</span>
+        <span>{useLog ? "로그 눈금 · " : ""}{note ?? "시작일 가격=0%, 이후 월말 수정주가"}</span>
       </figcaption>
     </figure>
   );
