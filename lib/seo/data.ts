@@ -339,3 +339,29 @@ export function ogImageUrl(opts: { title: string; big?: string; bigLabel?: strin
   }
   return `/api/og/seo?${q.toString()}`;
 }
+
+/**
+ * 차트용 시계열. 본문 숫자(실제 시작일 기준 거치식 수익률)와 차트 끝값이 정확히 일치하도록
+ * 첫 점을 "기간 시작일 가격"으로 고정하고, 그 뒤는 월말 종가를 잇는다.
+ * (예전엔 첫 점이 시작 달의 월말이라 그래프 +493% vs 본문 +488%처럼 어긋났다.)
+ */
+export function periodSeries(t: SeoTicker, p: Period): [string, number][] {
+  const m = t.periods[p];
+  if (!m || t.monthly.length < 2) return [];
+  const last = t.monthly[t.monthly.length - 1][1];
+  const startMonth = m.start.slice(0, 7);
+  const startPrice = last / (1 + m.total);
+  const rest = t.monthly.filter(([mm]) => mm > startMonth);
+  return [[startMonth, startPrice], ...rest];
+}
+
+/** 두 시계열을 같은 달끼리 맞춘다 (거래소 휴일·기준일 차이 대비) */
+export function alignSeries(a: [string, number][], b: [string, number][]) {
+  const mb = new Map(b);
+  const months = a.filter(([m]) => mb.has(m)).map(([m]) => m);
+  const ma = new Map(a);
+  return {
+    a: months.map((m) => [m, ma.get(m)!] as [string, number]),
+    b: months.map((m) => [m, mb.get(m)!] as [string, number]),
+  };
+}

@@ -9,6 +9,7 @@ import { Breadcrumbs, Disclaimer, FaqBlock, JsonLd, Section } from "@/components
 import {
   PERIODS,
   SITE_URL,
+  alignSeries,
   allPairSlugs,
   displayName,
   drop,
@@ -19,6 +20,7 @@ import {
   pairStats,
   pairsFor,
   parsePairSlug,
+  periodSeries,
   pct,
   shortName,
   won,
@@ -94,10 +96,10 @@ export default function ComparePage({ params }: Props) {
   const aWin = stats.aWinRate == null ? null : aFirst ? stats.aWinRate : 1 - stats.aWinRate;
   const facts = p ? compareFacts(a, b, p, stats.correlation, aWin) : [];
 
-  const months = p ? p * 12 + 1 : 0;
-  const common = stats.common.slice(-months);
-  const seriesA = common.map(([m, pa, pb]) => [m, aFirst ? pa : pb] as [string, number]);
-  const seriesB = common.map(([m, pa, pb]) => [m, aFirst ? pb : pa] as [string, number]);
+  // 차트는 본문 숫자와 같은 기준(실제 시작일 가격 → 월말 종가)으로 그린다
+  const alignedPair = p ? alignSeries(periodSeries(a, p), periodSeries(b, p)) : { a: [], b: [] };
+  const seriesA = alignedPair.a;
+  const seriesB = alignedPair.b;
 
   const yb = new Map(b.yearly);
   const years = a.yearly.filter(([y]) => yb.has(y)).slice(-10);
