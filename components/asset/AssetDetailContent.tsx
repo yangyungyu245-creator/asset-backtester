@@ -71,6 +71,7 @@ type AssetDetail = {
     website: string | null;
     usdKrw: number | null;
     descriptionIsOriginal?: boolean;
+    descriptionOriginal?: string | null;
     holdings?: { symbol: string | null; name: string; percent: number }[];
     sectorWeights?: { key: string; percent: number }[];
     sharesOutstanding?: number | null;
@@ -783,14 +784,26 @@ function AssetInfoPanel({
 
         {f.description ? (
           <div className="mt-5 rounded-2xl bg-card-subtle px-5 py-4">
-            <p className={`text-[14px] leading-7 text-primary ${expanded ? "" : "line-clamp-3"}`}>{f.description}</p>
+            <p className={`text-[15px] leading-7 text-primary ${f.descriptionIsOriginal && !expanded ? "line-clamp-3" : ""}`}>{f.description}</p>
             {f.descriptionIsOriginal ? (
               <div className="mt-2 flex items-center justify-between gap-3 text-[12px] text-secondary">
-                <span>영문 원문</span>
-                <button type="button" onClick={() => setExpanded((v) => !v)} className="text-secondary underline-offset-4 transition hover:text-primary hover:underline">
+                <span>영문 원문 · 한글 설명 준비 중</span>
+                <button type="button" onClick={() => setExpanded((v) => !v)} className="underline-offset-4 transition hover:text-primary hover:underline">
                   {expanded ? "접기" : "더 보기"}
                 </button>
               </div>
+            ) : f.descriptionOriginal ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setExpanded((v) => !v)}
+                  aria-expanded={expanded}
+                  className="mt-2 text-[12px] text-secondary underline-offset-4 transition hover:text-primary hover:underline"
+                >
+                  {expanded ? "영문 소개 접기" : "영문 소개 보기"}
+                </button>
+                {expanded ? <p className="mt-3 border-t border-border pt-3 text-[13px] leading-6 text-secondary">{f.descriptionOriginal}</p> : null}
+              </>
             ) : null}
           </div>
         ) : null}

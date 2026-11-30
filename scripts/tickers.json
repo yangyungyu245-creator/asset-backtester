@@ -469,7 +469,7 @@
     },
     {
       "ticker": "360200.KS",
-      "name_ko": "TIGER 200 IT",
+      "name_ko": "ACE 미국S&P500",
       "category": "kr_etf"
     },
     {
@@ -479,7 +479,7 @@
     },
     {
       "ticker": "364980.KS",
-      "name_ko": "TIGER KRX2차전지K-뉴딜",
+      "name_ko": "TIGER 2차전지TOP10",
       "category": "kr_etf"
     },
     {
@@ -499,7 +499,7 @@
     },
     {
       "ticker": "466920.KS",
-      "name_ko": "SOL 미국S&P500",
+      "name_ko": "SOL 조선TOP3플러스",
       "category": "kr_etf"
     },
     {
@@ -1808,7 +1808,7 @@
   "community": [
     {
       "ticker": "AMR",
-      "name_ko": "아메리칸 항공",
+      "name_ko": "알파 메탈러지컬 리소시스",
       "category": "us_stock"
     },
     {
