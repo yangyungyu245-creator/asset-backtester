@@ -551,5 +551,10 @@ export function resolveStartDate(rawPrices: Series, years: number | null, minSta
   const endT = toTime(prices[prices.length - 1][0]);
   const target = endT - years * 365.25 * DAY;
   if (toTime(dataStart) > target + 14 * DAY) return null;
-  return new Date(target).toISOString().slice(0, 10);
+  // 사이트의 기존 지표(scripts/build_seo_data.mjs)와 같은 규칙: 목표 시각 "이후" 첫 거래일에서 시작한다.
+  // 목표 시각은 365.25일 단위라 반나절이 붙는 해가 있다. 날짜만 잘라 쓰면 하루 앞에서 시작해 숫자가 어긋난다.
+  for (let i = 0; i < prices.length; i += 1) {
+    if (toTime(prices[i][0]) >= target) return prices[i][0] > dataStart ? prices[i][0] : dataStart;
+  }
+  return dataStart;
 }

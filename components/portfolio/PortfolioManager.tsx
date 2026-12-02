@@ -58,6 +58,8 @@ type HoldingDisplayValues = {
   dividendByMonth: number[];
   /** 배당 기록을 못 가져와 연 배당을 12로 나눈 추정치인지 */
   dividendEstimated: boolean;
+  /** 최근 12개월에 평소의 4배가 넘는 배당(특별배당 등)이 있었는지 */
+  dividendHasSpecial: boolean;
 };
 
 type PortfolioDisplayValues = {
@@ -271,6 +273,7 @@ export function PortfolioManager() {
       annualDividendPerShare: convertNativeAmount(annualDividendPerShareNative, nativeCurrency, displayCurrency, exchangeRate),
       dividendByMonth: byMonthNative.map((amount) => convertNativeAmount(amount, nativeCurrency, displayCurrency, exchangeRate)),
       dividendEstimated,
+      dividendHasSpecial: Boolean(schedule?.outliers?.length),
     };
   }
 
@@ -905,19 +908,21 @@ function MonthlyDividendChart({
   displayCurrency: DisplayCurrency;
   getHoldingDisplayValues: (holding: HoldingWithStats) => HoldingDisplayValues;
 }) {
-  const { monthly, estimated } = useMemo(() => {
+  const { monthly, estimated, specials } = useMemo(() => {
     const values = Array.from({ length: 12 }, () => 0);
     let estimated = false;
+    const specials: string[] = [];
 
     holdings.forEach((holding) => {
       const display = getHoldingDisplayValues(holding);
       if (display.dividendEstimated) estimated = true;
+      if (display.dividendHasSpecial) specials.push(holding.name);
       display.dividendByMonth.forEach((amount, month) => {
         values[month] += amount;
       });
     });
 
-    return { monthly: values, estimated };
+    return { monthly: values, estimated, specials };
   }, [getHoldingDisplayValues, holdings]);
   const max = Math.max(...monthly, 1);
   const currentMonth = new Date().getMonth();
@@ -962,6 +967,9 @@ function MonthlyDividendChart({
       <p className="mt-4 text-[11px] leading-5 text-secondary">
         최근 12개월 실제 배당 기록이 그대로 반복된다고 보고 계산합니다. 달은 배당락일 기준이며 실제 입금은 보통 1~4주 뒤입니다.
         {estimated ? " 일부 종목은 배당 기록을 불러오지 못해 연 배당을 12로 나눈 추정치입니다." : ""}
+        {specials.length > 0
+          ? ` ${specials.join(", ")}은(는) 최근 12개월에 평소보다 훨씬 큰 배당(특별배당 등)이 있었습니다. 내년에 같은 금액이 나온다는 보장이 없어 예상 금액이 실제보다 클 수 있습니다.`
+          : ""}
       </p>
     </section>
   );

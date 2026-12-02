@@ -37,9 +37,18 @@ async function fetchSchedule(symbol: string): Promise<DividendSchedule | null> {
     const byMonth = Array.from({ length: 12 }, () => 0);
     for (const p of payments) byMonth[new Date(p.time).getUTCMonth()] += p.amount;
 
+    // 평소의 4배가 넘는 배당은 특별배당일 가능성이 높다. 계산에서는 빼지 않고(실제로 지급된 돈이다) 표시만 한다.
+    const sorted = payments.map((p) => p.amount).sort((a, b) => a - b);
+    const median = sorted.length ? (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.ceil((sorted.length - 1) / 2)]) / 2 : 0;
+    const outliers =
+      payments.length >= 3
+        ? payments.filter((p) => p.amount > median * 4).map((p) => ({ date: new Date(p.time).toISOString().slice(0, 10), amount: p.amount }))
+        : [];
+
     return {
       symbol,
       currency: chart.meta?.currency ?? null,
+      outliers,
       payments: payments.map((p) => ({ date: new Date(p.time).toISOString().slice(0, 10), amount: p.amount })),
       byMonth,
       annual: byMonth.reduce((a, b) => a + b, 0),
