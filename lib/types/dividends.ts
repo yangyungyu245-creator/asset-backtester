@@ -7,4 +7,6 @@ export type DividendSchedule = {
   byMonth: number[];
   /** 최근 12개월 주당 배당금 합계 */
   annual: number;
+  /** 평소(중앙값)의 4배가 넘는 배당 — 특별배당처럼 내년에 반복되지 않을 수 있는 것 */
+  outliers?: { date: string; amount: number }[];
 };

@@ -107,11 +107,62 @@ def safe_float(value: Any, digits: int = 4) -> float | None:
     return round(numeric, digits)
 
 
+PRICE_SIGNIFICANT_DIGITS = 6
+
+
 def price_value(value: Any, currency: str) -> float | int | None:
-    if currency == "KRW":
-        numeric = safe_float(value, 0)
-        return int(numeric) if numeric is not None else None
-    return safe_float(value, 2)
+    """수정주가를 유효숫자 6자리로 저장한다.
+
+    예전에는 소수 둘째 자리(원화는 정수)로 반올림했다. 수정주가는 분할·배당을 거슬러 올라가며 작아지기 때문에
+    오래된 구간에서 0.00이 되거나(WMT 1973년, DOGE 2017~2020년) 0.04처럼 한 자리만 남아 수익률이 크게 틀어졌다.
+    유효숫자로 자르면 가격 크기와 상관없이 상대 오차가 100만분의 1 수준으로 일정하다.
+    """
+    numeric = safe_float(value, 12)
+    if numeric is None:
+        return None
+    if numeric == 0:
+        return 0
+    digits = PRICE_SIGNIFICANT_DIGITS - int(math.floor(math.log10(abs(numeric)))) - 1
+    rounded = round(numeric, digits)
+    if currency == "KRW" and digits <= 0:
+        return int(rounded)
+    return rounded
+
+
+SPIKE_RATIO = 2.5
+SPIKE_REVERT_TOLERANCE = 0.3
+
+
+def clean_prices(symbol: str, rows: list[list[Any]]) -> tuple[list[list[Any]], list[str]]:
+    """야후 원천 데이터의 알려진 오류를 걸러낸다. 무엇을 했는지는 notes로 돌려준다(파일에 기록).
+
+    1) 0 이하 가격: 야후의 수정주가가 음수로 나오는 구간이 있다(SK하이닉스 2000~2002년 — 2003년 감자 이전).
+       음수 가격으로는 수익률을 정의할 수 없으므로, 마지막 0 이하 가격 다음 날부터만 쓴다.
+    2) 하루짜리 튐: 하루 만에 2.5배 넘게 움직였다가 다음 날 원래 수준(±30%)으로 돌아오면 입력 오류로 보고
+       전날 가격으로 바꾼다(MARA 2012-09-10: 104 → 30.16 → 104). 분할·급등처럼 유지되는 변화는 건드리지 않는다.
+    """
+    notes: list[str] = []
+    last_bad = -1
+    for index, (_, price) in enumerate(rows):
+        if price is None or price <= 0:
+            last_bad = index
+    if last_bad >= 0:
+        dropped = last_bad + 1
+        notes.append(f"0 이하 수정주가 때문에 {rows[last_bad][0]} 이전 {dropped}일을 제외")
+        rows = rows[last_bad + 1 :]
+
+    fixed = 0
+    for index in range(1, len(rows) - 1):
+        before, current, after = rows[index - 1][1], rows[index][1], rows[index + 1][1]
+        ratio = current / before
+        if (ratio > SPIKE_RATIO or ratio < 1 / SPIKE_RATIO) and abs(after / before - 1) <= SPIKE_REVERT_TOLERANCE:
+            rows[index] = [rows[index][0], before]
+            fixed += 1
+    if fixed:
+        notes.append(f"하루 만에 되돌아온 튐 {fixed}건을 전날 가격으로 대체")
+    for note in notes:
+        print(f"[clean] {symbol}: {note}")
+    return rows, notes
 
 
 def date_string(value: Any) -> str | None:
@@ -121,7 +172,9 @@ def date_string(value: Any) -> str | None:
         if value <= 0:
             return None
         return datetime.fromtimestamp(value, tz=timezone.utc).date().isoformat()
-    parsed = pd.to_datetime(value, errors="coerce", utc=True)
+    # 야후의 일별 시세는 "거래소 현지 자정"(예: 2026-11-30 00:00+09:00)으로 온다. 이것을 UTC로 바꾸면
+    # 한국·일본 종목은 전날(11-29 15:00Z)이 되어 날짜가 하루씩 앞당겨진다. 시간대가 붙은 값은 현지 날짜를 그대로 쓴다.
+    parsed = pd.to_datetime(value, errors="coerce")
     if pd.isna(parsed):
         return None
     return parsed.date().isoformat()
@@ -213,9 +266,11 @@ def fetch_ticker(item: dict[str, str]) -> dict[str, Any]:
         f"{symbol} history",
         lambda: ticker.history(period="max", auto_adjust=False, actions=False),
     )
-    prices = history_prices(history, currency)
+    prices, quality_notes = clean_prices(symbol, history_prices(history, currency))
     if not prices:
         raise RuntimeError(f"{symbol} has no price rows")
+    if any(price <= 0 for _, price in prices):
+        raise RuntimeError(f"{symbol} still has non-positive prices after cleaning")
 
     dividends = retry(f"{symbol} dividends", lambda: ticker.dividends)
     dividend_data = dividend_rows(dividends)
@@ -242,6 +297,8 @@ def fetch_ticker(item: dict[str, str]) -> dict[str, Any]:
         "prices": prices,
         "dividends": dividend_data,
     }
+    if quality_notes:
+        payload["data_quality"] = quality_notes
     json_dump(DATA_DIR / f"{symbol}.json", payload)
     return payload
 

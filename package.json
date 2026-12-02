@@ -6,7 +6,7 @@
     "predev": "node scripts/build_seo_data.mjs",
     "dev": "node node_modules/next/dist/bin/next dev",
     "dev:fresh": "node node_modules/rimraf/dist/esm/bin.mjs .next && node node_modules/next/dist/bin/next dev",
-    "prebuild": "node scripts/build_seo_data.mjs && node scripts/check_seo_data.mjs",
+    "prebuild": "node scripts/check_price_data.mjs && node scripts/build_seo_data.mjs && node scripts/check_seo_data.mjs",
     "build": "node node_modules/next/dist/bin/next build",
     "build:fresh": "node node_modules/rimraf/dist/esm/bin.mjs .next && node node_modules/next/dist/bin/next build",
     "clean": "node node_modules/rimraf/dist/esm/bin.mjs .next node_modules/.cache",

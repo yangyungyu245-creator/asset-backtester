@@ -92,6 +92,7 @@ export function PortfolioDashboard() {
     const krwPerUsd = quotes.get("KRW=X")?.price || 1380;
     const monthlyDividendKrw = Array.from({ length: 12 }, () => 0);
     let dividendEstimated = false;
+    let dividendHasSpecial = false;
 
     const holdings = portfolio.holdings
       .map((holding) => {
@@ -105,6 +106,7 @@ export function PortfolioDashboard() {
         // 월별 배당: 최근 12개월 실제 배당 기록 × 보유 주수. 기록을 못 가져온 종목만 연 배당을 12로 나눈다.
         const schedule = schedules.get(holding.symbol.toUpperCase());
         if (schedule) {
+          if (schedule.outliers && schedule.outliers.length > 0) dividendHasSpecial = true;
           schedule.byMonth.forEach((perShare, month) => {
             monthlyDividendKrw[month] += perShare * holding.shares * multiplier;
           });
@@ -142,6 +144,7 @@ export function PortfolioDashboard() {
       monthlyDividendKrw,
       annualDividendKrw: monthlyDividendKrw.reduce((a, b) => a + b, 0),
       dividendEstimated,
+      dividendHasSpecial,
     };
   }, [dividendsLoaded, portfolio, quotes, schedules]);
 
@@ -250,7 +253,7 @@ export function PortfolioDashboard() {
                 <dd className="mt-1 truncate text-[16px] font-medium tabular-nums text-primary">
                   {dividendsLoaded ? <MaskedValue masked={isMasked}>{money(dashboardData.annualDividendKrw)}</MaskedValue> : "…"}
                 </dd>
-                <dd className="mt-0.5 truncate text-[11px] text-secondary">{dashboardData.dividendEstimated ? "일부 종목은 추정치" : "최근 12개월 지급 기준"}</dd>
+                <dd className="mt-0.5 truncate text-[11px] text-secondary">{dashboardData.dividendEstimated ? "일부 종목은 추정치" : dashboardData.dividendHasSpecial ? "특별배당 포함 · 내년엔 다를 수 있음" : "최근 12개월 지급 기준"}</dd>
               </div>
             </dl>
           </div>
