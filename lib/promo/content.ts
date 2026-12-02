@@ -31,22 +31,26 @@ export type SeoTicker = {
 
 export type SeoData = { tickers: Record<string, SeoTicker> };
 
+export type Tone = "up" | "down" | "plain";
+
+/** 카드 한 장. 모든 카드는 번호 · 두 줄 제목(둘째 줄 강조) · 설명 · 패널 내용으로 이루어진다. */
 export type CardPayload = {
-  kind: "cover" | "lines" | "bars" | "table" | "rank" | "big" | "cta";
+  kind: "chart" | "bars" | "table" | "rank" | "big" | "cta";
   step: string;
   footer: string;
-  eyebrow: string;
-  title?: string[];
-  accent?: string;
-  sub?: string;
+  title: [string, string];
+  sub: string;
   note?: string;
-  big?: string;
-  bigTone?: "up" | "down" | "plain";
+  stats?: { label: string; value: string; tone?: Tone }[];
   series?: { name: string; values: number[] }[];
   axis?: [string, string];
   bars?: { label: string; value: number; text: string }[];
   columns?: string[];
-  rows?: { label: string; cells: string[]; tones?: ("up" | "down" | "plain")[] }[];
+  rows?: { label: string; cells: string[]; tones?: Tone[] }[];
+  big?: string;
+  bigTone?: Tone;
+  lines?: string[];
+  chips?: string[];
 };
 
 export type PromoPost = {
@@ -170,21 +174,20 @@ function pick<T>(list: T[], index: number): T {
   return list[((index % list.length) + list.length) % list.length];
 }
 
-function cta(step: string, footer: string, count: number, sub: string): CardPayload {
+function cta(footer: string, count: number, sub: string): Omit<CardPayload, "step"> {
   return {
     kind: "cta",
-    step,
     footer,
-    eyebrow: "종목 · 기간 · 금액을 바꿔 직접 검증",
-    title: ["더 깊이", "보려면"],
-    accent: "보려면",
+    title: ["더 깊이 보려면", "직접 돌려보세요"],
     sub,
+    chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "배당 계산", "파이어족 계산기"],
     note: `국내·해외 주식 · ETF · 가상자산 ${count}개 · 무료 · 회원가입 없이`,
   };
 }
 
 function numbered(cards: Omit<CardPayload, "step">[]): CardPayload[] {
-  return cards.map((card, index) => ({ ...card, step: `${index + 1} / ${cards.length}` }) as CardPayload);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return cards.map((card, index) => ({ ...card, step: `${pad(index + 1)} / ${pad(cards.length)}` }));
 }
 
 /** 한국 시간 기준 날짜 문자열(YYYY-MM-DD). */
@@ -218,18 +221,10 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const efficient = perRisk(a) >= perRisk(b) ? a : b;
     const cards = numbered([
       {
-        kind: "cover",
+        kind: "chart",
         footer,
-        eyebrow: `A vs B · 최근 10년`,
-        title: [`${a.name}`, "vs", `${b.name}`],
-        accent: "vs",
-        sub: deeper ? "더 번 쪽이 더 많이 빠졌다. 그 차이는 얼마였을까" : "더 벌고도 덜 빠진 쪽이 있다",
-        note: "수익률 · 낙폭 · 변동성 · 적립식까지 한 번에 비교",
-      },
-      {
-        kind: "lines",
-        footer,
-        eyebrow: `10년 전 100 → 지금`,
+        title: [`${short(a)} vs ${short(b)}`, deeper ? "더 번 쪽이 더 빠졌다" : "더 벌고도 덜 빠졌다"],
+        sub: "10년 전 같은 출발선(100)에 놓고 비교합니다",
         series: [
           { name: a.name, values: normalized(a) },
           { name: b.name, values: normalized(b) },
@@ -240,7 +235,8 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       {
         kind: "table",
         footer,
-        eyebrow: "숫자로 비교",
+        title: ["숫자로", "나란히 놓으면"],
+        sub: "수익률 옆에 낙폭과 변동성을 같이 봅니다",
         columns: [short(a), short(b)],
         rows: [
           { label: "10년 누적", cells: [pct(a.total), pct(b.total)], tones: [tone(a.total), tone(b.total)] },
@@ -249,19 +245,18 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
           { label: "변동성", cells: [pct(a.vol).replace("+", ""), pct(b.vol).replace("+", "")] },
           { label: "적립식 10년", cells: [pct(a.dca), pct(b.dca)], tones: [tone(a.dca), tone(b.dca)] },
         ],
-        note: a.usesKrw || b.usesKrw ? "해외 자산은 원화 기준(환율 반영)" : "배당 재투자 기준",
+        note: a.usesKrw || b.usesKrw ? "해외 자산은 원화 기준(환율 반영) · 배당 재투자" : "배당 재투자 기준",
       },
       {
         kind: "big",
         footer,
-        eyebrow: "낙폭 1%p당 벌어들인 연수익",
-        title: ["낙폭 대비 수익은", `${efficient.name}`],
+        title: ["견딘 낙폭 대비", "누가 더 벌었나"],
+        sub: "연평균 수익률 ÷ 최대 낙폭. 높을수록 같은 낙폭을 견디고 더 벌었다는 뜻",
         big: `${perRisk(a).toFixed(2)} vs ${perRisk(b).toFixed(2)}`,
         bigTone: "plain",
-        sub: `연평균 수익률 ÷ 최대 낙폭 · ${short(a)} ${perRisk(a).toFixed(2)} · ${short(b)} ${perRisk(b).toFixed(2)}`,
-        note: "수익률만 보면 놓치는 숫자. 높을수록 같은 낙폭을 견디고 더 벌었다는 뜻",
+        lines: [`${short(a)} ${perRisk(a).toFixed(2)} · ${short(b)} ${perRisk(b).toFixed(2)}`, `낙폭 대비 수익은 ${efficient.name} 쪽이 높았습니다`, "수익률 한 줄만 보면 놓치는 숫자입니다"],
       },
-      cta("", footer, count, "다른 조합 · 다른 기간으로 비교해 보기"),
+      cta(footer, count, "다른 조합, 다른 기간으로 직접 비교해 볼 수 있습니다"),
     ]);
     return {
       date,
@@ -309,21 +304,13 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
     const cards = numbered([
       {
-        kind: "cover",
-        footer,
-        eyebrow: `10년 순위 · ${group.label}`,
-        title: ["수익률 1위의", "최대 낙폭은", pct(top.mdd)],
-        accent: pct(top.mdd),
-        sub: `${group.label} 10년 연평균 수익률 Top 5와 그 대가`,
-        note: "순위표에는 안 나오는 숫자를 같이 봅니다",
-      },
-      {
         kind: "rank",
         footer,
-        eyebrow: `${group.label} · 10년 연평균 Top 5 (레버리지 제외)`,
+        title: ["수익률 1위의", `최대 낙폭은 ${pct(top.mdd)}`],
+        sub: `${group.label} 10년 연평균 수익률 Top 5 (레버리지 제외)`,
         columns: ["연평균", "최대 낙폭"],
         rows: ranked.map((s, index) => ({
-          label: `${index + 1}  ${/^[0-9]/.test(s.symbol) ? s.name : `${s.symbol} · ${s.name}`}`,
+          label: `${index + 1}|${/^[0-9]/.test(s.symbol) ? s.name : s.symbol}|${/^[0-9]/.test(s.symbol) ? s.symbol.replace(/\..*$/, "") : s.name}`,
           cells: [pct(s.cagr, 1), pct(s.mdd)],
           tones: [tone(s.cagr), "down"],
         })),
@@ -332,21 +319,21 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       {
         kind: "bars",
         footer,
-        eyebrow: "같은 Top 5, 최대 낙폭 순으로 보면",
+        title: ["같은 Top 5를", "낙폭 순으로 보면"],
+        sub: `가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})`,
         bars: [...ranked].sort((x, y) => y.mdd - x.mdd).map((s) => ({ label: short(s), value: s.mdd, text: pct(s.mdd) })),
-        note: `가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})`,
+        note: "최대 낙폭: 10년 중 고점에서 가장 크게 빠진 폭",
       },
       {
         kind: "big",
         footer,
-        eyebrow: `1위 ${top.name}`,
         title: ["1,000만원이", "한때 이만큼 줄었다"],
+        sub: `1위 ${top.name}, 연평균 ${pct(top.cagr, 1)}를 얻으려면 견뎌야 했던 구간`,
         big: won(LUMP * (1 + top.mdd)),
         bigTone: "down",
-        sub: `10년 연평균 ${pct(top.cagr, 1)}를 얻으려면 견뎌야 했던 구간`,
-        note: "지나고 보면 순위, 그 안에서는 손실",
+        lines: [`최대 낙폭 ${pct(top.mdd)}`, "지나고 보면 순위, 그 안에서는 손실", "순위는 지나고 나서 매긴 것입니다(생존 편향)"],
       },
-      cta("", footer, count, "카테고리별 전체 순위와 낙폭 보기"),
+      cta(footer, count, "카테고리별 전체 순위와 낙폭을 볼 수 있습니다"),
     ]);
     return {
       date,
@@ -391,60 +378,52 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
   const yearlyCard: Omit<CardPayload, "step"> = {
     kind: "bars",
     footer,
-    eyebrow: `${s.name} · 연도별 수익률`,
+    title: ["좋았던 해,", "나빴던 해"],
+    sub: `${s.name} · 10년 중 ${downYears}번은 연간 마이너스였습니다`,
     bars: s.yearly.map(([year, value]) => ({ label: String(year), value, text: pct(value) })),
-    note: `10년 중 ${downYears}번은 마이너스 · 최고 ${best[0]}년 ${pct(best[1])} · 최저 ${worst[0]}년 ${pct(worst[1])}`,
+    note: `최고 ${best[0]}년 ${pct(best[1])} · 최저 ${worst[0]}년 ${pct(worst[1])}`,
   };
   const riskCard: Omit<CardPayload, "step"> = {
     kind: "big",
     footer,
-    eyebrow: `${s.name} · 최대 낙폭(MDD)`,
     title: ["수익률이", "숨긴 숫자"],
+    sub: `${s.name} · 고점에서 가장 크게 빠졌던 폭, 최대 낙폭(MDD)`,
     big: pct(s.mdd),
     bigTone: "down",
-    sub: `${won(LUMP)} → ${won(LUMP * (1 + s.mdd))} 까지 줄었던 구간이 있었다`,
-    note: `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`,
+    lines: [`${won(LUMP)} → ${won(LUMP * (1 + s.mdd))}까지 줄었던 구간`, `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`, "이 구간을 버텨야 10년 수익률이 내 것이 됩니다"],
+  };
+  const lumpDcaCard: Omit<CardPayload, "step"> = {
+    kind: "table",
+    footer,
+    title: ["목돈 한 번에 vs", "매달 나눠서"],
+    sub: `${s.name} 10년, 넣는 방식에 따라 결과가 이렇게 달랐습니다`,
+    columns: ["거치식", "적립식"],
+    rows: [
+      { label: "넣은 방식", cells: [`처음에 ${won(LUMP)}`, `매달 ${won(MONTHLY)}`] },
+      { label: "넣은 돈", cells: [won(LUMP), won(principal)] },
+      { label: "지금 평가액", cells: [won(LUMP * (1 + s.total)), won(principal * (1 + s.dca))] },
+      { label: "수익률", cells: [pct(s.total), pct(s.dca)], tones: [tone(s.total), tone(s.dca)] },
+    ],
+    note: `${basis} · 적립식은 돈이 머문 기간이 짧아 수익률이 낮게 나옵니다`,
   };
 
   if (format === "myth") {
     const lumpValue = LUMP * (1 + s.total);
     const dcaValue = principal * (1 + s.dca);
     const cards = numbered([
-      {
-        kind: "cover",
-        footer,
-        eyebrow: `통념 검증 · ${s.name}`,
-        title: ["한 번에 넣기 vs", "나눠 넣기", "10년 결과"],
-        accent: "10년 결과",
-        sub: `수익률은 ${pct(s.total)} 대 ${pct(s.dca)}. 왜 이렇게 벌어질까`,
-        note: "거치식과 적립식, 숫자가 다른 진짜 이유",
-      },
-      {
-        kind: "table",
-        footer,
-        eyebrow: `${s.name} · 최근 10년`,
-        columns: ["거치식", "적립식"],
-        rows: [
-          { label: "넣은 방식", cells: [`처음에 ${won(LUMP)}`, `매달 ${won(MONTHLY)}`] },
-          { label: "넣은 돈", cells: [won(LUMP), won(principal)] },
-          { label: "지금 평가액", cells: [won(lumpValue), won(dcaValue)] },
-          { label: "수익률", cells: [pct(s.total), pct(s.dca)], tones: [tone(s.total), tone(s.dca)] },
-        ],
-        note: basis,
-      },
+      lumpDcaCard,
       {
         kind: "big",
         footer,
-        eyebrow: "수익률이 다른 이유",
-        title: ["돈이 시장에", "머문 시간"],
+        title: ["차이의 정체는", "투자된 시간"],
+        sub: "적립식 수익률이 낮은 것은 방식이 나빠서가 아닙니다",
         big: "10년 vs 평균 5년",
         bigTone: "plain",
-        sub: "거치식은 전액이 10년, 적립식은 마지막 달 돈이 한 달만 투자됐다",
-        note: "적립식 수익률이 낮은 것은 방식이 나빠서가 아니라 기간이 짧아서",
+        lines: ["거치식은 전액이 10년 동안 투자됐고", "적립식은 마지막 달 돈이 한 달만 투자됐습니다", "수익률 한 줄로는 비교할 수 없는 이유입니다"],
       },
       yearlyCard,
       riskCard,
-      cta("", footer, count, "내 금액 · 내 기간으로 두 방식을 비교해 보기"),
+      cta(footer, count, "내 금액, 내 기간으로 두 방식을 비교해 볼 수 있습니다"),
     ]);
     return {
       date,
@@ -481,40 +460,23 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
 
   const cards = numbered([
     {
-      kind: "cover",
+      kind: "chart",
       footer,
-      eyebrow: `종목 해부 · ${s.symbol}`,
-      title: [`${s.name}`, `10년 ${pct(s.total)}`, "그 숫자가 숨긴 것"],
-      accent: "그 숫자가 숨긴 것",
-      sub: `같은 기간 최대 낙폭은 ${pct(s.mdd)}였다`,
-      note: "연평균 · 낙폭 · 변동성 · 적립식 결과까지",
-    },
-    {
-      kind: "lines",
-      footer,
-      eyebrow: `${s.name} · 10년 전 100 → 지금`,
+      title: [`${short(s)} 10년 ${pct(s.total)}`, "그 숫자가 숨긴 것"],
+      sub: `같은 기간 최대 낙폭은 ${pct(s.mdd)}였습니다`,
+      stats: [
+        { label: "총 수익률", value: pct(s.total), tone: tone(s.total) },
+        { label: "연평균", value: pct(s.cagr, 1) },
+        { label: "최대 낙폭", value: pct(s.mdd), tone: "down" },
+      ],
       series: [{ name: s.name, values: normalized(s) }],
       axis: [s.monthly[0][0], s.monthly[s.monthly.length - 1][0]],
-      big: pct(s.total),
-      bigTone: tone(s.total),
-      sub: `연평균(CAGR) ${pct(s.cagr, 1)}`,
       note: basis,
     },
     yearlyCard,
     riskCard,
-    {
-      kind: "table",
-      footer,
-      eyebrow: `${s.name} · 넣는 방식에 따라`,
-      columns: ["거치식", "적립식"],
-      rows: [
-        { label: "넣은 돈", cells: [won(LUMP), won(principal)] },
-        { label: "지금 평가액", cells: [won(LUMP * (1 + s.total)), won(principal * (1 + s.dca))] },
-        { label: "수익률", cells: [pct(s.total), pct(s.dca)], tones: [tone(s.total), tone(s.dca)] },
-      ],
-      note: `적립식은 매달 ${won(MONTHLY)} · 돈이 머문 기간이 짧아 수익률이 낮게 나온다`,
-    },
-    cta("", footer, count, "다른 종목 · 다른 기간으로 직접 해부해 보기"),
+    lumpDcaCard,
+    cta(footer, count, "다른 종목, 다른 기간으로 직접 해부해 볼 수 있습니다"),
   ]);
   return {
     date,
