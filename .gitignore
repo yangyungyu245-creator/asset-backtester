@@ -21,3 +21,4 @@ scripts/phase*-screenshots/
 
 # SEO 지표 (빌드 때 scripts/build_seo_data.mjs가 생성)
 lib/seo/generated/
+promo-out/
