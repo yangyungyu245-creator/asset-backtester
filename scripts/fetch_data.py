@@ -180,6 +180,115 @@ def date_string(value: Any) -> str | None:
     return parsed.date().isoformat()
 
 
+CORRECTIONS_PATH = Path(__file__).resolve().parent / "price_corrections.json"
+CORRECTION_MIN_CHANGE = 0.03
+
+
+def load_corrections() -> dict[str, list[dict[str, Any]]]:
+    if not CORRECTIONS_PATH.exists():
+        return {}
+    with CORRECTIONS_PATH.open("r", encoding="utf-8") as file:
+        raw = json.load(file)
+    return {key: value for key, value in raw.items() if isinstance(value, list)}
+
+
+def apply_corrections(
+    symbol: str,
+    rows: list[list[Any]],
+    history: pd.DataFrame,
+    currency: str,
+    rules: list[dict[str, Any]],
+) -> tuple[list[list[Any]], list[str], set[str]]:
+    """price_corrections.json의 종목별 규칙을 적용한다. (가격, 기록, 뺄 배당 날짜)를 돌려준다.
+
+    자동 규칙(clean_prices)으로는 구분할 수 없는 오류 — 분할·감자·분사가 잘못 반영된 구간 — 를 다룬다.
+    - scale_days: 지정한 날짜의 가격에 factor를 곱한다. 그날이 실제로 튀어 있을 때만.
+    - rebase_before: date 직전 가격 ÷ date 가격이 prev_over_next가 되도록 date 이전 전체를 같은 비율로 옮긴다.
+    - rebuild_before: date 이전을 야후 종가와 배당으로 다시 계산한 뒤 rebase_before처럼 맞춘다
+      (수정주가의 배당 조정 자체가 틀린 경우).
+    - drop_dividends: 현금 배당이 아닌 기록(분사 가치)을 배당 목록에서 뺀다.
+    보정 폭이 3% 미만이면 원천이 고쳐진 것으로 보고 건너뛴다.
+    """
+    notes: list[str] = []
+    dropped_dividends: set[str] = set()
+    rows = [list(row) for row in rows]
+    index_of = {row[0]: position for position, row in enumerate(rows)}
+
+    def rescale(start: int, stop: int, factor: float) -> None:
+        for position in range(start, stop):
+            rows[position][1] = price_value(rows[position][1] * factor, currency)
+
+    for rule in rules:
+        kind = rule.get("type")
+        if kind == "drop_dividends":
+            dropped_dividends.update(rule.get("dates", []))
+            notes.append(f"배당 기록 제외 {', '.join(rule.get('dates', []))}: {rule.get('reason', '')}")
+            continue
+        if kind == "scale_days":
+            fixed = []
+            for day in rule.get("dates", []):
+                position = index_of.get(day)
+                if position is None or position == 0:
+                    continue
+                ratio = rows[position][1] / rows[position - 1][1]
+                if 0.75 < ratio < 1.33:
+                    continue
+                rescale(position, position + 1, float(rule["factor"]))
+                fixed.append(day)
+            if fixed:
+                notes.append(f"{', '.join(fixed)} 가격 보정: {rule.get('reason', '')}")
+            continue
+        if kind in ("rebase_before", "rebuild_before"):
+            day = rule["date"]
+            position = index_of.get(day)
+            if position is None or position == 0:
+                print(f"[warn] {symbol}: 보정 기준일 {day}이 데이터에 없어 건너뜀")
+                continue
+            target = float(rule["prev_over_next"])
+            current = rows[position - 1][1] / rows[position][1]
+            if abs(target / current - 1) < CORRECTION_MIN_CHANGE:
+                print(f"[clean] {symbol}: {day} 보정 불필요(원천이 이미 맞음)")
+                continue
+            if kind == "rebuild_before":
+                frame = history.reset_index()
+                closes: dict[str, float] = {}
+                payouts: dict[str, float] = {}
+                for _, record in frame.iterrows():
+                    record_day = date_string(record.get("Date"))
+                    close = safe_float(record.get("Close"), 8)
+                    if record_day is None or close is None or close <= 0:
+                        continue
+                    closes[record_day] = close
+                    payout = safe_float(record.get("Dividends"), 8)
+                    if payout:
+                        payouts[record_day] = payout
+                close_to_real = float(rule.get("close_to_real", 1))
+                dividend_to_real = float(rule.get("dividend_to_real", 1))
+                factor = 1.0
+                for cursor in range(position - 1, -1, -1):
+                    cursor_day = rows[cursor][0]
+                    close = closes.get(cursor_day)
+                    if close is None:
+                        continue
+                    rows[cursor][1] = close * factor
+                    payout = payouts.get(cursor_day)
+                    if payout and cursor > 0:
+                        previous_close = closes.get(rows[cursor - 1][0])
+                        if previous_close:
+                            cut = payout * dividend_to_real / (previous_close * close_to_real)
+                            if 0 < cut < 0.5:
+                                factor *= 1 - cut
+                current = rows[position - 1][1] / rows[position][1]
+            rescale(0, position, target / current)
+            notes.append(f"{day} 이전 가격 재조정: {rule.get('reason', '')}")
+            continue
+        print(f"[warn] {symbol}: 알 수 없는 보정 규칙 {kind}")
+
+    for note in notes:
+        print(f"[clean] {symbol}: {note[:80]}")
+    return rows, notes, dropped_dividends
+
+
 def history_prices(history: pd.DataFrame, currency: str = "USD") -> list[list[Any]]:
     rows: list[list[Any]] = []
     if history.empty:
@@ -264,16 +373,21 @@ def fetch_ticker(item: dict[str, str]) -> dict[str, Any]:
     currency = infer_currency(symbol, info)
     history = retry(
         f"{symbol} history",
-        lambda: ticker.history(period="max", auto_adjust=False, actions=False),
+        lambda: ticker.history(period="max", auto_adjust=False, actions=True),
     )
     prices, quality_notes = clean_prices(symbol, history_prices(history, currency))
+    dropped_dividends: set[str] = set()
+    rules = load_corrections().get(symbol, [])
+    if rules and prices:
+        prices, correction_notes, dropped_dividends = apply_corrections(symbol, prices, history, currency, rules)
+        quality_notes = quality_notes + correction_notes
     if not prices:
         raise RuntimeError(f"{symbol} has no price rows")
     if any(price <= 0 for _, price in prices):
         raise RuntimeError(f"{symbol} still has non-positive prices after cleaning")
 
     dividends = retry(f"{symbol} dividends", lambda: ticker.dividends)
-    dividend_data = dividend_rows(dividends)
+    dividend_data = [row for row in dividend_rows(dividends) if row[0] not in dropped_dividends]
 
     data_start = prices[0][0]
     data_end = prices[-1][0]
