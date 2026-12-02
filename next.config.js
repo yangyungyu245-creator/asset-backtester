@@ -7,9 +7,18 @@
 const SITE_URL = "https://firezok.kr";
 const LEGACY_HOST = "firelife.vercel.app";
 
+// 티커가 바뀐 종목. 예전 주소·저장된 시뮬레이션이 깨지지 않게 새 티커로 보낸다.
+// [예전, 새] — 2026-05-21 뱅크오브뉴욕멜론 BK → BNY.
+const RENAMED_TICKERS = [["BK", "BNY"]];
+
 const nextConfig = {
   async redirects() {
     return [
+      ...RENAMED_TICKERS.flatMap(([from, to]) => [
+        { source: `/asset/${from}`, destination: `/asset/${to}`, permanent: true },
+        { source: `/stocks/${from.toLowerCase()}`, destination: `/stocks/${to.toLowerCase()}`, permanent: true },
+        { source: `/data/${from}.json`, destination: `/data/${to}.json`, permanent: false },
+      ]),
       {
         source: "/:path((?!google[0-9a-f]+\\.html$|naver[0-9a-f]+\\.html$).*)",
         has: [{ type: "host", value: LEGACY_HOST }],
