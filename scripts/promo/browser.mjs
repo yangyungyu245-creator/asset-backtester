@@ -182,7 +182,7 @@ async function postThreads(page, post) {
 function blogParts(markdown) {
   const lines = markdown.trim().split("\n");
   const title = lines[0].replace(/^#\s*/, "").trim();
-  const plain = (text) => text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1($2)").replace(/\*\*/g, "");
+  const plain = (text) => text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => `${label.replace(/\s*\([^)]*\)$/, "")}(${url})`).replace(/\*\*/g, "");
   const before = [];
   const after = [];
   let tags = "";
@@ -203,33 +203,80 @@ function blogParts(markdown) {
   return { title, before: tidy(before), after: tidy(after), tags };
 }
 
+/** 네이버 스티커 창에서 n번째(1부터) 스티커를 지금 커서 자리에 넣는다. 맨 앞 묶음(가장 최근에 쓴 내 스티커)을 쓴다. */
+async function insertSticker(page, frame, number) {
+  await frame.locator("button.se-sticker-toolbar-button").click({ timeout: 10_000 });
+  const items = frame.locator("button.se-sidebar-element-sticker");
+  await items.first().waitFor({ timeout: 10_000 });
+  // 스티커는 화면에 보이는 만큼만 불러오므로, 뒤쪽 번호는 내려가며 불러온다.
+  for (let tries = 0; tries < 6 && (await items.count()) < number; tries += 1) {
+    await items.last().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+  }
+  await items.nth(number - 1).click({ timeout: 10_000 });
+  await page.waitForTimeout(1500);
+  await frame.locator("button.se-sticker-toolbar-button").click();
+  await endOfBody(page, frame);
+}
+
+/** 커서를 본문 맨 끝으로 옮긴다. 사진·스티커를 넣은 뒤에는 글 칸 밖에 초점이 가 있을 수 있다. */
+async function endOfBody(page, frame) {
+  const last = frame.locator(".se-component").last();
+  if (!(await last.evaluate((node) => node.classList.contains("se-text")))) {
+    // 맨 끝이 사진·스티커면 그 아래에 글 칸을 새로 만든다.
+    await frame.locator(".se-canvas-bottom-button").click({ timeout: 5000 });
+  } else {
+    await last.locator(".se-text-paragraph").last().click({ timeout: 5000 });
+  }
+  await page.keyboard.press("Control+End");
+}
+
 async function postNaver(page, post) {
   const parts = blogParts(post.blog);
+  // 스티커 번호는 accounts.json의 naverStickers로 바꾼다. 0이면 넣지 않는다.
+  const stickers = { start: 1, end: 6, ...(accounts.naverStickers ?? {}) };
   await page.goto("https://blog.naver.com/GoBlogWrite.naver", { waitUntil: "domcontentloaded" });
   const frame = page.frameLocator("iframe#mainFrame");
   // 이전에 쓰다 만 글 복구 안내와 도움말 창은 닫는다.
-  await frame.locator(".se-popup-button-cancel").click({ timeout: 8000 }).catch(() => {});
+  await frame.locator(".se-popup-button-cancel").click({ timeout: 15_000 }).catch(() => {});
   await frame.locator(".se-help-panel-close-button").click({ timeout: 3000 }).catch(() => {});
   await attempt("제목 입력", async () => {
     await frame.locator(".se-title-text").click({ timeout: 20_000 });
     await page.keyboard.insertText(parts.title);
   });
+  const [intro, ...rest] = parts.before.split("\n\n");
+  await attempt("본문 첫 문단 입력", async () => {
+    await frame.locator(".se-component.se-text .se-text-paragraph").first().click({ timeout: 15_000 });
+    await typeLines(page, intro);
+  });
+  if (stickers.start) await attempt("인사 스티커 넣기", () => insertSticker(page, frame, stickers.start));
   await attempt("본문 앞부분 입력", async () => {
-    await frame.locator(".se-main-container .se-text-paragraph").first().click({ timeout: 15_000 });
-    await typeLines(page, parts.before);
+    await typeLines(page, rest.join("\n\n"));
     await page.keyboard.press("Enter");
   });
   await attempt("사진 전부 올리기", async () => {
     const chooser = page.waitForEvent("filechooser", { timeout: 15_000 });
     await frame.locator("button.se-image-toolbar-button").click();
     await (await chooser).setFiles(post.images);
-    await page.waitForTimeout(8000);
+    // 여러 장이면 배치 방식을 묻는다. 한 장씩 세로로 놓는 "개별사진"을 고른다.
+    await frame.getByText("개별사진", { exact: true }).click({ timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(10_000);
   });
   await attempt("본문 뒷부분 입력", async () => {
-    await page.keyboard.press("Control+End");
-    await page.keyboard.press("Enter");
+    await endOfBody(page, frame);
     await typeLines(page, parts.after);
   });
+  if (stickers.end) await attempt("마무리 스티커 넣기", () => insertSticker(page, frame, stickers.end));
+  if (flag("dry")) {
+    // 연습 실행은 무엇이 어떤 순서로 들어갔는지 글로도 남긴다.
+    const order = await frame.locator(".se-main-container .se-component, .se-component").evaluateAll((nodes) =>
+      nodes.map((node) => `${(node.className.match(/se-(documentTitle|text|image|imageGroup|imageStrip|sticker)/) ?? ["", "기타"])[1]}: ${node.innerText.replace(/\s+/g, " ").slice(0, 40)}`),
+    );
+    say(`네이버: 들어간 순서\n    ${order.join("\n    ")}`);
+    const typed = (await frame.locator(".se-component.se-text").allInnerTexts()).join("\n").replace(/\s+/g, "");
+    const missing = `${parts.before}\n${parts.after}`.split("\n").filter((line) => line.trim() && !typed.includes(line.replace(/\s+/g, "")));
+    say(missing.length ? `네이버: 빠진 줄 ${missing.length}개\n    ${missing.map((line) => line.slice(0, 50)).join("\n    ")}` : "네이버: 본문 줄이 전부 들어갔습니다.");
+  }
   say(`네이버: 글과 사진을 채웠습니다. 태그 → ${parts.tags}`);
   say("네이버: 크롬 창에서 내용을 확인하고 오른쪽 위 \"발행\"을 직접 눌러 주세요.");
   if (!flag("dry")) await ask("  발행을 마쳤으면 Enter를 누르세요. ");
@@ -239,7 +286,14 @@ async function postNaver(page, post) {
 async function typeLines(page, text) {
   for (const [index, line] of text.split("\n").entries()) {
     if (index > 0) await page.keyboard.press("Enter");
-    if (line) await page.keyboard.insertText(line);
+    // 이모지가 섞인 줄을 한 번에 넣으면 네이버 편집기가 글자를 버린다. 이모지와 글을 따로 넣는다.
+    for (const piece of line.split(/(\p{Extended_Pictographic}️?)/u)) {
+      if (!piece) continue;
+      await page.keyboard.insertText(piece);
+      await page.waitForTimeout(60);
+    }
+    // 네이버 편집기는 연달아 넣으면 줄을 빠뜨린다. 줄마다 잠깐 쉰다.
+    await page.waitForTimeout(150);
   }
 }
 
@@ -303,6 +357,10 @@ async function main() {
       } catch (error) {
         failed = true;
         say(`${site.label}: 실패 — ${String(error.message).split("\n")[0]}`);
+        // 어디서 멈췄는지 볼 수 있게 화면을 남긴다.
+        const shot = join(ROOT, "promo-out", date, `fail-${name}.png`);
+        await page.screenshot({ path: shot }).catch(() => {});
+        say(`${site.label}: 멈춘 화면 → ${shot}`);
       }
     }
     if (flag("dry") && process.stdin.isTTY) await ask("  확인이 끝났으면 Enter를 누르세요. (창을 닫습니다) ");
