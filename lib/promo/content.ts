@@ -132,11 +132,12 @@ function stat(seo: SeoData, symbol: string): Stat | null {
     symbol,
     name: item.nameKo,
     usesKrw: period.totalKrw !== null,
-    total: period.totalKrw ?? period.total,
+    // 수익률·연평균·낙폭·차트를 모두 같은 기준(현지 통화 가격)으로 맞춘다. 원화 환산 수익률을 섞으면 누적과 연평균이 서로 안 맞는다.
+    total: period.total,
     cagr: period.cagr,
     mdd: period.mdd,
     vol: period.vol ?? 0,
-    dca: period.dcaKrw ?? period.dca ?? 0,
+    dca: period.dca ?? 0,
     months: period.dcaMonths ?? 120,
     start: period.start,
     dataEnd: item.dataEnd,
@@ -146,8 +147,9 @@ function stat(seo: SeoData, symbol: string): Stat | null {
 }
 
 function normalized(s: Stat): number[] {
-  const base = s.monthly[0][1];
-  return s.monthly.map((row) => Math.round((row[1] / base) * 100));
+  // 기간 시작 가격을 100으로 둔다. 마지막 값이 표의 누적 수익률과 정확히 일치하도록 끝값에서 거꾸로 계산한다.
+  const base = s.monthly[s.monthly.length - 1][1] / (1 + s.total);
+  return [100, ...s.monthly.map((row) => Math.round((row[1] / base) * 100))];
 }
 
 /** 표·해시태그에 쓸 짧은 이름. 국내 종목은 숫자 코드 대신 한글 이름. */
@@ -245,7 +247,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
           { label: "변동성", cells: [pct(a.vol).replace("+", ""), pct(b.vol).replace("+", "")] },
           { label: "적립식 10년", cells: [pct(a.dca), pct(b.dca)], tones: [tone(a.dca), tone(b.dca)] },
         ],
-        note: a.usesKrw || b.usesKrw ? "해외 자산은 원화 기준(환율 반영) · 배당 재투자" : "배당 재투자 기준",
+        note: a.usesKrw || b.usesKrw ? "해외 자산은 달러 기준(환율 변동 제외) · 배당 재투자" : "배당 재투자 기준",
       },
       {
         kind: "big",
@@ -370,7 +372,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
   for (let offset = 0; offset < list.length && !s; offset += 1) s = stat(seo, pick(list, week + offset));
   if (!s) return null;
   const footer = `${s.dataEnd} 데이터 기준 · 세금·수수료 제외`;
-  const basis = s.usesKrw ? "원화 기준 · 환율 반영 · 배당 재투자" : "배당 재투자";
+  const basis = s.usesKrw ? "달러 기준 수익률 · 환율 변동 제외 · 배당 재투자" : "배당 재투자";
   const principal = MONTHLY * s.months;
   const best = s.yearly.reduce((x, y) => (y[1] > x[1] ? y : x));
   const worst = s.yearly.reduce((x, y) => (y[1] < x[1] ? y : x));
