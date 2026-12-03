@@ -289,6 +289,12 @@ async function main() {
       }
       try {
         const posted = await POSTERS[name](page, post);
+        // 연습 실행은 게시 직전 화면을 그림으로 남겨, 제대로 채워졌는지 나중에 볼 수 있게 한다.
+        if (flag("dry")) {
+          const shot = join(ROOT, "promo-out", date, `dry-${name}.png`);
+          await page.screenshot({ path: shot }).catch(() => {});
+          say(`${site.label}: 연습 화면을 저장했습니다 → ${shot}`);
+        }
         if (posted) {
           done[key] = new Date().toISOString();
           writeFileSync(LOG, JSON.stringify(done, null, 2));
