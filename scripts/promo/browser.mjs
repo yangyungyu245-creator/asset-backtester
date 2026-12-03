@@ -279,8 +279,15 @@ async function postNaver(page, post) {
   }
   say(`네이버: 글과 사진을 채웠습니다. 태그 → ${parts.tags}`);
   say("네이버: 크롬 창에서 내용을 확인하고 오른쪽 위 \"발행\"을 직접 눌러 주세요.");
-  if (!flag("dry")) await ask("  발행을 마쳤으면 Enter를 누르세요. ");
-  return !flag("dry");
+  if (flag("dry")) return false;
+  // 사람이 발행을 눌러 글 보기 화면으로 넘어가거나, 창을 닫을 때까지 기다린다. 발행된 것을 본 경우만 올린 것으로 적는다.
+  say("네이버: 발행하면 자동으로 알아챕니다. 발행하지 않으려면 크롬 창을 닫으세요.");
+  const published = await Promise.race([
+    page.waitForURL((url) => !/Redirect=Write|GoBlogWrite|PostWriteForm/.test(url.href) && /blog\.naver\.com/.test(url.href), { timeout: 0 }).then(() => true),
+    new Promise((resolve) => page.context().on("close", () => resolve(false))),
+  ]).catch(() => false);
+  if (published) await page.waitForTimeout(3000);
+  return published;
 }
 
 async function typeLines(page, text) {
@@ -364,7 +371,7 @@ async function main() {
       }
     }
     if (flag("dry") && process.stdin.isTTY) await ask("  확인이 끝났으면 Enter를 누르세요. (창을 닫습니다) ");
-    await context.close();
+    await context.close().catch(() => {});
     if (failed) process.exitCode = 1;
     return;
   }
