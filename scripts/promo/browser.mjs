@@ -48,7 +48,6 @@ async function open() {
     headless: false,
     viewport: { width: 1280, height: 900 },
     locale: "ko-KR",
-    args: ["--disable-blink-features=AutomationControlled"],
   });
 }
 
@@ -252,8 +251,10 @@ async function main() {
     for (const name of Object.keys(SITES)) await (await context.newPage()).goto(SITES[name].loginUrl).catch(() => {});
     say("크롬 창이 열렸습니다. 인스타그램·스레드·네이버 탭에서 직접 로그인하세요.");
     say(`인스타그램과 스레드는 반드시 ${accounts.instagram} / ${accounts.threads} 계정으로 로그인하세요.`);
-    await ask("  세 곳 모두 로그인을 마쳤으면 여기서 Enter를 누르세요. (창은 자동으로 닫힙니다) ");
-    await context.close();
+    say("네이버는 로그인 화면의 \"로그인 상태 유지\"를 켜야 창을 닫은 뒤에도 로그인이 남습니다.");
+    say("로그인을 마쳤으면 크롬 창을 닫으세요(오른쪽 위 X). 창이 닫히면 로그인 상태가 저장됩니다.");
+    // 창을 사람이 닫을 때까지 기다린다. 터미널 입력이 없는 곳에서 실행해도 창이 바로 닫히지 않게 한다.
+    await new Promise((resolve) => context.on("close", resolve));
     return;
   }
 
