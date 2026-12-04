@@ -9,6 +9,7 @@
  *       --to=instagram,threads,naver   올릴 곳 (기본: instagram,threads)
  *       --yes                  확인 없이 바로 게시 (예약 실행용. 네이버에는 적용되지 않는다)
  *       --dry                  게시 직전까지만 하고 닫는다
+ *       --drafts=폴더          사람이 다듬은 초안 폴더(instagram.txt, threads.txt, naver-blog.md). 있는 파일만 자동 생성본을 대신한다
  *
  * 비밀번호를 다루지 않는다. 로그인은 사람이 전용 크롬 창에서 직접 하고, 그 로그인 상태가
  * 전용 프로필 폴더(%LOCALAPPDATA%\firezok-poster\chrome-profile)에 남는다. 이 스크립트는 그 창을 다시 열 뿐이다.
@@ -105,7 +106,23 @@ async function prepare(date) {
     writeFileSync(file, bytes);
     images.push(file);
   }
-  return { date, images, instagram: post.instagram, threads: post.threads, blog: readFileSync(join(out, "naver-blog.md"), "utf8") };
+  const result = { date, images, instagram: post.instagram, threads: post.threads, blog: readFileSync(join(out, "naver-blog.md"), "utf8") };
+  // 사람이 다듬은 초안 폴더를 주면 자동 생성본 대신 그 글을 올린다. 사진은 그대로 그날 분 카드를 쓴다.
+  const drafts = option("drafts", "");
+  if (drafts) {
+    // 인스타·스레드 초안은 "=====" 줄 사이만 게시 본문이다(위는 머리 정보, 아래는 수치 출처).
+    const body = (text) => {
+      const blocks = text.split(/^={5,}\s*$/m);
+      return (blocks.length >= 3 ? blocks[1] : text).trim();
+    };
+    for (const [key, file, read] of [["instagram", "instagram.txt", body], ["threads", "threads.txt", body], ["blog", "naver-blog.md", (text) => text]]) {
+      const path = join(drafts, file);
+      if (!existsSync(path)) continue;
+      result[key] = read(readFileSync(path, "utf8"));
+      say(`초안 사용: ${path}`);
+    }
+  }
+  return result;
 }
 
 /** 자동으로 못 누른 단계는 사람에게 넘긴다. 화면 구성이 바뀌어도 멈추지 않고 끝까지 가기 위한 장치다. */
