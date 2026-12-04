@@ -196,7 +196,7 @@ function cta(footer: string, count: number, sub: string): Omit<CardPayload, "ste
     footer,
     title: ["더 깊이 보려면", "직접 돌려보세요"],
     sub,
-    chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "배당 계산", "파이어족 계산기"],
+    chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "파이어족 계산기"],
     note: `국내·해외 주식 · ETF · 가상자산 ${count}개 · 무료 · 회원가입 없이`,
   };
 }
@@ -316,7 +316,11 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       .slice(0, 5);
     if (ranked.length < 3) return null;
     const top = ranked[0];
-    const footer = `${top.dataEnd} 데이터 기준 · 세금·수수료 제외`;
+    const foreign = !/^[0-9]/.test(top.symbol);
+    // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
+    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외) · " : ""}세금·수수료 제외`;
+    // 같은 한글 이름(반도체 ETF 등)이 겹쳐도 구분되도록 해외 종목은 티커를 앞에 쓴다.
+    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) ? x.name : `${x.symbol}(${x.name})`);
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
     const cards = numbered([
       {
@@ -336,18 +340,18 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "bars",
         footer,
         title: ["같은 Top 5를", "낙폭 순으로 보면"],
-        sub: `가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})`,
+        sub: `가장 덜 빠진 종목은 ${tag(calmest)} ${pct(calmest.mdd)}`,
         bars: [...ranked].sort((x, y) => y.mdd - x.mdd).map((s) => ({ label: short(s), value: s.mdd, text: pct(s.mdd) })),
         note: "최대 낙폭: 10년 중 고점에서 가장 크게 빠진 폭",
       },
       {
         kind: "big",
         footer,
-        title: ["1,000만원이", "한때 이만큼 줄었다"],
-        sub: `1위 ${top.name}, 연평균 ${pct(top.cagr, 1)}를 얻으려면 견뎌야 했던 구간`,
+        title: ["고점의 1,000만원이", "저점에서는 이만큼"],
+        sub: `1위 ${tag(top)}, 연평균 ${pct(top.cagr, 1)} 뒤에 있던 가장 깊은 하락`,
         big: won(LUMP * (1 + top.mdd)),
         bigTone: "down",
-        lines: [`최대 낙폭 ${pct(top.mdd)}`, "지나고 보면 순위, 그 안에서는 손실", "순위는 지나고 나서 매긴 것입니다(생존 편향)"],
+        lines: [`최대 낙폭 ${pct(top.mdd)}`, "지나고 보면 순위, 그 안에서는 손실", "순위는 지나고 나서 매긴 것입니다"],
       },
       cta(footer, count, "카테고리별 전체 순위와 낙폭을 볼 수 있습니다"),
     ]);
