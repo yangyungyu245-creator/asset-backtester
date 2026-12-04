@@ -172,6 +172,20 @@ function tone(value: number): "up" | "down" {
   return value >= 0 ? "up" : "down";
 }
 
+/** 받침 유무에 맞는 조사를 고른다. 한글이 아닌 끝 글자(영문 약어, 숫자)는 읽는 소리로 판단한다. */
+function josa(word: string, withFinal: string, withoutFinal: string): string {
+  const last = word.trim().slice(-1);
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0 ? withFinal : withoutFinal;
+  if (/[0-9]/.test(last)) return "013678".includes(last) ? withFinal : withoutFinal;
+  return /[lmnr]/i.test(last) ? withFinal : withoutFinal;
+}
+
+/** 해외 종목이 들어간 글에 붙이는 기준 안내. 수익률이 달러 가격 기준이라는 점을 밝힌다. */
+function basisNote(post: PromoPost): string {
+  return post.tickers.some((ticker) => !/^[0-9]/.test(ticker)) ? " 해외 종목 수익률은 달러 기준이며 환율 변동은 반영하지 않았습니다." : "";
+}
+
 function pick<T>(list: T[], index: number): T {
   return list[((index % list.length) + list.length) % list.length];
 }
@@ -182,7 +196,7 @@ function cta(footer: string, count: number, sub: string): Omit<CardPayload, "ste
     footer,
     title: ["더 깊이 보려면", "직접 돌려보세요"],
     sub,
-    chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "배당 계산", "파이어족 계산기"],
+    chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "파이어족 계산기"],
     note: `국내·해외 주식 · ETF · 가상자산 ${count}개 · 무료 · 회원가입 없이`,
   };
 }
@@ -285,8 +299,8 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         "수익률 한 줄만 보고 고르면 안 되는 이유..",
       ],
       story: [
-        `"${a.name}이랑 ${b.name}, 10년 전에 뭘 샀어야 했을까?" 🤔 한 번쯤 해본 생각이죠. 저도 궁금해서 10년치 데이터를 직접 돌려봤습니다.`,
-        `결론부터 말하면 누적 수익률은 ${winner.name} 쪽이 앞섭니다(${pct(winner.total)} vs ${pct(loser.total)}). 그런데 수익률만 보고 끝내면 절반만 본 거예요. ${deeper ? `더 많이 번 ${winner.name}이 떨어질 때도 더 깊게 떨어졌거든요 😅` : `재미있게도 더 번 쪽이 낙폭은 오히려 작았습니다 👀`}`,
+        `"${a.name}${josa(a.name, "이랑", "랑")} ${b.name}, 10년 전에 뭘 샀어야 했을까?" 🤔 한 번쯤 해본 생각이죠. 저도 궁금해서 10년치 데이터를 직접 돌려봤습니다.`,
+        `결론부터 말하면 누적 수익률은 ${winner.name} 쪽이 앞섭니다(${pct(winner.total)} vs ${pct(loser.total)}). 그런데 수익률만 보고 끝내면 절반만 본 거예요. ${deeper ? `더 많이 번 ${winner.name}${josa(winner.name, "이", "가")} 떨어질 때도 더 깊게 떨어졌거든요 😅` : `재미있게도 더 번 쪽이 낙폭은 오히려 작았습니다 👀`}`,
         "그래서 이 글에서는 수익률 옆에 '그걸 얻으려고 얼마나 견뎌야 했는지'를 같이 놓고 봅니다.",
       ],
     };
@@ -302,7 +316,11 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       .slice(0, 5);
     if (ranked.length < 3) return null;
     const top = ranked[0];
-    const footer = `${top.dataEnd} 데이터 기준 · 세금·수수료 제외`;
+    const foreign = !/^[0-9]/.test(top.symbol);
+    // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
+    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외) · " : ""}세금·수수료 제외`;
+    // 같은 한글 이름(반도체 ETF 등)이 겹쳐도 구분되도록 해외 종목은 티커를 앞에 쓴다.
+    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) ? x.name : `${x.symbol}(${x.name})`);
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
     const cards = numbered([
       {
@@ -322,18 +340,18 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "bars",
         footer,
         title: ["같은 Top 5를", "낙폭 순으로 보면"],
-        sub: `가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})`,
+        sub: `가장 덜 빠진 종목은 ${tag(calmest)} ${pct(calmest.mdd)}`,
         bars: [...ranked].sort((x, y) => y.mdd - x.mdd).map((s) => ({ label: short(s), value: s.mdd, text: pct(s.mdd) })),
         note: "최대 낙폭: 10년 중 고점에서 가장 크게 빠진 폭",
       },
       {
         kind: "big",
         footer,
-        title: ["1,000만원이", "한때 이만큼 줄었다"],
-        sub: `1위 ${top.name}, 연평균 ${pct(top.cagr, 1)}를 얻으려면 견뎌야 했던 구간`,
+        title: ["고점의 1,000만원이", "저점에서는 이만큼"],
+        sub: `1위 ${tag(top)}, 연평균 ${pct(top.cagr, 1)} 뒤에 있던 가장 깊은 하락`,
         big: won(LUMP * (1 + top.mdd)),
         bigTone: "down",
-        lines: [`최대 낙폭 ${pct(top.mdd)}`, "지나고 보면 순위, 그 안에서는 손실", "순위는 지나고 나서 매긴 것입니다(생존 편향)"],
+        lines: [`최대 낙폭 ${pct(top.mdd)}`, "지나고 보면 순위, 그 안에서는 손실", "순위는 지나고 나서 매긴 것입니다"],
       },
       cta(footer, count, "카테고리별 전체 순위와 낙폭을 볼 수 있습니다"),
     ]);
@@ -438,7 +456,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `거치식: ${won(LUMP)} → ${won(lumpValue)} (${pct(s.total)})`,
         `적립식: 매달 ${won(MONTHLY)}, 원금 ${won(principal)} → ${won(dcaValue)} (${pct(s.dca)})`,
         "수익률 차이의 대부분은 '돈이 시장에 머문 시간' 차이입니다. 적립식의 돈은 평균 5년쯤만 투자됐습니다",
-        `대신 거치식은 넣자마자 최대 낙폭 ${pct(s.mdd)}을 통째로 맞을 수 있었습니다`,
+        `대신 거치식은 넣자마자 최대 낙폭 ${pct(s.mdd)}를 통째로 맞을 수 있었습니다`,
         "그래서 두 방식은 수익률 한 줄로 비교할 수 없고, 낙폭과 투자 기간을 같이 봐야 합니다",
       ],
       link: `${SITE}/stocks/${slug(s.symbol)}`,
@@ -523,14 +541,14 @@ export function instagramCaption(post: PromoPost): string {
     "",
     `🔍 기간·종목·금액을 바꿔 직접 검증해 보세요 → firezok.kr (프로필 링크)`,
     "",
-    `※ ${DISCLAIMER}`,
+    `※ ${DISCLAIMER}${basisNote(post)}`,
     "",
     post.hashtags.map((tag) => `#${tag}`).join(" "),
   ].join("\n");
 }
 
 export function threadsText(post: PromoPost): string {
-  const tail = `\n\n직접 만든 사이트에서 돌려본 거 👉 ${post.link}\n(과거 수익률이 미래 보장 X, 투자 권유 아님)`;
+  const tail = `\n\n직접 만든 사이트에서 돌려본 거 👉 ${post.link}\n(${basisNote(post) ? "달러 기준, " : ""}과거 수익률이 미래 보장 X, 투자 권유 아님)`;
   let body = "";
   for (const line of post.casual) {
     const next = body ? `${body}\n${line}` : line;
@@ -567,7 +585,7 @@ export function blogMarkdown(post: PromoPost, imageUrls: string[]): string {
     "",
     "궁금한 종목이나 비교해 보고 싶은 조합이 있으면 댓글로 남겨 주세요. 다음 글에서 돌려볼게요!",
     "",
-    `> ${DISCLAIMER} 데이터 출처는 Yahoo Finance이며 배당 재투자 기준입니다.`,
+    `> ${DISCLAIMER} 데이터 출처는 Yahoo Finance이며 배당 재투자 기준입니다.${basisNote(post)}`,
     "",
     post.hashtags.map((tag) => `#${tag}`).join(" "),
     "",

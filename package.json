@@ -15,7 +15,10 @@
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "seo:data": "node scripts/build_seo_data.mjs",
     "seo:check": "node scripts/check_seo_data.mjs",
-    "pretypecheck": "node scripts/build_seo_data.mjs"
+    "pretypecheck": "node scripts/build_seo_data.mjs",
+    "promo:login": "node scripts/promo/browser.mjs login",
+    "promo:check": "node scripts/promo/browser.mjs check",
+    "promo:post": "node scripts/promo/browser.mjs post"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",
@@ -46,6 +49,7 @@
     "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.2",
     "rimraf": "^6.1.3"
   }
 }
