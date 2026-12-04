@@ -175,7 +175,14 @@ async function postThreads(page, post) {
   if (!(await confirm("스레드"))) return false;
   await dialog.getByRole("button", { name: "게시", exact: true }).last().click();
   await dialog.waitFor({ state: "hidden", timeout: 120_000 });
-  return true;
+  // 창이 닫혀도 사진 올리기는 뒤에서 계속된다. 프로필에 글이 실제로 보일 때만 올린 것으로 친다.
+  const firstLine = post.threads.split("\n")[0].trim();
+  for (let tries = 0; tries < 12; tries += 1) {
+    await page.waitForTimeout(10_000);
+    await page.goto(`https://www.threads.com/@${accounts.threads}`, { waitUntil: "domcontentloaded" });
+    if (await page.getByText(firstLine).first().isVisible({ timeout: 8000 }).catch(() => false)) return true;
+  }
+  throw new Error("게시를 눌렀지만 프로필에서 글을 찾지 못했습니다");
 }
 
 /** 블로그 마크다운을 편집기에 넣을 줄 단위로 바꾼다. 사진 자리는 한 번만 표시한다. */
