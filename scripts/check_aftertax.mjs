@@ -11,7 +11,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { simulateAfterTax, dividendYields, xirr, timeWeightedDrawdown, resolveStartDate } from "../lib/engine/aftertax.ts";
-import { defaultTaxParams, effectiveForeignDividendRate, KR_TAX_RULES } from "../lib/tax/rules.ts";
+import { defaultTaxParams, effectiveForeignDividendRate, foreignWithholdingRate, KR_TAX_RULES } from "../lib/tax/rules.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let pass = 0;
@@ -148,6 +148,18 @@ console.log("\n[8] 규칙 파일");
   eq("미국 배당 실효세율(15% ≥ 14% → 추가 없음)", effectiveForeignDividendRate(0.15), 0.15);
   eq("현지 10%인 나라: 10% + 4% × 1.1", effectiveForeignDividendRate(0.1), 0.144);
   eq("현지 0%인 나라: 15.4%", effectiveForeignDividendRate(0), 0.154);
+  // 일본: 소득세 15% + 부흥특별소득세(15% × 2.1% = 0.315%) = 15.315%. 14% 이상이라 국내 추가 징수 없음.
+  eq("일본 원천징수율 = 15% × 1.021", KR_TAX_RULES.foreignDividend.jpWithholdingRate, 0.15 * 1.021);
+  eq("통화 JPY → 일본 값", foreignWithholdingRate("JPY"), 0.15315);
+  eq("통화 USD → 미국 값", foreignWithholdingRate("USD"), 0.15);
+  eq("통화 없음 → 미국 값", foreignWithholdingRate(undefined), 0.15);
+  eq("해외·JPY 기본 배당세율", defaultTaxParams("foreign", "JPY").dividendTaxRate, 0.15315);
+  eq("해외·USD 기본 배당세율", defaultTaxParams("foreign", "USD").dividendTaxRate, 0.15);
+  eq("해외·통화 생략 기본 배당세율(기존과 같음)", defaultTaxParams("foreign").dividendTaxRate, 0.15);
+  eq("국내 주식은 통화를 줘도 15.4%", defaultTaxParams("kr_stock", "JPY").dividendTaxRate, 0.154);
+  const crypto = defaultTaxParams("untaxed");
+  eq("가상자산 세금 0(차익·배당·거래세 합)", crypto.capitalGainsRate + crypto.dividendTaxRate + crypto.transactionTaxRate + crypto.capitalGainsDeductionKrw, 0);
+  eq("가상자산 예정 시행일은 공포 확인 전까지 2027-01-01", KR_TAX_RULES.crypto.scheduledFrom === "2027-01-01" ? 1 : 0, 1);
 }
 
 console.log("\n[9] 실제 데이터 · QQQ 최근 10년");

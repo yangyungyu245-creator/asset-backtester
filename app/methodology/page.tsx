@@ -215,7 +215,9 @@ export default function MethodologyPage() {
             <>
               <B>해외 상장 주식·ETF</B> — 차익에서 연 {man(r.foreignStock.basicDeductionKrw)}을 뺀 금액에 {pct(r.foreignStock.totalRate, 0)}(양도소득세{" "}
               {pct(r.foreignStock.incomeTaxRate, 0)} + 지방소득세). 차익은 살 때와 팔 때를 각각 그날 환율로 원화 환산해 구하므로 환율로 생긴 이익에도 세금이 붙습니다. 배당은
-              미국 원천징수 {pct(r.foreignDividend.usWithholdingRate, 0)}로 끝난다고 봅니다(국내 원천징수율 {pct(r.dividend.incomeTaxRate, 0)}보다 높아 국내 추가 징수 없음).
+              미국 원천징수 {pct(r.foreignDividend.usWithholdingRate, 0)}로 끝난다고 봅니다(국내 원천징수율 {pct(r.dividend.incomeTaxRate, 0)}보다 높아 국내 추가 징수 없음). 일본 상장
+              종목은 일본 원천징수 {pct(r.foreignDividend.jpWithholdingRate, 3)}를 넣습니다(한·일 조세조약 한도는 15%이나 신고서를 낸 경우에만 적용되고, 국내 증권사의 실제
+              징수율은 확인하지 못했습니다).
             </>,
             <>
               <B>국내 상장 주식</B> — 소액주주의 장내 매매차익은 비과세. 배당 {pct(r.dividend.totalRate)}, 팔 때 증권거래세 {pct(r.transactionTax.kospi, 2)}(2026년부터 코스피는
@@ -229,7 +231,8 @@ export default function MethodologyPage() {
               차익&quot;과 &quot;과표기준가 증가분&quot; 중 적은 쪽에 과세하지만 과표기준가 데이터가 없어 실제 차익 전체에 과세합니다. 세금을 실제보다 크게 잡는 쪽입니다.
             </>,
             <>
-              <B>가상자산</B> — {RULES_TAX_YEAR}년 귀속분까지 과세가 없어 세금 0으로 둡니다. 이후 과세 시기는 이 문서를 쓴 날 기준으로 확정되지 않았습니다. 가격은 달러 시세에
+              <B>가상자산</B> — {RULES_TAX_YEAR}년 귀속분까지 과세가 없어 세금 0으로 둡니다. 현행법상 2027년 1월 1일부터 과세될 예정이며, 이를 2029년 1월 1일로 미루는
+              소득세법 개정안이 2026년 12월 2일 국회 본회의를 통과했다고 보도됐습니다(공포 전, {RULES_CHECKED_ON} 확인). 가격은 달러 시세에
               환율을 곱한 값이라 국내 거래소 가격(이른바 김치 프리미엄)과 다릅니다.
             </>,
           ]}
