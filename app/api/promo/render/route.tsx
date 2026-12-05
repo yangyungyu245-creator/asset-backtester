@@ -43,7 +43,8 @@ function Chart({ card }: { card: CardPayload }) {
   const all = series.flatMap((item) => item.values);
   const max = Math.max(...all);
   const min = Math.min(...all);
-  const height = card.stats ? 400 : 440;
+  // 주석(note)이 있으면 그만큼 차트를 낮춘다. 안 그러면 주석이 하단 그라데이션(아래 170px)에 묻혀 바닥글과 붙는다.
+  const height = (card.stats ? 400 : 440) - (card.note ? 64 : 0);
   const y = (value: number) => height - ((value - min) / (max - min || 1)) * (height - 12) - 6;
   const x = (index: number, length: number) => (index / (length - 1)) * INNER;
   return (
@@ -140,6 +141,9 @@ function Table({ card }: { card: CardPayload }) {
   const labelWidth = rank ? 400 : 270;
   const cellWidth = (INNER - labelWidth) / Math.max(columns.length, 1);
   const long = rows.some((row) => row.cells.some((cell) => cell.length > 8));
+  // 5행 표에 주석이 붙으면 주석이 하단 그라데이션(아래 170px)과 바닥글에 묻힌다. 주석이 있는 5행 이상 표는 행을 낮춰 자리를 만든다.
+  const compact = Boolean(card.note) && rows.length >= 5;
+  const rowHeight = rank ? (compact ? 104 : 124) : compact ? 102 : 118;
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", paddingBottom: 16 }}>
@@ -156,7 +160,7 @@ function Table({ card }: { card: CardPayload }) {
       {rows.map((row) => {
         const [order, name, code] = rank ? row.label.split("|") : ["", row.label, ""];
         return (
-          <div key={row.label} style={{ display: "flex", alignItems: "center", height: rank ? 124 : 118, borderTop: `2px solid ${LINE}` }}>
+          <div key={row.label} style={{ display: "flex", alignItems: "center", height: rowHeight, borderTop: `2px solid ${LINE}` }}>
             {rank ? (
               <div style={{ display: "flex", alignItems: "center", width: labelWidth }}>
                 <span style={{ width: 44, fontSize: 30, color: MUTED, fontWeight: 500 }}>{order}</span>
@@ -230,7 +234,8 @@ export async function GET(request: Request) {
   const raw = card.kind === "cta";
   const body =
     card.kind === "chart" ? <Chart card={card} /> : card.kind === "bars" ? <Bars card={card} /> : card.kind === "big" ? <Big card={card} /> : card.kind === "cta" ? <Cta card={card} /> : <Table card={card} />;
-  const footer = raw ? "과거 수익률은 미래를 보장하지 않습니다 · 투자 권유 아님" : card.footer;
+  // 마지막 장(CTA)의 바닥글은 글에 쓰는 면책 문장(lib/promo/content.ts 의 DISCLAIMER)과 같은 문장이다. 길어서 오른쪽 사이트 주소는 뺀다(같은 장에 크게 있다).
+  const footer = raw ? "과거 수익률이 미래를 보장하지 않으며, 투자 권유가 아닌 참고용 계산 도구입니다." : card.footer;
 
   const fonts = await koreanFonts(`${JSON.stringify(card)}${SITE_HOST}${footer}종목100 → 0123456789,./`);
 
@@ -281,9 +286,9 @@ export async function GET(request: Request) {
         )}
 
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 170, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0), #000000 62%)" }} />
-        <div style={{ position: "absolute", left: 84, right: 84, bottom: 44, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, color: MUTED, fontWeight: 500 }}>
+        <div style={{ position: "absolute", left: 84, right: 84, bottom: 44, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: raw ? 24 : 26, color: MUTED, fontWeight: 500 }}>
           <span>{footer}</span>
-          <span style={{ color: INK, fontWeight: 800 }}>{SITE_HOST}</span>
+          {raw ? null : <span style={{ color: INK, fontWeight: 800 }}>{SITE_HOST}</span>}
         </div>
       </div>
     ),

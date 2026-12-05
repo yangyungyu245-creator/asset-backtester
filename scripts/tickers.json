@@ -1838,7 +1838,7 @@
     },
     {
       "ticker": "QLD",
-      "name_ko": "Qld",
+      "name_ko": "나스닥100 2배 ETF",
       "category": "us_etf"
     },
     {
@@ -1858,7 +1858,7 @@
     },
     {
       "ticker": "ROM",
-      "name_ko": "기술주",
+      "name_ko": "기술주 2배 ETF",
       "category": "us_stock"
     },
     {
@@ -1868,12 +1868,12 @@
     },
     {
       "ticker": "SSO",
-      "name_ko": "Sp500",
+      "name_ko": "S&P500 2배 ETF",
       "category": "us_stock"
     },
     {
       "ticker": "TECL",
-      "name_ko": "Tecl",
+      "name_ko": "기술주 3배 ETF",
       "category": "us_stock"
     },
     {
@@ -1883,12 +1883,12 @@
     },
     {
       "ticker": "UPRO",
-      "name_ko": "sp500 3배",
+      "name_ko": "S&P500 3배 ETF",
       "category": "us_stock"
     },
     {
       "ticker": "USD",
-      "name_ko": "usd",
+      "name_ko": "반도체 2배 ETF",
       "category": "us_etf"
     }
   ]

@@ -1,28 +1,37 @@
 name: SNS Promo
 
-# 월·수·금·토 21:30 KST(12:30 UTC)에 그날의 카드·글을 만들고, 켜져 있으면 인스타그램·스레드에 게시한다.
+# 월·수·금·토 21:30 KST(12:30 UTC) 슬롯의 카드·글을 만들고, 켜져 있으면 인스타그램·스레드에 게시한다.
 # 게시 조건: 저장소 변수 PROMO_ENABLED 가 "true" 이고 해당 채널의 시크릿이 있을 때만.
 # 그 전까지는 초안(인스타그램·스레드 글, 네이버 블로그 초안)만 만들어 실행 결과에 첨부한다.
+#
+# 날짜 안전장치(lib/promo/schedule.ts): GitHub 예약 실행은 몇 시간~하루 늦게 돈다(이 저장소에서 8.6시간, 26.7시간 지연 확인).
+#  - 글의 날짜는 실행 시점의 오늘이 아니라 "실행 시각 이전의 가장 가까운 슬롯"의 날짜다. plan 단계가 정해 PROMO_DATE로 뒤 단계에 넘긴다.
+#  - 슬롯에서 PROMO_MAX_DELAY_HOURS(저장소 변수, 없으면 12)시간 넘게 지난 실행은 게시하지 않는다(초안은 만든다).
+#  - 게시 직전에 계정의 최근 글을 조회해 같은 슬롯 분이 있으면 올리지 않는다.
+#  - 아래 cron을 바꾸면 lib/promo/schedule.ts 의 SLOT_* 값도 같이 바꾼다.
 on:
   schedule:
     - cron: "30 12 * * 1,3,5,6"
   workflow_dispatch:
     inputs:
       date:
-        description: "게시 날짜 (YYYY-MM-DD, 비우면 오늘)"
+        description: "게시 날짜 (YYYY-MM-DD, 월·수·금·토만 게시 가능. 비우면 가장 최근 슬롯이고 12시간 넘게 지났으면 게시하지 않음)"
         required: false
       publish:
         description: "실제로 게시 (끄면 초안만)"
         type: boolean
         default: false
 
+# 두 실행이 동시에 "아직 안 올라왔다"고 판단해 같은 글을 두 번 올리지 않도록 한 번에 하나만 돈다.
+concurrency:
+  group: sns-promo
+  cancel-in-progress: false
+
 jobs:
   promo:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      PROMO_DATE: ${{ inputs.date }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +42,10 @@ jobs:
       - name: Build site metrics
         run: node scripts/build_seo_data.mjs
 
-      - name: Plan today's post
+      # 날짜를 정해 GITHUB_ENV의 PROMO_DATE로 넘긴다. 수동 실행에서 날짜를 넣었으면 그 날짜, 아니면 가장 최근 슬롯.
+      - name: Plan the slot's post
+        env:
+          PROMO_DATE: ${{ inputs.date }}
         run: node scripts/promo/plan.mjs
 
       - name: Upload drafts
@@ -50,8 +62,11 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PROMO_MAX_DELAY_HOURS: ${{ vars.PROMO_MAX_DELAY_HOURS }}
         run: node scripts/promo/publish.mjs
 
       - name: Check card images (no publish)
         if: ${{ !(vars.PROMO_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish)) }}
+        env:
+          PROMO_MAX_DELAY_HOURS: ${{ vars.PROMO_MAX_DELAY_HOURS }}
         run: node scripts/promo/publish.mjs --dry-run
