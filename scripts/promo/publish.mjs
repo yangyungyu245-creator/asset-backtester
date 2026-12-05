@@ -8,19 +8,26 @@
  *   THREADS_USER_ID, THREADS_ACCESS_TOKEN  스레드(threads_basic, threads_content_publish 권한)
  * 토큰이 없는 채널은 건너뛴다. 장기 토큰은 60일마다 갱신해야 한다(이 스크립트는 갱신한 토큰을 저장할 수 없다).
  *
- * 순서: 카드 주소가 실제로 JPEG를 돌려주는지 확인 → 인스타그램 캐러셀 → 스레드 캐러셀.
+ * 순서: 카드 주소가 실제로 JPEG를 돌려주는지 확인 → 날짜 확인 → 채널마다 (중복 확인 → 캐러셀 게시).
  * 네이버 블로그는 공식 글쓰기 API가 없어 자동 게시하지 않는다(naver-blog.md 초안만 만든다).
+ *
+ * 날짜 안전장치(규칙과 이유는 lib/promo/schedule.ts, 검증은 scripts/check_promo_schedule.mjs):
+ *   - 날짜를 주지 않으면 실행 시각 이전의 가장 가까운 게시 슬롯(월·수·금·토 21:30 KST)의 날짜를 쓴다.
+ *   - 슬롯에서 PROMO_MAX_DELAY_HOURS(기본 12)시간 넘게 지났으면 게시하지 않고 정상 종료한다.
+ *     사람이 날짜를 직접 지정한 경우(--date, 또는 plan.mjs에 날짜를 준 경우)는 지연 한도를 적용하지 않는다.
+ *   - 게시 요일이 아닌 날짜, 미래 날짜는 어떤 경우에도 게시하지 않는다.
+ *   - 게시 직전에 계정의 최근 글을 조회해 이 슬롯 분이 이미 있으면 그 채널은 건너뛴다. 조회에 실패하면 올리지 않는다.
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const schedule = await import(pathToFileURL(join(ROOT, "lib", "promo", "schedule.ts")).href);
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run") || process.env.DRY_RUN === "true";
 const dateArg = args.find((value) => value.startsWith("--date="));
-const kstToday = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-const date = dateArg ? dateArg.slice(7) : process.env.PROMO_DATE || kstToday;
+const date = (dateArg ? dateArg.slice(7) : process.env.PROMO_DATE || "").trim() || schedule.resolveSlot(new Date()).date;
 
 const IG_HOST = process.env.IG_API_BASE || "https://graph.instagram.com/v27.0";
 const THREADS_HOST = process.env.THREADS_API_BASE || "https://graph.threads.com/v1.0";
@@ -63,11 +70,27 @@ async function preflight() {
   console.log(`[publish] 카드 ${post.images.length}장 확인 완료`);
 }
 
+/**
+ * 이 슬롯 분이 계정에 이미 올라와 있는지 본다. 있으면 건너뛸 이유를, 없으면 null을 돌려준다.
+ * 조회가 실패하면 예외가 그대로 올라가 그 채널은 게시하지 않는다(모르면 올리지 않는다).
+ * 실제 토큰으로 호출해 본 적은 없다 — 응답 모양(data[].timestamp, 최신순 25건)은 메타 문서 기준이다.
+ */
+async function alreadyPosted(url, fields, textOf, mine, token) {
+  const list = await call(url, { fields, limit: "25", access_token: token }, "GET");
+  if (!Array.isArray(list.data)) throw new Error(`${new URL(url).pathname} → 최근 게시물 목록을 읽지 못했습니다`);
+  const posts = list.data.map((item) => ({ id: item.id, text: textOf(item), timestamp: item.timestamp }));
+  const found = schedule.findDuplicate(posts, { date, text: mine });
+  if (!found) return null;
+  return `건너뜀(${date} 분이 이미 있음: id ${found.post.id}, ${found.post.timestamp ?? "시각 모름"}, ${found.sameText ? "같은 글" : "슬롯 시각 이후의 다른 글"})`;
+}
+
 async function publishInstagram() {
   const user = process.env.IG_USER_ID;
   const token = process.env.IG_ACCESS_TOKEN;
   if (!user || !token) return "건너뜀(토큰 없음)";
-  if (dryRun) return "건너뜀(dry-run)";
+  const duplicate = await alreadyPosted(`${IG_HOST}/${user}/media`, "id,caption,timestamp", (item) => item.caption, post.instagram, token);
+  if (duplicate) return duplicate;
+  if (dryRun) return "건너뜀(dry-run, 중복 없음 확인)";
 
   const children = [];
   for (const image of post.images) {
@@ -91,7 +114,9 @@ async function publishThreads() {
   const user = process.env.THREADS_USER_ID;
   const token = process.env.THREADS_ACCESS_TOKEN;
   if (!user || !token) return "건너뜀(토큰 없음)";
-  if (dryRun) return "건너뜀(dry-run)";
+  const duplicate = await alreadyPosted(`${THREADS_HOST}/${user}/threads`, "id,text,timestamp", (item) => item.text, post.threads, token);
+  if (duplicate) return duplicate;
+  if (dryRun) return "건너뜀(dry-run, 중복 없음 확인)";
 
   const children = [];
   for (const image of post.images) {
@@ -111,6 +136,15 @@ try {
   console.error(`[publish] ${error.message}`);
   process.exit(1);
 }
+
+// 날짜 확인: 이 날짜 분을 지금 올려도 되는가.
+const explicit = Boolean(dateArg) || post.dateSource === "explicit";
+const decision = schedule.publishDecision({ date, now: new Date(), maxDelayHours: Number(process.env.PROMO_MAX_DELAY_HOURS) || undefined, explicit });
+const verdict = `${date} 분 ${decision.publish ? "게시 가능" : "게시하지 않음"} — ${decision.reason}`;
+console.log(`[publish] ${dryRun ? "(dry-run) " : ""}${verdict}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n### 게시 판단${dryRun ? " (dry-run)" : ""}\n${verdict}\n`);
+if (!decision.publish && !dryRun) process.exit(0);
+
 for (const [name, run] of [["인스타그램", publishInstagram], ["스레드", publishThreads]]) {
   try {
     console.log(`[publish] ${name}: ${await run()}`);

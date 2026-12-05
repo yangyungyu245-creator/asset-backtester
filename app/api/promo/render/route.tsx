@@ -43,7 +43,8 @@ function Chart({ card }: { card: CardPayload }) {
   const all = series.flatMap((item) => item.values);
   const max = Math.max(...all);
   const min = Math.min(...all);
-  const height = card.stats ? 400 : 440;
+  // 주석(note)이 있으면 그만큼 차트를 낮춘다. 안 그러면 주석이 하단 그라데이션(아래 170px)에 묻혀 바닥글과 붙는다.
+  const height = (card.stats ? 400 : 440) - (card.note ? 64 : 0);
   const y = (value: number) => height - ((value - min) / (max - min || 1)) * (height - 12) - 6;
   const x = (index: number, length: number) => (index / (length - 1)) * INNER;
   return (

@@ -117,6 +117,25 @@ function dcaReturn(prices, times, from, to, fx) {
   return { ret: (units * prices[to] * endRate) / invested - 1, months: invested };
 }
 
+/**
+ * 한글 이름의 원본은 scripts/tickers.json 이다. public/data/*.json 과 index.json 의 name_ko 는 주간 데이터 갱신 때
+ * 거기서 복사되므로, tickers.json 에서 이름을 고쳐도 다음 갱신 전까지는 옛 이름("Qld", "usd" 등)이 남는다.
+ * 그 사이에도 지표 파일의 이름이 맞도록 tickers.json 을 먼저 본다.
+ */
+function loadSourceNames() {
+  const path = join(ROOT, "scripts", "tickers.json");
+  const names = new Map();
+  if (!existsSync(path)) return names;
+  for (const list of Object.values(readJson(path))) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (item && typeof item.ticker === "string" && typeof item.name_ko === "string" && item.name_ko.trim()) names.set(item.ticker, item.name_ko.trim());
+    }
+  }
+  return names;
+}
+const SOURCE_NAMES = loadSourceNames();
+
 function computeTicker(meta, raw, fxSeries) {
   const prices = [];
   const times = [];
@@ -203,7 +222,7 @@ function computeTicker(meta, raw, fxSeries) {
   return {
     ticker: meta.ticker,
     name: raw.name ?? meta.name,
-    nameKo: meta.name_ko || raw.name_ko || meta.name,
+    nameKo: SOURCE_NAMES.get(meta.ticker) || meta.name_ko || raw.name_ko || meta.name,
     category: meta.category ?? raw.category,
     currency: meta.currency ?? raw.currency,
     exchange: meta.exchange ?? raw.exchange,

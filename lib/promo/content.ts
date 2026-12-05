@@ -68,6 +68,8 @@ export type PromoPost = {
   casual: string[];
   /** 블로그용: 사람이 쓴 것처럼 풀어 쓴 도입 문단들. */
   story: string[];
+  /** 숫자의 기준일(가격 데이터의 마지막 날). 카드 없이 글만 돌아다녀도 기준일이 따라가게 글에도 적는다. */
+  asOf: string;
 };
 
 const SITE = "https://firezok.kr";
@@ -87,10 +89,11 @@ const VERSUS: [string, string][] = [
   ["VOO", "QQQ"],
 ];
 const MYTH = ["SPY", "QQQ", "005930.KS", "SCHD", "NVDA", "BTC-USD", "VOO", "TSLA"];
-const RANK: { category: string; label: string }[] = [
-  { category: "us_etf", label: "미국 ETF" },
-  { category: "us_stock", label: "미국 주식" },
-  { category: "kr_stock", label: "국내 주식" },
+/** market: 그 분류의 순위표 페이지(/markets/<market>, lib/seo/catalog.ts 의 MARKET_HUBS). 순위 글의 링크는 순위표로 간다. */
+const RANK: { category: string; label: string; market: string }[] = [
+  { category: "us_etf", label: "미국 ETF", market: "us-etf" },
+  { category: "us_stock", label: "미국 주식", market: "us-stocks" },
+  { category: "kr_stock", label: "국내 주식", market: "kr-stocks" },
 ];
 
 export function pct(value: number, digits = 0): string {
@@ -141,7 +144,7 @@ function stat(seo: SeoData, symbol: string): Stat | null {
     months: period.dcaMonths ?? 120,
     start: period.start,
     dataEnd: item.dataEnd,
-    yearly: item.yearly.slice(-10),
+    yearly: item.yearly,
     monthly: item.monthly,
   };
 }
@@ -161,8 +164,37 @@ function tag(s: Stat): string {
   return short(s).replace(/[^A-Za-z0-9가-힣]/g, "");
 }
 
-/** 순위에서 빼는 레버리지·인버스 상품. 낙폭이 구조적으로 커서 일반 종목과 같은 표에 두면 오해를 부른다. */
-const LEVERAGED = new Set(["USD", "TQQQ", "SOXL", "QLD", "UPRO", "SSO", "TECL", "FNGU", "NVDL", "TSLL", "SQQQ", "SOXS", "SPXL", "LABU", "122630.KS", "252670.KS", "233740.KQ", "251340.KQ"]);
+/**
+ * 순위에서 빼는 레버리지·인버스 상품. 낙폭이 구조적으로 커서 일반 종목과 같은 표에 두면 오해를 부른다.
+ * 분류(category)와 무관하게 티커로 뺀다 — ROM·TECL·UPRO·SSO는 원본 데이터에 us_stock으로 들어 있어, 분류만 믿으면 '미국 주식' 순위에 낀다.
+ * 운영 /markets/us-etf 와 seo-data.json 전체(377종목)의 운용사 상품명을 2026-12-05에 대조했다. 종목을 추가할 때 상품명에
+ * Ultra·UltraPro·2x·3x·Bull·Bear·Short·Inverse·Leverage(레버리지·인버스)가 있으면 여기에도 넣는다.
+ */
+const LEVERAGED = new Set([
+  "TQQQ", // ProShares UltraPro QQQ (나스닥100 3배)
+  "SQQQ", // ProShares UltraPro Short QQQ (나스닥100 인버스 3배)
+  "QLD", // ProShares Ultra QQQ (나스닥100 2배)
+  "SSO", // ProShares Ultra S&P500 (S&P500 2배)
+  "UPRO", // ProShares UltraPro S&P500 (S&P500 3배)
+  "SOXL", // Direxion Daily Semiconductor Bull 3X Shares
+  "SOXS", // Direxion Daily Semiconductor Bear 3X Shares
+  "USD", // ProShares Ultra Semiconductors (반도체 2배)
+  "TECL", // Direxion Daily Technology Bull 3X Shares
+  "ROM", // ProShares Ultra Technology (기술주 2배) — 추가
+  "TMF", // Direxion Daily 20+ Year Treasury Bull 3X Shares (미국 장기채 3배) — 추가
+  "BITX", // 2x Bitcoin Strategy ETF (비트코인 2배) — 추가
+  "MAGX", // Roundhill Daily 2X Long Magnificent Seven ETF — 추가
+  "NVDL", // GraniteShares 2x Long NVDA Daily ETF
+  "TSLL", // Direxion Daily TSLA Bull 2X Shares
+  "122630.KS", // KODEX 레버리지
+  "252670.KS", // KODEX 200선물인버스2X
+  "233740.KS", // KODEX 코스닥150레버리지 — 접미사 수정(.KQ로 적혀 있어 걸리지 않았다)
+  "251340.KS", // KODEX 코스닥150선물인버스 — 접미사 수정
+  // 아래는 지금 데이터에 없지만 요청으로 추가될 수 있는 대표 상품
+  "FNGU", // MicroSectors FANG+ 3X Leveraged ETN
+  "SPXL", // Direxion Daily S&P 500 Bull 3X Shares
+  "LABU", // Direxion Daily S&P Biotech Bull 3X Shares
+]);
 
 function slug(symbol: string): string {
   return symbol.toLowerCase().replace(/\./g, "-");
@@ -181,9 +213,17 @@ function josa(word: string, withFinal: string, withoutFinal: string): string {
   return /[lmnr]/i.test(last) ? withFinal : withoutFinal;
 }
 
-/** 해외 종목이 들어간 글에 붙이는 기준 안내. 수익률이 달러 가격 기준이라는 점을 밝힌다. */
-function basisNote(post: PromoPost): string {
-  return post.tickers.some((ticker) => !/^[0-9]/.test(ticker)) ? " 해외 종목 수익률은 달러 기준이며 환율 변동은 반영하지 않았습니다." : "";
+/** 글에 붙이는 통화 기준. 해외 종목은 달러 가격 기준이고 환율 변동이 빠져 있다는 점을 밝힌다. */
+function currencyBasis(post: PromoPost): string {
+  const foreign = post.tickers.filter((ticker) => !/^[0-9]/.test(ticker)).length;
+  if (foreign === 0) return "원화 기준";
+  if (foreign === post.tickers.length) return "달러 기준 수익률·환율 변동 제외";
+  return "국내 종목은 원화 기준 · 해외 종목은 달러 기준 수익률·환율 변동 제외";
+}
+
+/** 기준일 · 통화 기준 · 세금·수수료 제외. 면책 문구 바로 앞 줄에 둔다. */
+function basisLine(post: PromoPost): string {
+  return `${post.asOf} 데이터 기준 · ${currencyBasis(post)} · 세금·수수료 제외`;
 }
 
 function pick<T>(list: T[], index: number): T {
@@ -197,7 +237,7 @@ function cta(footer: string, count: number, sub: string): Omit<CardPayload, "ste
     title: ["더 깊이 보려면", "직접 돌려보세요"],
     sub,
     chips: ["종목 비교", "포트폴리오 백테스트", "연도별 수익률", "세후 수익률", "파이어족 계산기"],
-    note: `국내·해외 주식 · ETF · 가상자산 ${count}개 · 무료 · 회원가입 없이`,
+    note: `국내·해외 주식·ETF·가상자산 등 ${count}개 종목 · 무료 · 회원가입 없이`,
   };
 }
 
@@ -279,6 +319,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       format,
       formatLabel: "A vs B",
       tickers: [a.symbol, b.symbol],
+      asOf: a.dataEnd,
       cards,
       hook: `${a.name} vs ${b.name}, 10년 성적표. ${deeper ? "더 번 쪽이 더 깊게 빠졌습니다." : "더 벌고도 덜 빠진 쪽이 있습니다."}`,
       points: [
@@ -360,6 +401,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       format,
       formatLabel: "10년 순위",
       tickers: ranked.map((s) => s.symbol),
+      asOf: top.dataEnd,
       cards,
       hook: `${group.label} 10년 수익률 1위 ${top.name}, 연평균 ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
       points: [
@@ -367,19 +409,19 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `Top 5 중 가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})입니다`,
         "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다(생존 편향)",
       ],
-      link: `${SITE}/hall`,
+      link: `${SITE}/markets/${group.market}`,
       hashtags: ["백테스트", "수익률순위", "장기투자", "MDD", "최대낙폭", "재테크공부", group.label.replace(/\s/g, "")],
       blogTitle: `${group.label} 10년 수익률 Top 5와 최대 낙폭 (${date.slice(0, 7)} 기준)`,
       casual: [
         `${group.label} 10년 수익률 1위 찾아봄`,
         `${short(top)} · 연평균 ${pct(top.cagr, 1)}`,
         `근데 중간에 ${pct(top.mdd)} 찍음 🫠`,
-        `1,000만원이 ${won(LUMP * (1 + top.mdd))} 되는 걸 보고도 버텼어야 1위 수익률`,
+        `고점에 1,000만원 넣었으면 저점에서 ${won(LUMP * (1 + top.mdd))} 되는 폭`,
         "순위표엔 이런 건 안 나옴",
       ],
       story: [
         `"${group.label} 중에 10년 동안 제일 많이 오른 게 뭐지?" 🏆 순위표 보는 건 언제나 재밌죠. 저도 궁금해서 뽑아봤습니다.`,
-        `1위는 ${top.name}, 10년 연평균 ${pct(top.cagr, 1)}입니다. 숫자만 보면 "아 그때 살걸" 싶은데, 같은 기간 최대 낙폭이 ${pct(top.mdd)}였어요. 1,000만원을 넣었다면 한때 ${won(LUMP * (1 + top.mdd))}까지 줄어든 계좌를 보고 있어야 했다는 뜻입니다 😇`,
+        `1위는 ${top.name}, 10년 연평균 ${pct(top.cagr, 1)}입니다. 숫자만 보면 "아 그때 살걸" 싶은데, 같은 기간 최대 낙폭이 ${pct(top.mdd)}였어요. 가장 높았던 날 1,000만원을 넣었다면 가장 낮았던 날 ${won(LUMP * (1 + top.mdd))}이 되는 폭입니다 😇`,
         "그래서 이 글은 수익률 순위 옆에 낙폭을 같이 적었습니다. 그리고 하나 더, 이 순위는 지나고 나서 매긴 거라 지금 1위가 앞으로도 1위라는 보장은 없어요.",
       ],
     };
@@ -392,16 +434,22 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
   const footer = `${s.dataEnd} 데이터 기준 · 세금·수수료 제외`;
   const basis = s.usesKrw ? "달러 기준 수익률 · 환율 변동 제외 · 배당 재투자" : "배당 재투자";
   const principal = MONTHLY * s.months;
-  const best = s.yearly.reduce((x, y) => (y[1] > x[1] ? y : x));
-  const worst = s.yearly.reduce((x, y) => (y[1] < x[1] ? y : x));
-  const downYears = s.yearly.filter((row) => row[1] < 0).length;
+  // 연도별 수익률은 달력 연도(1~12월) 단위다. 진행 중인 올해는 한 해 성적이 아니므로 막대에서도, "몇 번 마이너스"에서도 뺀다.
+  // "10년 수익률"(기준일에서 10년 전부터)과는 구간이 다르므로 문구에 연도 범위를 직접 적는다.
+  const endYear = Number(s.dataEnd.slice(0, 4));
+  const years = s.yearly.filter((row) => row[0] < endYear).slice(-10);
+  if (years.length === 0) return null;
+  const span = `${years[0][0]}~${years[years.length - 1][0]}년`;
+  const best = years.reduce((x, y) => (y[1] > x[1] ? y : x));
+  const worst = years.reduce((x, y) => (y[1] < x[1] ? y : x));
+  const downYears = years.filter((row) => row[1] < 0).length;
   const yearlyCard: Omit<CardPayload, "step"> = {
     kind: "bars",
     footer,
     title: ["좋았던 해,", "나빴던 해"],
-    sub: `${s.name} · 10년 중 ${downYears}번은 연간 마이너스였습니다`,
-    bars: s.yearly.map(([year, value]) => ({ label: String(year), value, text: pct(value) })),
-    note: `최고 ${best[0]}년 ${pct(best[1])} · 최저 ${worst[0]}년 ${pct(worst[1])}`,
+    sub: `${s.name} · ${span} 중 ${downYears}번은 연간 마이너스`,
+    bars: years.map(([year, value]) => ({ label: String(year), value, text: pct(value) })),
+    note: `최고 ${best[0]}년 ${pct(best[1])} · 최저 ${worst[0]}년 ${pct(worst[1])} · 달력 연도 기준`,
   };
   const riskCard: Omit<CardPayload, "step"> = {
     kind: "big",
@@ -410,7 +458,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     sub: `${s.name} · 고점에서 가장 크게 빠졌던 폭, 최대 낙폭(MDD)`,
     big: pct(s.mdd),
     bigTone: "down",
-    lines: [`${won(LUMP)} → ${won(LUMP * (1 + s.mdd))}까지 줄었던 구간`, `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`, "이 구간을 버텨야 10년 수익률이 내 것이 됩니다"],
+    lines: [`고점의 ${won(LUMP)}이 저점에서는 ${won(LUMP * (1 + s.mdd))}`, `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`, "이 구간을 버텨야 10년 수익률이 내 것이 됩니다"],
   };
   const lumpDcaCard: Omit<CardPayload, "step"> = {
     kind: "table",
@@ -450,6 +498,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       format,
       formatLabel: "통념 검증",
       tickers: [s.symbol],
+      asOf: s.dataEnd,
       cards,
       hook: `${s.name} 10년, 한 번에 넣었으면 ${pct(s.total)}, 매달 나눠 넣었으면 ${pct(s.dca)}. 적립식이 손해였던 걸까요?`,
       points: [
@@ -503,12 +552,13 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     format: "deep",
     formatLabel: "종목 해부",
     tickers: [s.symbol],
+    asOf: s.dataEnd,
     cards,
     hook: `${s.name}, 10년 ${pct(s.total)}. 그런데 이 숫자만 보면 놓치는 게 있습니다. 같은 기간 최대 ${pct(s.mdd)}까지 빠졌습니다.`,
     points: [
       `10년 누적 ${pct(s.total)}, 연평균(CAGR) ${pct(s.cagr, 1)}`,
-      `최대 낙폭(MDD) ${pct(s.mdd)}: ${won(LUMP)}이 ${won(LUMP * (1 + s.mdd))}까지 줄었던 구간`,
-      `10년 중 ${downYears}번은 연간 마이너스. 최고 ${best[0]}년 ${pct(best[1])}, 최저 ${worst[0]}년 ${pct(worst[1])}`,
+      `최대 낙폭(MDD) ${pct(s.mdd)}: 고점에서 산 ${won(LUMP)}이 저점에서 ${won(LUMP * (1 + s.mdd))}이 되는 폭`,
+      `달력 연도로 보면 ${span} ${years.length}개 연도 중 ${downYears}번은 연간 마이너스. 최고 ${best[0]}년 ${pct(best[1])}, 최저 ${worst[0]}년 ${pct(worst[1])}`,
       `매달 ${won(MONTHLY)}씩 적립식이었다면 원금 ${won(principal)} → ${won(principal * (1 + s.dca))} (${pct(s.dca)})`,
       `변동성(연환산) ${pct(s.vol).replace("+", "")}`,
     ],
@@ -518,20 +568,42 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     casual: [
       `${short(s)} 10년 수익률 ${pct(s.total)}래서 직접 돌려봄`,
       `근데 중간에 ${pct(s.mdd)} 찍은 구간이 있었음 🫠`,
-      `1,000만원 넣었으면 ${won(LUMP * (1 + s.mdd))}까지 보고 버텼어야 한다는 얘기`,
-      `10년 중 ${downYears}번은 연간 마이너스였고`,
+      `고점에 1,000만원 넣었으면 저점에서 ${won(LUMP * (1 + s.mdd))} 되는 폭`,
+      `${span} 중 ${downYears}번은 연간 마이너스였고`,
       `매달 50만원씩 넣었으면 ${won(principal)} → ${won(principal * (1 + s.dca))}`,
       "수익률 숫자 하나만 보면 안 되는 이유..",
     ],
     story: [
       `"${s.name}, 10년 전에 사뒀으면 얼마나 벌었을까?" 🤔 다들 한 번쯤 해보는 상상이죠. 저도 궁금해서 10년치 데이터를 직접 돌려봤습니다.`,
-      `누적 수익률은 ${pct(s.total)}, 연평균으로는 ${pct(s.cagr, 1)}입니다. 여기까지만 보면 "역시 그냥 들고 있을걸" 싶은데요. 같은 기간 최대 낙폭이 ${pct(s.mdd)}였습니다. 1,000만원이 ${won(LUMP * (1 + s.mdd))}까지 줄어든 계좌를 보면서 안 팔고 버텼어야 저 수익률이 나온다는 얘기예요 😇`,
-      `10년 중 ${downYears}번은 한 해 수익률이 마이너스였고요. 그래서 이 글에서는 수익률 숫자 뒤에 숨은 것들을 하나씩 뜯어봅니다.`,
+      `누적 수익률은 ${pct(s.total)}, 연평균으로는 ${pct(s.cagr, 1)}입니다. 여기까지만 보면 "역시 그냥 들고 있을걸" 싶은데요. 같은 기간 최대 낙폭이 ${pct(s.mdd)}였습니다. 가장 높았던 날 1,000만원을 넣었다면 가장 낮았던 날 ${won(LUMP * (1 + s.mdd))}이 되는 폭이에요. 10년을 들고 있었다면 이 하락 구간을 지나와야 저 수익률이 나온다는 얘기입니다 😇`,
+      `달력 연도로 끊어 보면 ${span} ${years.length}개 연도 중 ${downYears}번은 한 해 수익률이 마이너스였고요. 그래서 이 글에서는 수익률 숫자 뒤에 숨은 것들을 하나씩 뜯어봅니다.`,
     ],
   };
 }
 
-const DISCLAIMER = "과거 수익률은 미래 수익률을 보장하지 않으며, 투자 권유가 아닙니다. 세금·수수료 제외.";
+/** 모든 채널 공통 면책 문구. 기준일·통화·세금 안내는 이 문장에 섞지 않고 바로 앞 줄(basisLine)에 둔다. */
+const DISCLAIMER = "과거 수익률이 미래를 보장하지 않으며, 투자 권유가 아닌 참고용 계산 도구입니다.";
+
+/** 블로그 용어 풀이. 그 글(본문과 카드)에 실제로 나오는 용어만 붙인다. */
+const GLOSSARY: { match: RegExp; text: string }[] = [
+  { match: /연평균|CAGR/, text: "- **연평균 수익률(CAGR)**: 10년 동안 매년 똑같은 비율로 올랐다고 치면 1년에 몇 %였는지 환산한 값이에요." },
+  {
+    match: /낙폭|MDD/,
+    text: "- **최대 낙폭(MDD)**: 가장 높았던 지점에서 가장 낮았던 지점까지 얼마나 빠졌는지입니다. 가장 높았던 날에 샀다고 가정했을 때의 최악의 하락 폭이라, 그 전부터 들고 있던 사람의 계좌에 찍힌 손실과는 다릅니다.",
+  },
+  {
+    match: /적립식/,
+    text: "- **적립식 수익률**: 매달 같은 금액을 넣었을 때, 넣은 돈 전체 대비 수익률입니다. 나중에 넣은 돈은 굴린 기간이 짧아서 거치식보다 낮게 나오는 게 보통이에요.",
+  },
+];
+
+function glossary(post: PromoPost): string[] {
+  const cardText = post.cards
+    .filter((card) => card.kind !== "cta")
+    .map((card) => [card.title.join(" "), card.sub, card.note ?? "", (card.lines ?? []).join(" "), (card.columns ?? []).join(" "), (card.rows ?? []).map((row) => row.label).join(" "), (card.stats ?? []).map((item) => item.label).join(" ")].join(" "));
+  const body = [post.blogTitle, ...post.story, ...post.points, ...cardText].join("\n");
+  return GLOSSARY.filter((item) => item.match.test(body)).map((item) => item.text);
+}
 
 export function instagramCaption(post: PromoPost): string {
   return [
@@ -541,14 +613,15 @@ export function instagramCaption(post: PromoPost): string {
     "",
     `🔍 기간·종목·금액을 바꿔 직접 검증해 보세요 → firezok.kr (프로필 링크)`,
     "",
-    `※ ${DISCLAIMER}${basisNote(post)}`,
+    basisLine(post),
+    `※ ${DISCLAIMER}`,
     "",
     post.hashtags.map((tag) => `#${tag}`).join(" "),
   ].join("\n");
 }
 
 export function threadsText(post: PromoPost): string {
-  const tail = `\n\n직접 만든 사이트에서 돌려본 거 👉 ${post.link}\n(${basisNote(post) ? "달러 기준, " : ""}과거 수익률이 미래 보장 X, 투자 권유 아님)`;
+  const tail = `\n\n직접 만든 사이트에서 돌려본 거 👉 ${post.link}\n${post.asOf} 기준 · ${currencyBasis(post)}\n※ ${DISCLAIMER}`;
   let body = "";
   for (const line of post.casual) {
     const next = body ? `${body}\n${line}` : line;
@@ -559,6 +632,7 @@ export function threadsText(post: PromoPost): string {
 }
 
 export function blogMarkdown(post: PromoPost, imageUrls: string[]): string {
+  const terms = glossary(post);
   return [
     `# ${post.blogTitle}`,
     "",
@@ -573,19 +647,16 @@ export function blogMarkdown(post: PromoPost, imageUrls: string[]): string {
     "",
     ...imageUrls.map((url, index) => `![${post.formatLabel} ${index + 1}](${url})`),
     "",
-    "## 🧐 용어가 낯설다면",
-    "",
-    "- **연평균 수익률(CAGR)**: 10년 동안 매년 똑같은 비율로 올랐다고 치면 1년에 몇 %였는지 환산한 값이에요.",
-    "- **최대 낙폭(MDD)**: 가장 높았던 지점에서 가장 낮았던 지점까지 얼마나 빠졌는지입니다. 실제로 계좌에서 견뎌야 했던 손실의 크기라고 보시면 돼요.",
-    "- **적립식 수익률**: 매달 같은 금액을 넣었을 때, 넣은 돈 전체 대비 수익률입니다. 나중에 넣은 돈은 굴린 기간이 짧아서 거치식보다 낮게 나오는 게 보통이에요.",
-    "",
+    ...(terms.length > 0 ? ["## 🧐 용어가 낯설다면", "", ...terms, ""] : []),
     "## 🔍 직접 돌려보고 싶다면",
     "",
-    `이 글의 숫자는 제가 직접 만든 백테스트 사이트 [파이어족(firezok.kr)](${post.link})에서 계산했습니다. 종목이나 기간, 금액을 바꿔 가면서 "내 경우엔 어땠을까"를 확인해 볼 수 있고, 회원가입 없이 무료예요 🙌`,
+    `이 글의 숫자는 제가 직접 만든 백테스트 사이트 [파이어족(firezok.kr)](${post.link})에서 계산했습니다. 종목이나 기간, 금액을 바꿔 가면서 "내 경우엔 어땠을까"를 확인해 볼 수 있어요. 종목 페이지와 백테스트는 로그인 없이 무료로 볼 수 있습니다 🙌`,
     "",
     "궁금한 종목이나 비교해 보고 싶은 조합이 있으면 댓글로 남겨 주세요. 다음 글에서 돌려볼게요!",
     "",
-    `> ${DISCLAIMER} 데이터 출처는 Yahoo Finance이며 배당 재투자 기준입니다.${basisNote(post)}`,
+    `${basisLine(post)}. 데이터 출처는 Yahoo Finance이며 배당 재투자 기준입니다.`,
+    "",
+    `> ${DISCLAIMER}`,
     "",
     post.hashtags.map((tag) => `#${tag}`).join(" "),
     "",
