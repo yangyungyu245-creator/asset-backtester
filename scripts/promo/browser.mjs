@@ -207,7 +207,13 @@ async function postThreads(page, post) {
 function blogParts(markdown) {
   const lines = markdown.trim().split("\n");
   const title = lines[0].replace(/^#\s*/, "").trim();
-  const plain = (text) => text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => `${label.replace(/\s*\([^)]*\)$/, "")}(${url})`).replace(/\*\*/g, "");
+  // 링크는 문장 안에 주소를 괄호로 끼우지 않는다. 그렇게 넣으면 네이버에서 눌리지 않는 글자가 된다.
+  // 문장에는 이름만 남기고, 주소는 그 문단 바로 아래에 한 줄로 따로 둔다. 주소로 끝나는 줄은 편집기가 눌리는 링크와 미리보기 카드로 바꾼다.
+  const plain = (text) => {
+    const urls = [];
+    const body = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => (urls.push(url), label)).replace(/\*\*/g, "");
+    return [body, ...[...new Set(urls)].map((url) => `👉 ${url}`)].join("\n");
+  };
   const before = [];
   const after = [];
   let tags = "";
@@ -282,11 +288,11 @@ async function postNaver(page, post) {
   const [intro, ...rest] = parts.before.split("\n\n");
   await attempt("본문 첫 문단 입력", async () => {
     await frame.locator(".se-component.se-text .se-text-paragraph").first().click({ timeout: 15_000 });
-    await typeLines(page, intro);
+    await typeLines(page, intro, frame);
   });
   if (stickers.start) await attempt("인사 스티커 넣기", () => insertSticker(page, frame, stickers.start));
   await attempt("본문 앞부분 입력", async () => {
-    await typeLines(page, rest.join("\n\n"));
+    await typeLines(page, rest.join("\n\n"), frame);
     await page.keyboard.press("Enter");
   });
   await attempt("사진 전부 올리기", async () => {
@@ -299,13 +305,13 @@ async function postNaver(page, post) {
   });
   await attempt("본문 뒷부분 입력", async () => {
     await endOfBody(page, frame);
-    await typeLines(page, parts.after);
+    await typeLines(page, parts.after, frame);
   });
   if (stickers.end) await attempt("마무리 스티커 넣기", () => insertSticker(page, frame, stickers.end));
   if (flag("dry")) {
     // 연습 실행은 무엇이 어떤 순서로 들어갔는지 글로도 남긴다.
     const order = await frame.locator(".se-main-container .se-component, .se-component").evaluateAll((nodes) =>
-      nodes.map((node) => `${(node.className.match(/se-(documentTitle|text|image|imageGroup|imageStrip|sticker)/) ?? ["", "기타"])[1]}: ${node.innerText.replace(/\s+/g, " ").slice(0, 40)}`),
+      nodes.map((node) => `${(node.className.match(/se-(documentTitle|text|image|imageGroup|imageStrip|sticker|oglink)/) ?? ["", "기타"])[1]}: ${node.innerText.replace(/\s+/g, " ").slice(0, 40)}`),
     );
     say(`네이버: 들어간 순서\n    ${order.join("\n    ")}`);
     const typed = (await frame.locator(".se-component.se-text").allInnerTexts()).join("\n").replace(/\s+/g, "");
@@ -347,9 +353,31 @@ async function postNaver(page, post) {
   return published;
 }
 
-async function typeLines(page, text) {
-  for (const [index, line] of text.split("\n").entries()) {
-    if (index > 0) await page.keyboard.press("Enter");
+/**
+ * 방금 넣은 줄이 주소로 끝날 때: Enter를 치면 네이버 편집기가 주소를 눌리는 링크로 바꾸고 그 아래에 미리보기 카드를 만든다.
+ * 카드가 생기면 커서를 카드 아래 새 줄로 옮긴다. 안 생기면 줄만 바뀐 상태이므로 그대로 이어 쓴다.
+ */
+async function linkCard(page, frame) {
+  const cards = frame.locator(".se-component.se-oglink");
+  const before = await cards.count();
+  await page.keyboard.press("Enter");
+  const made = await cards.nth(before).waitFor({ timeout: 8000 }).then(() => true, () => false);
+  if (!made) {
+    say("네이버: 링크 미리보기 카드가 생기지 않았습니다. 주소는 글자로 남습니다.");
+    return;
+  }
+  await page.waitForTimeout(1200);
+  await endOfBody(page, frame);
+  // 맨 끝 글 칸에 글자가 남아 있으면(카드가 글 칸을 나누지 않은 경우) 새 줄에서 시작한다.
+  const tail = await frame.locator(".se-component.se-text").last().locator(".se-text-paragraph").last().innerText().catch(() => "");
+  if (tail.replace(/[\s​]/g, "")) await page.keyboard.press("Enter");
+}
+
+async function typeLines(page, text, frame) {
+  let fresh = true; // 커서가 빈 줄 맨 앞에 있는가
+  for (const line of text.split("\n")) {
+    if (!fresh) await page.keyboard.press("Enter");
+    fresh = false;
     // 이모지가 섞인 줄을 한 번에 넣으면 네이버 편집기가 글자를 버린다. 이모지와 글을 따로 넣는다.
     for (const piece of line.split(/(\p{Extended_Pictographic}️?)/u)) {
       if (!piece) continue;
@@ -358,6 +386,10 @@ async function typeLines(page, text) {
     }
     // 네이버 편집기는 연달아 넣으면 줄을 빠뜨린다. 줄마다 잠깐 쉰다.
     await page.waitForTimeout(150);
+    if (frame && /https?:\/\/\S+$/.test(line)) {
+      await linkCard(page, frame);
+      fresh = true;
+    }
   }
 }
 
