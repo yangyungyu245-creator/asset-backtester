@@ -65,14 +65,20 @@ export function Disclaimer({ dataEnd }: { dataEnd: string }) {
   );
 }
 
-export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
+/** collapsed: 답을 접어 둔 채로 시작한다(본문과 겹치는 문답을 짧게 보일 때). 답은 접혀 있어도 문서에 그대로 있고 JSON-LD와 같은 문장이다. */
+export function FaqBlock({ items, collapsed = false }: { items: { q: string; a: string }[]; collapsed?: boolean }) {
   if (items.length === 0) return null;
   return (
     <>
       <div className="grid gap-3">
         {items.map((f) => (
-          <details key={f.q} className="group rounded-xl bg-card-subtle px-4 py-3" open>
+          <details key={f.q} className="group rounded-xl bg-card-subtle px-4 py-3" open={!collapsed}>
             <summary className="cursor-pointer list-none font-semibold text-primary">
+              {collapsed ? (
+                <span aria-hidden className="float-right ml-3 font-normal text-secondary transition group-open:rotate-45">
+                  +
+                </span>
+              ) : null}
               <span className="mr-1 text-brand">Q.</span>
               {f.q}
             </summary>
