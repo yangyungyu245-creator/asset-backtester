@@ -6,6 +6,7 @@ import NewsFeed from "@/components/news/NewsFeed";
 import PortfolioDashboard from "@/components/portfolio/PortfolioDashboard";
 import { FEATURED_PAIRS, HUBS } from "@/lib/seo/catalog";
 import { allTickers, getTicker, hubHref, pairSlug, pct, shortName } from "@/lib/seo/data";
+import { HomeJsonLd } from "@/components/seo/HomeJsonLd";
 
 const services = [
   {
@@ -170,6 +171,7 @@ export default function HomePage() {
           <NewsFeed />
         </div>
       </section>
+      <HomeJsonLd />
     </div>
   );
 }

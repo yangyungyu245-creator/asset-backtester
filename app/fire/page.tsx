@@ -44,6 +44,9 @@ export default function FirePage() {
         <p className="mt-5 text-[15px] leading-7 text-secondary">
           은퇴 후 한 달 생활비를 넣으면 필요한 자산과, 지금 속도로 몇 년이 걸리는지 바로 계산합니다. 모든 금액은 물가 상승을 반영한 오늘 돈 가치입니다.
         </p>
+        <Link href="/fire/guide" className="mt-4 inline-block text-[14px] text-secondary underline decoration-border-strong underline-offset-4 transition hover:text-primary">
+          파이어족이 무엇인지, 4% 룰이 어디서 나왔는지 먼저 읽기 →
+        </Link>
       </header>
 
       <FireCalculator />
