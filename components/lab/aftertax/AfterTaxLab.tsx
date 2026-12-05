@@ -105,7 +105,7 @@ export function AfterTaxLab() {
         setData(d);
         setFx(f);
         setKind(guessed);
-        setTax(defaultTaxParams(guessed));
+        setTax(defaultTaxParams(guessed, d.currency));
         setFeePct(costs.feePct);
         setSpreadPct(costs.spreadPct);
       } catch (e) {
@@ -154,7 +154,7 @@ export function AfterTaxLab() {
 
   const changeKind = (k: AssetKind) => {
     setKind(k);
-    setTax(defaultTaxParams(k));
+    setTax(defaultTaxParams(k, data ? data.currency : undefined));
   };
   const setTaxField = (key: keyof TaxParams, scale: number) => (v: number) => setTax((prev) => ({ ...prev, [key]: v / scale }));
   const name = data ? data.name_ko || data.name : ticker;
@@ -216,7 +216,10 @@ export function AfterTaxLab() {
           </select>
           <p className="text-[12px] leading-5 text-secondary">{ASSET_KIND_NOTE[kind]} 종목 이름으로 짐작한 값이니 다르면 바꿔 주세요.</p>
           {data && data.currency === "JPY" ? (
-            <p className="text-[12px] leading-5 text-secondary">일본 종목의 배당 원천징수율은 확인하지 못해 미국 값(15%)을 넣어 두었습니다. 아래에서 직접 바꿀 수 있습니다.</p>
+            <p className="text-[12px] leading-5 text-secondary">
+              일본 상장 주식의 배당은 일본에서 15.315%를 뗍니다(일본 국세청, 2026년 4월 1일 기준 법령). 한·일 조세조약의 한도는 15%이지만 신고서를 낸 경우에만
+              적용됩니다. 국내 증권사 계좌에서 실제로 어느 쪽이 적용되는지는 확인하지 못해 15.315%를 넣어 두었습니다. 아래에서 직접 바꿀 수 있습니다.
+            </p>
           ) : null}
           <button type="button" onClick={() => setShowRules((v) => !v)} className="justify-self-start text-[13px] font-medium text-primary underline decoration-border-strong underline-offset-4">
             {showRules ? "세금 규칙 접기" : "세금 규칙 직접 바꾸기"}
@@ -225,7 +228,7 @@ export function AfterTaxLab() {
             <div className="grid min-w-0 gap-4 rounded-2xl bg-card-subtle p-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <Field label="매도 차익 세율" value={round(tax.capitalGainsRate * 100, 2)} onChange={setTaxField("capitalGainsRate", 100)} suffix="%" step={0.1} max={60} />
               <Field label="매도 차익 공제" value={round(tax.capitalGainsDeductionKrw / 10_000, 0)} onChange={setTaxField("capitalGainsDeductionKrw", 1 / 10_000)} suffix="만원" step={10} />
-              <Field label="배당 세율" value={round(tax.dividendTaxRate * 100, 2)} onChange={setTaxField("dividendTaxRate", 100)} suffix="%" step={0.1} max={60} />
+              <Field label="배당 세율" value={round(tax.dividendTaxRate * 100, 3)} onChange={setTaxField("dividendTaxRate", 100)} suffix="%" step={0.1} max={60} />
               <Field label="증권거래세" value={round(tax.transactionTaxRate * 100, 3)} onChange={setTaxField("transactionTaxRate", 100)} suffix="%" step={0.01} max={5} />
               <p className="text-[11px] leading-5 text-secondary sm:col-span-2 lg:col-span-1 xl:col-span-2">
                 기본값은 {RULES_TAX_YEAR}년 귀속 기준이며 {dotDate(RULES_CHECKED_ON)}에 확인했습니다. 제도가 바뀌었으면 여기서 고쳐 쓰세요.

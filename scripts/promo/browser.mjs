@@ -9,7 +9,8 @@
  *       --to=instagram,threads,naver   올릴 곳 (기본: instagram,threads)
  *       --yes                  확인 없이 바로 게시 (예약 실행용. 네이버에는 적용되지 않는다)
  *       --dry                  게시 직전까지만 하고 닫는다
- *       --drafts=폴더          사람이 다듬은 초안 폴더(instagram.txt, threads.txt, naver-blog.md). 있는 파일만 자동 생성본을 대신한다
+ *       --publish              네이버도 태그를 넣고 발행까지 한다 (없으면 발행 직전에 멈추고 사람이 누른다)
+ *       --drafts=폴더         사람이 다듬은 초안 폴더(instagram.txt, threads.txt, naver-blog.md). 있는 파일만 자동 생성본을 대신한다
  *
  * 비밀번호를 다루지 않는다. 로그인은 사람이 전용 크롬 창에서 직접 하고, 그 로그인 상태가
  * 전용 프로필 폴더(%LOCALAPPDATA%\firezok-poster\chrome-profile)에 남는다. 이 스크립트는 그 창을 다시 열 뿐이다.
@@ -264,10 +265,20 @@ async function postNaver(page, post) {
   // 이전에 쓰다 만 글 복구 안내와 도움말 창은 닫는다.
   await frame.locator(".se-popup-button-cancel").click({ timeout: 15_000 }).catch(() => {});
   await frame.locator(".se-help-panel-close-button").click({ timeout: 3000 }).catch(() => {});
-  await attempt("제목 입력", async () => {
-    await frame.locator(".se-title-text").click({ timeout: 20_000 });
-    await page.keyboard.insertText(parts.title);
-  });
+  // 제목이 들어갔는지 읽어서 확인하고, 비어 있으면 다시 넣는다. (채웠다고 했는데 제목이 빈 채로 남은 적이 있다.)
+  const squeeze = (text) => text.replace(/\s+/g, "");
+  const ensureTitle = async () => {
+    const title = frame.locator(".se-title-text");
+    for (let tries = 0; tries < 3; tries += 1) {
+      if (squeeze(await title.innerText()).includes(squeeze(parts.title))) return;
+      await title.click({ timeout: 20_000 });
+      await page.keyboard.press("Control+A");
+      await page.keyboard.insertText(parts.title);
+      await page.waitForTimeout(700);
+    }
+    throw new Error("제목이 들어가지 않았습니다");
+  };
+  await attempt("제목 입력", ensureTitle);
   const [intro, ...rest] = parts.before.split("\n\n");
   await attempt("본문 첫 문단 입력", async () => {
     await frame.locator(".se-component.se-text .se-text-paragraph").first().click({ timeout: 15_000 });
@@ -301,9 +312,31 @@ async function postNaver(page, post) {
     const missing = `${parts.before}\n${parts.after}`.split("\n").filter((line) => line.trim() && !typed.includes(line.replace(/\s+/g, "")));
     say(missing.length ? `네이버: 빠진 줄 ${missing.length}개\n    ${missing.map((line) => line.slice(0, 50)).join("\n    ")}` : "네이버: 본문 줄이 전부 들어갔습니다.");
   }
+  // 본문을 넣는 동안 제목이 지워졌을 수 있으므로 끝에서 한 번 더 본다.
+  await ensureTitle();
   say(`네이버: 글과 사진을 채웠습니다. 태그 → ${parts.tags}`);
-  say("네이버: 크롬 창에서 내용을 확인하고 오른쪽 위 \"발행\"을 직접 눌러 주세요.");
   if (flag("dry")) return false;
+  if (flag("publish")) {
+    // 발행까지 한다: 전체공개 확인 → 태그 입력 → 발행. 보안 확인 같은 예상 밖 화면이 나오면 시간 초과로 멈추고 화면을 남긴다.
+    await frame.locator('button[class*="publish_btn"]').click({ timeout: 10_000 });
+    await frame.locator("#tag-input").waitFor({ timeout: 10_000 });
+    if (!(await frame.locator("#open_public").isChecked())) await frame.locator('label[for="open_public"]').click();
+    for (const tag of parts.tags.split(/\s+/).map((word) => word.replace(/^#/, "")).filter(Boolean)) {
+      await frame.locator("#tag-input").click();
+      await page.keyboard.insertText(tag);
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(200);
+    }
+    await frame.locator('button[class*="confirm_btn"]').click({ timeout: 10_000 });
+    await page.waitForURL((url) => !/Redirect=Write|GoBlogWrite|PostWriteForm/.test(url.href) && /blog\.naver\.com/.test(url.href), { timeout: 60_000 });
+    await page.waitForTimeout(3000);
+    // 글 보기 화면에 제목이 보여야 올린 것으로 친다.
+    const shown = await page.frameLocator("iframe#mainFrame").getByText(parts.title).first().isVisible({ timeout: 15_000 }).catch(() => false);
+    if (!shown) throw new Error("발행을 눌렀지만 글 보기 화면에서 제목을 찾지 못했습니다");
+    say(`네이버: 발행했습니다 → ${page.url()}`);
+    return true;
+  }
+  say("네이버: 크롬 창에서 내용을 확인하고 오른쪽 위 \"발행\"을 직접 눌러 주세요.");
   // 사람이 발행을 눌러 글 보기 화면으로 넘어가거나, 창을 닫을 때까지 기다린다. 발행된 것을 본 경우만 올린 것으로 적는다.
   say("네이버: 발행하면 자동으로 알아챕니다. 발행하지 않으려면 크롬 창을 닫으세요.");
   const published = await Promise.race([

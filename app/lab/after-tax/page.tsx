@@ -23,7 +23,7 @@ export default function AfterTaxPage() {
     },
     {
       q: "해외 주식 세금은 어떻게 계산했나요?",
-      a: `기간 말에 전부 판다고 보고, 원화로 환산한 차익에서 ${man(r.foreignStock.basicDeductionKrw)}을 뺀 금액에 ${pct(r.foreignStock.totalRate, 0)}(양도소득세 ${pct(r.foreignStock.incomeTaxRate, 0)} + 지방소득세)를 매겼습니다. 배당은 미국에서 ${pct(r.foreignDividend.usWithholdingRate, 0)}를 떼고 들어온다고 보았습니다. ${RULES_TAX_YEAR}년 귀속 기준입니다.`,
+      a: `기간 말에 전부 판다고 보고, 원화로 환산한 차익에서 ${man(r.foreignStock.basicDeductionKrw)}을 뺀 금액에 ${pct(r.foreignStock.totalRate, 0)}(양도소득세 ${pct(r.foreignStock.incomeTaxRate, 0)} + 지방소득세)를 매겼습니다. 배당은 미국에서 ${pct(r.foreignDividend.usWithholdingRate, 0)}를(일본 상장 종목은 일본에서 ${pct(r.foreignDividend.jpWithholdingRate, 3)}를) 떼고 들어온다고 보았습니다. ${RULES_TAX_YEAR}년 귀속 기준입니다.`,
     },
     {
       q: "매년 조금씩 팔아 250만원 공제를 여러 번 받으면요?",
