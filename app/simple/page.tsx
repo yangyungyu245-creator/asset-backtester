@@ -90,7 +90,16 @@ export default function SimplePage() {
           간단 백테스트
         </h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-7 text-secondary">
-          금액과 수익률만 정하면 복리로 불어나는 자산을 바로 보여드립니다. 값을 바꾸면 오른쪽 결과가 즉시 바뀝니다.
+          금액과 수익률만 정하면 복리로 불어나는 자산을 바로 보여드립니다. 값을 바꾸면 &lsquo;예상 자산&rsquo; 카드가 즉시 바뀝니다.
+        </p>
+        <p className="mt-2 max-w-2xl text-[13px] leading-6 text-secondary">
+          실제 시장 데이터가 아니라 내가 정한 수익률로 계산합니다. 실제 종목의 과거로 보려면{" "}
+          <Link
+            href="/advanced/dates"
+            className="whitespace-nowrap text-primary underline decoration-border-strong underline-offset-4 transition hover:decoration-primary"
+          >
+            고급 모드 →
+          </Link>
         </p>
       </div>
 

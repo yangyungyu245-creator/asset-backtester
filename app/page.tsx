@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Hero } from "@/components/home/Hero";
+import { QuickResult } from "@/components/home/QuickResult";
 import { MarketIndicesWidget } from "@/components/market/MarketIndicesWidget";
 import NewsFeed from "@/components/news/NewsFeed";
 import PortfolioDashboard from "@/components/portfolio/PortfolioDashboard";
@@ -160,6 +161,7 @@ export default function HomePage() {
   return (
     <div className="grid gap-24 pb-10 sm:gap-32">
       <Hero />
+      <QuickResult />
       <PortfolioDashboard />
       <Services />
       <PopularReturns />
