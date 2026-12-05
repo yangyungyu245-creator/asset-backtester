@@ -97,8 +97,13 @@ const RANK: { category: string; label: string; market: string }[] = [
 ];
 
 export function pct(value: number, digits = 0): string {
-  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
-  const body = Math.abs(value * 100).toLocaleString("ko-KR", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+  // 0.5% 미만을 정수로 반올림하면 "−0%"가 된다. 마이너스로 센 해가 0%로 찍히지 않도록 0이 아닌 숫자가 나올 때까지(최대 둘째 자리) 자릿수를 늘린다.
+  const size = Math.abs(value * 100);
+  let places = digits;
+  while (places < 2 && size > 0 && Number(size.toFixed(places)) === 0) places += 1;
+  if (Number(size.toFixed(places)) === 0) return "0%";
+  const sign = value > 0 ? "+" : "−";
+  const body = size.toLocaleString("ko-KR", { maximumFractionDigits: places, minimumFractionDigits: places });
   return `${sign}${body}%`;
 }
 
@@ -230,6 +235,11 @@ function pick<T>(list: T[], index: number): T {
   return list[((index % list.length) + list.length) % list.length];
 }
 
+/** 카드 바닥글. 카드는 글 없이 한 장씩 저장·공유되므로 기준일과 통화 기준을 모든 장에 적는다. */
+function cardFooter(dataEnd: string, dollar: boolean): string {
+  return dollar ? `${dataEnd} 기준 · 달러 기준(환율 변동 제외) · 세금·수수료 제외` : `${dataEnd} 데이터 기준 · 세금·수수료 제외`;
+}
+
 function cta(footer: string, count: number, sub: string): Omit<CardPayload, "step"> {
   return {
     kind: "cta",
@@ -272,7 +282,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const winner = a.total >= b.total ? a : b;
     const loser = winner === a ? b : a;
     const deeper = winner.mdd <= loser.mdd;
-    const footer = `${a.dataEnd} 데이터 기준 · 세금·수수료 제외`;
+    const footer = cardFooter(a.dataEnd, a.usesKrw || b.usesKrw);
     const perRisk = (s: Stat) => (s.mdd === 0 ? 0 : s.cagr / Math.abs(s.mdd));
     const efficient = perRisk(a) >= perRisk(b) ? a : b;
     const cards = numbered([
@@ -349,13 +359,18 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
 
   if (format === "rank") {
     const group = pick(RANK, week);
-    const ranked = Object.keys(seo.tickers)
-      .filter((symbol) => seo.tickers[symbol].category === group.category && !LEVERAGED.has(symbol))
+    // 순위의 모집단: 이 분류로 파이어족에 수록된 종목 중 10년 지표가 있는 것. "1위"가 시장 전체의 1위로 읽히지 않도록 글과 카드에 이 범위를 적는다.
+    const eligible = Object.keys(seo.tickers)
+      .filter((symbol) => seo.tickers[symbol].category === group.category)
       .map((symbol) => stat(seo, symbol))
-      .filter((s): s is Stat => s !== null)
-      .sort((x, y) => y.cagr - x.cagr)
-      .slice(0, 5);
+      .filter((s): s is Stat => s !== null);
+    const pool = eligible.filter((s) => !LEVERAGED.has(s.symbol)).sort((x, y) => y.cagr - x.cagr);
+    const ranked = pool.slice(0, 5);
     if (ranked.length < 3) return null;
+    // n은 순위를 매긴 종목 수(레버리지·인버스를 뺀 뒤)다. 실제로 뺀 종목이 있을 때만 "제외"라고 적는다.
+    const n = pool.length;
+    const excluded = eligible.length > n;
+    const scope = `파이어족 수록 ${group.label} ${n}개(10년 데이터가 있는 종목${excluded ? ", 레버리지·인버스 제외" : ""})`;
     const top = ranked[0];
     const foreign = !/^[0-9]/.test(top.symbol);
     // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
@@ -368,14 +383,14 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "rank",
         footer,
         title: ["수익률 1위의", `최대 낙폭은 ${pct(top.mdd)}`],
-        sub: `${group.label} 10년 연평균 수익률 Top 5 (레버리지 제외)`,
+        sub: `파이어족 수록 ${group.label} ${n}개 중 10년 연평균 Top 5`,
         columns: ["연평균", "최대 낙폭"],
         rows: ranked.map((s, index) => ({
           label: `${index + 1}|${/^[0-9]/.test(s.symbol) ? s.name : s.symbol}|${/^[0-9]/.test(s.symbol) ? s.symbol.replace(/\..*$/, "") : s.name}`,
           cells: [pct(s.cagr, 1), pct(s.mdd)],
           tones: [tone(s.cagr), "down"],
         })),
-        note: "연평균은 현지 통화 기준 · 배당 재투자",
+        note: `10년 데이터가 있는 종목${excluded ? " · 레버리지·인버스 제외" : ""} · 현지 통화 기준 · 배당 재투자`,
       },
       {
         kind: "bars",
@@ -403,25 +418,26 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       tickers: ranked.map((s) => s.symbol),
       asOf: top.dataEnd,
       cards,
-      hook: `${group.label} 10년 수익률 1위 ${top.name}, 연평균 ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
+      hook: `${scope} 중 10년 연평균 수익률 1위는 ${top.name}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
       points: [
+        `대상: ${scope}`,
         ...ranked.map((s, index) => `${index + 1}위 ${s.name}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
         `Top 5 중 가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})입니다`,
         "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다(생존 편향)",
       ],
       link: `${SITE}/markets/${group.market}`,
       hashtags: ["백테스트", "수익률순위", "장기투자", "MDD", "최대낙폭", "재테크공부", group.label.replace(/\s/g, "")],
-      blogTitle: `${group.label} 10년 수익률 Top 5와 최대 낙폭 (${date.slice(0, 7)} 기준)`,
+      blogTitle: `파이어족 수록 ${group.label} ${n}개 중 10년 수익률 Top 5와 최대 낙폭 (${date.slice(0, 7)} 기준)`,
       casual: [
-        `${group.label} 10년 수익률 1위 찾아봄`,
+        `파이어족 수록 ${group.label} ${n}개(10년 데이터 있는 종목${excluded ? ", 레버리지 제외" : ""}) 중 수익률 1위 찾아봄`,
         `${short(top)} · 연평균 ${pct(top.cagr, 1)}`,
         `근데 중간에 ${pct(top.mdd)} 찍음 🫠`,
         `고점에 1,000만원 넣었으면 저점에서 ${won(LUMP * (1 + top.mdd))} 되는 폭`,
         "순위표엔 이런 건 안 나옴",
       ],
       story: [
-        `"${group.label} 중에 10년 동안 제일 많이 오른 게 뭐지?" 🏆 순위표 보는 건 언제나 재밌죠. 저도 궁금해서 뽑아봤습니다.`,
-        `1위는 ${top.name}, 10년 연평균 ${pct(top.cagr, 1)}입니다. 숫자만 보면 "아 그때 살걸" 싶은데, 같은 기간 최대 낙폭이 ${pct(top.mdd)}였어요. 가장 높았던 날 1,000만원을 넣었다면 가장 낮았던 날 ${won(LUMP * (1 + top.mdd))}이 되는 폭입니다 😇`,
+        `"${group.label} 중에 10년 동안 제일 많이 오른 게 뭐지?" 🏆 순위표 보는 건 언제나 재밌죠. 저도 궁금해서 뽑아봤습니다. 대상은 ${scope}입니다. 시장 전체 순위가 아니라 이 사이트에 있는 종목 안에서의 순위예요.`,
+        `이 ${n}개 중 1위는 ${top.name}, 10년 연평균 ${pct(top.cagr, 1)}입니다. 숫자만 보면 "아 그때 살걸" 싶은데, 같은 기간 최대 낙폭이 ${pct(top.mdd)}였어요. 가장 높았던 날 1,000만원을 넣었다면 가장 낮았던 날 ${won(LUMP * (1 + top.mdd))}이 되는 폭입니다 😇`,
         "그래서 이 글은 수익률 순위 옆에 낙폭을 같이 적었습니다. 그리고 하나 더, 이 순위는 지나고 나서 매긴 거라 지금 1위가 앞으로도 1위라는 보장은 없어요.",
       ],
     };
@@ -431,7 +447,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
   let s: Stat | null = null;
   for (let offset = 0; offset < list.length && !s; offset += 1) s = stat(seo, pick(list, week + offset));
   if (!s) return null;
-  const footer = `${s.dataEnd} 데이터 기준 · 세금·수수료 제외`;
+  const footer = cardFooter(s.dataEnd, s.usesKrw);
   const basis = s.usesKrw ? "달러 기준 수익률 · 환율 변동 제외 · 배당 재투자" : "배당 재투자";
   const principal = MONTHLY * s.months;
   // 연도별 수익률은 달력 연도(1~12월) 단위다. 진행 중인 올해는 한 해 성적이 아니므로 막대에서도, "몇 번 마이너스"에서도 뺀다.
