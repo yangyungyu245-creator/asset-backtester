@@ -2,10 +2,13 @@
  * SNS 홍보 콘텐츠의 단일 출처. 날짜 하나를 받아 그날의 게시물(형식·종목·카드·문구)을 만든다.
  * 카드 그림(/api/promo/card)과 게시 스크립트(scripts/promo/*.mjs)가 같은 함수를 쓰므로 그림과 글의 숫자가 어긋나지 않는다.
  * 숫자는 전부 lib/seo/generated/seo-data.json(사이트와 같은 계산)에서 온다. 경로 별칭 없이 순수 함수만 둔다(Node가 .ts를 바로 읽는다).
+ * 유일한 import는 ../seo/catalog(순위표의 분류 묶음과 분류 보정)이다. 확장자가 없어 Node에서는 scripts/_ts_hook.mjs 를 먼저 불러야 한다.
  *
  * 형식(요일, 한국 시간): 월 종목 해부 · 수 A vs B · 금 통념 검증(거치식 vs 적립식) · 토 10년 순위.
  * 톤: "얼마 넣으면 얼마"가 아니라 수익률 뒤의 낙폭·변동성까지 같이 보는 준전문가 분석. 추천·매수 표현은 쓰지 않는다.
  */
+
+import { MARKET_HUBS, NAME_OVERRIDES } from "../seo/catalog";
 
 export type SeoPeriod = {
   start: string;
@@ -70,6 +73,11 @@ export type PromoPost = {
   story: string[];
   /** 숫자의 기준일(가격 데이터의 마지막 날). 카드 없이 글만 돌아다녀도 기준일이 따라가게 글에도 적는다. */
   asOf: string;
+  /**
+   * 순위 형식의 모집단. 글이 링크하는 순위표(/markets/<market>)와 같은 묶음으로 센다.
+   * listed: 그 순위표의 종목 수 · withTenYears: 그중 10년 데이터가 있는 수(순위표의 "10년 데이터가 있는 N개 중") · ranked: 거기서 레버리지·인버스를 뺀, 실제로 순위를 매긴 수.
+   */
+  rank?: { market: string; listed: number; withTenYears: number; ranked: number };
 };
 
 const SITE = "https://firezok.kr";
@@ -89,12 +97,20 @@ const VERSUS: [string, string][] = [
   ["VOO", "QQQ"],
 ];
 const MYTH = ["SPY", "QQQ", "005930.KS", "SCHD", "NVDA", "BTC-USD", "VOO", "TSLA"];
-/** market: 그 분류의 순위표 페이지(/markets/<market>, lib/seo/catalog.ts 의 MARKET_HUBS). 순위 글의 링크는 순위표로 간다. */
-const RANK: { category: string; label: string; market: string }[] = [
-  { category: "us_etf", label: "미국 ETF", market: "us-etf" },
-  { category: "us_stock", label: "미국 주식", market: "us-stocks" },
-  { category: "kr_stock", label: "국내 주식", market: "kr-stocks" },
+/**
+ * market: 순위표 페이지(/markets/<market>). 순위 글의 링크는 이 순위표로 가고, 순위의 모집단도 이 순위표와 같다 —
+ * lib/seo/catalog.ts 의 MARKET_HUBS[market].categories 와 NAME_OVERRIDES 의 분류 보정을 그대로 쓴다(검증: scripts/check_promo_rank.mjs).
+ */
+const RANK: { label: string; market: string }[] = [
+  { label: "미국 ETF", market: "us-etf" },
+  { label: "미국 주식", market: "us-stocks" },
+  { label: "국내 주식", market: "kr-stocks" },
 ];
+
+/** 사이트 순위표와 같은 방식으로 본 종목의 분류(원본 분류에 NAME_OVERRIDES 보정을 덮는다). */
+function siteCategory(seo: SeoData, symbol: string): string {
+  return NAME_OVERRIDES[symbol]?.category ?? seo.tickers[symbol].category;
+}
 
 export function pct(value: number, digits = 0): string {
   // 0.5% 미만을 정수로 반올림하면 "−0%"가 된다. 마이너스로 센 해가 0%로 찍히지 않도록 0이 아닌 숫자가 나올 때까지(최대 둘째 자리) 자릿수를 늘린다.
@@ -171,11 +187,11 @@ function tag(s: Stat): string {
 
 /**
  * 순위에서 빼는 레버리지·인버스 상품. 낙폭이 구조적으로 커서 일반 종목과 같은 표에 두면 오해를 부른다.
- * 분류(category)와 무관하게 티커로 뺀다 — ROM·TECL·UPRO·SSO는 원본 데이터에 us_stock으로 들어 있어, 분류만 믿으면 '미국 주식' 순위에 낀다.
+ * 분류(category)와 무관하게 티커로 뺀다 — ROM·TECL·UPRO·SSO는 원본 데이터에 us_stock으로 들어 있다(순위표는 NAME_OVERRIDES로 미국 ETF에 넣는다).
  * 운영 /markets/us-etf 와 seo-data.json 전체(377종목)의 운용사 상품명을 2026-12-05에 대조했다. 종목을 추가할 때 상품명에
  * Ultra·UltraPro·2x·3x·Bull·Bear·Short·Inverse·Leverage(레버리지·인버스)가 있으면 여기에도 넣는다.
  */
-const LEVERAGED = new Set([
+export const LEVERAGED = new Set([
   "TQQQ", // ProShares UltraPro QQQ (나스닥100 3배)
   "SQQQ", // ProShares UltraPro Short QQQ (나스닥100 인버스 3배)
   "QLD", // ProShares Ultra QQQ (나스닥100 2배)
@@ -359,18 +375,18 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
 
   if (format === "rank") {
     const group = pick(RANK, week);
-    // 순위의 모집단: 이 분류로 파이어족에 수록된 종목 중 10년 지표가 있는 것. "1위"가 시장 전체의 1위로 읽히지 않도록 글과 카드에 이 범위를 적는다.
-    const eligible = Object.keys(seo.tickers)
-      .filter((symbol) => seo.tickers[symbol].category === group.category)
-      .map((symbol) => stat(seo, symbol))
-      .filter((s): s is Stat => s !== null);
+    // 순위의 모집단은 글이 링크하는 순위표와 같다. "1위"가 시장 전체의 1위로 읽히지 않도록 글과 카드에 이 범위를 적는다.
+    const hub = MARKET_HUBS.filter((item) => item.slug === group.market)[0];
+    if (!hub) return null;
+    const listed = Object.keys(seo.tickers).filter((symbol) => hub.categories.indexOf(siteCategory(seo, symbol)) !== -1);
+    const eligible = listed.map((symbol) => stat(seo, symbol)).filter((s): s is Stat => s !== null);
     const pool = eligible.filter((s) => !LEVERAGED.has(s.symbol)).sort((x, y) => y.cagr - x.cagr);
     const ranked = pool.slice(0, 5);
     if (ranked.length < 3) return null;
-    // n은 순위를 매긴 종목 수(레버리지·인버스를 뺀 뒤)다. 실제로 뺀 종목이 있을 때만 "제외"라고 적는다.
+    // n은 실제로 순위를 매긴 종목 수(10년 데이터가 있는 종목에서 레버리지·인버스를 뺀 뒤)다. 뺀 종목이 있을 때만 "제외"라고 적는다.
     const n = pool.length;
     const excluded = eligible.length > n;
-    const scope = `파이어족 수록 ${group.label} ${n}개(10년 데이터가 있는 종목${excluded ? ", 레버리지·인버스 제외" : ""})`;
+    const scope = `파이어족에 수록된 ${group.label} 가운데 10년 데이터가 있는 ${n}개${excluded ? "(레버리지·인버스 제외)" : ""}`;
     const top = ranked[0];
     const foreign = !/^[0-9]/.test(top.symbol);
     // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
@@ -383,14 +399,14 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "rank",
         footer,
         title: ["수익률 1위의", `최대 낙폭은 ${pct(top.mdd)}`],
-        sub: `파이어족 수록 ${group.label} ${n}개 중 10년 연평균 Top 5`,
+        sub: `10년 데이터가 있는 ${group.label} ${n}개 중 연평균 Top 5`,
         columns: ["연평균", "최대 낙폭"],
         rows: ranked.map((s, index) => ({
           label: `${index + 1}|${/^[0-9]/.test(s.symbol) ? s.name : s.symbol}|${/^[0-9]/.test(s.symbol) ? s.symbol.replace(/\..*$/, "") : s.name}`,
           cells: [pct(s.cagr, 1), pct(s.mdd)],
           tones: [tone(s.cagr), "down"],
         })),
-        note: `10년 데이터가 있는 종목${excluded ? " · 레버리지·인버스 제외" : ""} · 현지 통화 기준 · 배당 재투자`,
+        note: `파이어족 수록 종목 기준${excluded ? " · 레버리지·인버스 제외" : ""} · ${foreign ? "현지 통화 기준" : "원화 기준"} · 배당 재투자`,
       },
       {
         kind: "bars",
@@ -417,6 +433,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       formatLabel: "10년 순위",
       tickers: ranked.map((s) => s.symbol),
       asOf: top.dataEnd,
+      rank: { market: group.market, listed: listed.length, withTenYears: eligible.length, ranked: n },
       cards,
       hook: `${scope} 중 10년 연평균 수익률 1위는 ${top.name}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
       points: [
@@ -427,9 +444,9 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       ],
       link: `${SITE}/markets/${group.market}`,
       hashtags: ["백테스트", "수익률순위", "장기투자", "MDD", "최대낙폭", "재테크공부", group.label.replace(/\s/g, "")],
-      blogTitle: `파이어족 수록 ${group.label} ${n}개 중 10년 수익률 Top 5와 최대 낙폭 (${date.slice(0, 7)} 기준)`,
+      blogTitle: `${group.label} 10년 수익률 Top 5와 최대 낙폭: 파이어족에서 10년 데이터가 있는 ${n}개 중${excluded ? "(레버리지·인버스 제외)" : ""} (${date.slice(0, 7)} 기준)`,
       casual: [
-        `파이어족 수록 ${group.label} ${n}개(10년 데이터 있는 종목${excluded ? ", 레버리지 제외" : ""}) 중 수익률 1위 찾아봄`,
+        `파이어족에 있는 ${group.label} 중 10년 데이터 있는 ${n}개${excluded ? "(레버리지·인버스 제외)" : ""}에서 수익률 1위 찾아봄`,
         `${short(top)} · 연평균 ${pct(top.cagr, 1)}`,
         `근데 중간에 ${pct(top.mdd)} 찍음 🫠`,
         `고점에 1,000만원 넣었으면 저점에서 ${won(LUMP * (1 + top.mdd))} 되는 폭`,

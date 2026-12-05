@@ -8,6 +8,7 @@
  * 먼저 node scripts/build_seo_data.mjs 로 lib/seo/generated/seo-data.json 이 만들어져 있어야 한다.
  * Node 24 이상(.ts를 바로 읽는다).
  */
+import "../_ts_hook.mjs"; // content.ts 가 확장자 없이 ../seo/catalog 를 불러온다
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
