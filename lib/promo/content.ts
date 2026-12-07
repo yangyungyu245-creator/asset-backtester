@@ -491,7 +491,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     sub: `${s.name} · 고점에서 가장 크게 빠졌던 폭, 최대 낙폭(MDD)`,
     big: pct(s.mdd),
     bigTone: "down",
-    lines: [`고점의 ${won(LUMP)}이 저점에서는 ${won(LUMP * (1 + s.mdd))}`, `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`, "이 구간을 버텨야 10년 수익률이 내 것이 됩니다"],
+    lines: [`고점의 ${won(LUMP)}이 저점에서는 ${won(LUMP * (1 + s.mdd))}`, `연평균 ${pct(s.cagr, 1)} · 변동성 ${pct(s.vol).replace("+", "")}`, `10년 수익률 ${pct(s.total)}에는 이 낙폭이 들어 있습니다`],
   };
   const lumpDcaCard: Omit<CardPayload, "step"> = {
     kind: "table",
