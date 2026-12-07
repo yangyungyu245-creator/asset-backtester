@@ -7,6 +7,9 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
+/** 홈과, 설명을 따로 두지 않은 페이지의 기본 설명. 검색 결과·공유 카드에 같은 문장이 나가도록 한 곳에 둔다. */
+const SITE_DESCRIPTION = `${SITE_NAME}(${SITE_NAME_EN})은 은퇴에 필요한 자산을 셈하는 파이어족 계산기와 실제 시장 데이터 기반 백테스트, 종목별 과거 수익률을 무료로 제공하는 투자 계산 사이트입니다.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
@@ -14,8 +17,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — 과거로 검증하는 투자 백테스트`,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "자기 자산의 미래를 설계하기 위한 툴. 간단 복리 계산, 실제 시장 데이터 기반 백테스트, 종목 정보 탐색을 제공합니다.",
+  description: SITE_DESCRIPTION,
   keywords: [
     SITE_NAME,
     SITE_NAME_EN,
@@ -30,8 +32,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: SITE_NAME,
-    description:
-      "경제적 자유를 향한 여정, 파이어족과 함께. 자산의 미래를 계산하고 실제 시장 데이터로 점검하세요.",
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "ko_KR",
     siteName: SITE_NAME,
@@ -40,8 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
-    description:
-      "간단 복리 계산과 실제 종목 데이터 기반 백테스트를 한 곳에서 확인하세요.",
+    description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },
   robots: "index, follow",
