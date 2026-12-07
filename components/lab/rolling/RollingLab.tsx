@@ -151,7 +151,7 @@ export function RollingLab() {
 
   return (
     <div className="grid min-w-0 gap-6">
-      <div className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <div className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <TickerPicker label="종목" value={ticker} onChange={setTicker} presets={PRESETS} />
         <div className="grid gap-2">
           <span className="text-[13px] font-medium text-secondary">넣는 방식</span>
@@ -168,7 +168,7 @@ export function RollingLab() {
       </div>
 
       {failed ? (
-        <div className="rounded-[24px] border border-border bg-card p-8 text-center">
+        <div className="rounded-none border border-border-strong bg-card p-8 text-center">
           <p className="text-[20px] font-medium text-primary">이 종목의 가격을 불러오지 못했어요</p>
           <p className="mt-2 text-[14px] text-secondary">잠시 뒤 다시 시도하거나 다른 종목을 골라 주세요.</p>
           <button type="button" onClick={() => setTicker("SPY")} className="mt-5 h-11 rounded-full bg-primary px-6 text-[14px] font-semibold text-page transition hover:opacity-85">
@@ -179,14 +179,14 @@ export function RollingLab() {
 
       {!failed && !analysis ? (
         <div className="grid gap-4" aria-busy="true" aria-label="계산 중">
-          <div className="h-40 animate-pulse rounded-[24px] bg-card-subtle" />
-          <div className="h-72 animate-pulse rounded-[24px] bg-card-subtle" />
+          <div className="h-40 animate-pulse rounded-none bg-card-subtle" />
+          <div className="h-72 animate-pulse rounded-none bg-card-subtle" />
         </div>
       ) : null}
 
       {ready && analysis && stats ? (
         <>
-          <div className="surface rounded-[24px] border border-border p-6 shadow-medium sm:p-8" aria-live="polite">
+          <div className="surface rounded-none border border-border-strong p-6 shadow-medium sm:p-8" aria-live="polite">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">
               {ready.ticker} · {ready.currency}
             </p>
@@ -218,7 +218,7 @@ export function RollingLab() {
             </p>
           </div>
 
-          <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Distribution by holding period</p>
             <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-primary sm:text-[26px]">오래 들고 있을수록 결과는 얼마나 모일까</h2>
             <p className="mt-2 text-[14px] leading-7 text-secondary">
@@ -234,7 +234,7 @@ export function RollingLab() {
           </section>
 
           {picked ? (
-            <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Start month matters</p>
               <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-primary sm:text-[26px]">최악의 {picked.years}년은 언제 시작한 {picked.years}년이었나</h2>
               <div className="mt-4">
@@ -261,7 +261,7 @@ export function RollingLab() {
             </section>
           ) : null}
 
-          <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Drawdowns · time to recover</p>
             <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-primary sm:text-[26px]">떨어진 뒤 원금을 되찾기까지</h2>
             <p className="mt-2 text-[14px] leading-7 text-secondary">

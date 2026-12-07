@@ -44,7 +44,7 @@ function Field({ label, value, onChange, suffix, step = 1, min = 0, max, hint }:
   return (
     <label className="grid min-w-0 gap-2">
       <span className="text-[13px] font-medium text-secondary">{label}</span>
-      <span className="flex h-12 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+      <span className="flex h-12 min-w-0 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
         <input
           type="number"
           inputMode="decimal"
@@ -162,7 +162,7 @@ export function AfterTaxLab() {
 
   return (
     <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-      <div className="grid min-w-0 gap-6 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <div className="grid min-w-0 gap-6 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <TickerPicker tickers={tickers} selected={ticker} onSelect={setTicker} />
 
         <div className="grid min-w-0 gap-2">
@@ -206,7 +206,7 @@ export function AfterTaxLab() {
             id="aftertaxKind"
             value={kind}
             onChange={(e) => changeKind(e.target.value as AssetKind)}
-            className="h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-3 text-[15px] text-primary outline-none focus:border-border-strong focus-visible:outline-none"
+            className="h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-3 text-[15px] text-primary outline-none focus:border-shape-orange focus-visible:outline-none"
           >
             {KINDS.map((k) => (
               <option key={k} value={k}>
@@ -240,7 +240,7 @@ export function AfterTaxLab() {
 
       <div className="min-w-0">
         {loadError ? (
-          <div className="rounded-[24px] border border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-border-strong bg-card p-8 text-center">
             <p className="text-[18px] font-medium text-primary">이 종목은 지금 계산할 수 없어요</p>
             <p className="mt-2 text-[13px] text-secondary">{loadError}</p>
             <button type="button" onClick={() => setTicker("QQQ")} className="mt-5 h-11 rounded-full bg-primary px-6 text-[14px] font-semibold text-page transition hover:opacity-85">
@@ -248,7 +248,7 @@ export function AfterTaxLab() {
             </button>
           </div>
         ) : computed.error ? (
-          <div className="rounded-[24px] border border-border bg-card p-8 text-center">
+          <div className="rounded-none border border-border-strong bg-card p-8 text-center">
             <p className="text-[18px] font-medium text-primary">입력값을 다시 확인해 주세요</p>
             <p className="mt-2 text-[13px] text-secondary">{computed.error}</p>
           </div>
@@ -256,8 +256,8 @@ export function AfterTaxLab() {
           <AfterTaxResultView r={computed.result} name={name} currency={data.currency} kind={kind} tax={tax} />
         ) : (
           <div className="grid gap-4" aria-busy="true">
-            <div className="h-40 animate-pulse rounded-[24px] bg-card-subtle" />
-            <div className="h-64 animate-pulse rounded-[24px] bg-card-subtle" />
+            <div className="h-40 animate-pulse rounded-none bg-card-subtle" />
+            <div className="h-64 animate-pulse rounded-none bg-card-subtle" />
           </div>
         )}
       </div>

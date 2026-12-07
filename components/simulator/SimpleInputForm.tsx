@@ -202,7 +202,7 @@ export function SimpleInputForm({ input, onChange, onSubmit }: SimpleInputFormPr
             {input.contributionSchedule.map((period, index) => (
               <div
                 key={period.id}
-                className="grid gap-4 rounded-2xl border border-border p-4 lg:grid-cols-[minmax(0,1fr)_minmax(13rem,0.8fr)_auto] lg:items-end"
+                className="grid gap-4 rounded-2xl border border-border-strong p-4 lg:grid-cols-[minmax(0,1fr)_minmax(13rem,0.8fr)_auto] lg:items-end"
               >
                 <RangeWithNumber
                   id={`durationYears-${period.id}`}

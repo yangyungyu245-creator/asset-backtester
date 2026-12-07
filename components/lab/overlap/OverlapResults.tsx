@@ -17,7 +17,7 @@ export function ExposureBars({ lt, resolved }: { lt: LookThrough; resolved: Reso
   });
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <p className={EYEBROW}>Look-through</p>
       <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">실제로 들고 있는 종목</h2>
       <p className="mt-1 text-[13px] leading-6 text-secondary">
@@ -28,7 +28,7 @@ export function ExposureBars({ lt, resolved }: { lt: LookThrough; resolved: Reso
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-secondary">
         {resolved.map((r) => (
           <span key={r.row.id} className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: colorOf[r.fund.ticker] }} />
+            <span className="h-2 w-2 rounded-[999px]" style={{ background: colorOf[r.fund.ticker] }} />
             {r.fund.ticker}
           </span>
         ))}
@@ -75,7 +75,7 @@ export function MatrixCard({ matrix, resolved }: { matrix: OverlapMatrix; resolv
   const anyLower = matrix.cells.some((row) => row.some((c) => c && c.isLowerBound));
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <p className={EYEBROW}>Overlap matrix</p>
       <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">둘씩 짝지어 본 겹침</h2>
       <p className="mt-1 text-[13px] leading-6 text-secondary">
@@ -192,7 +192,7 @@ export function SectorCard({ lt }: { lt: LookThrough }) {
   if (!lt.sectors.length) return null;
   const max = lt.sectors[0].weight;
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <p className={EYEBROW}>Sectors</p>
       <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">업종(섹터)별 비중</h2>
       <p className="mt-1 text-[13px] leading-6 text-secondary">각 ETF의 업종 비중(Yahoo Finance 분류)을 포트폴리오 비중대로 더했습니다.</p>
@@ -219,10 +219,10 @@ export function SectorCard({ lt }: { lt: LookThrough }) {
 /** 데이터 기준일·출처·부분 데이터 여부 */
 export function SourcesCard({ resolved, generatedAt }: { resolved: Resolved[]; generatedAt: string }) {
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <p className={EYEBROW}>Data</p>
       <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">이 계산에 쓴 데이터</h2>
-      <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+      <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
         {resolved.map((r) => {
           const e = r.entry;
           return (
@@ -231,11 +231,11 @@ export function SourcesCard({ resolved, generatedAt }: { resolved: Resolved[]; g
                 <span className="font-medium text-primary">{r.fund.ticker}</span>
                 <span className="min-w-0 truncate text-secondary">{r.label}</span>
                 {!e ? (
-                  <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-secondary">개별 주식</span>
+                  <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] text-secondary">개별 주식</span>
                 ) : r.fund.partial ? (
                   <span className="rounded-full border border-brand/50 px-2 py-0.5 text-[11px] text-brand">부분 데이터 · 상위 {e.count}개</span>
                 ) : (
-                  <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-secondary">전체 {e.count?.toLocaleString("ko-KR")}종목</span>
+                  <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] text-secondary">전체 {e.count?.toLocaleString("ko-KR")}종목</span>
                 )}
               </div>
               {e ? (

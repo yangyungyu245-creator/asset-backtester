@@ -59,7 +59,7 @@ function QuoteValue({ quote, loading }: { quote?: Quote; loading: boolean }) {
   return (
     <div className="shrink-0 text-right">
       <p className="text-sm font-bold tabular-nums text-primary">{formatQuotePrice(quote)}</p>
-      <p className={`mt-0.5 text-xs font-bold tabular-nums ${isUp ? "text-[#F04452]" : "text-[#3182F6]"}`}>
+      <p className={`mt-0.5 text-xs font-bold tabular-nums ${isUp ? "text-up" : "text-down"}`}>
         {isUp ? "+" : ""}
         {quote.changePercent.toFixed(2)}%
       </p>
@@ -197,7 +197,7 @@ export default function SearchPage() {
         }}
         disabled={watchlistPending === normalized}
         aria-label={watched ? "관심종목 해제" : "관심종목 추가"}
-        className="mr-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base transition hover:bg-card disabled:opacity-60"
+        className="mr-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[999px] text-base transition hover:bg-card disabled:opacity-60"
       >
         <span aria-hidden="true">{watched ? "❤️" : "🤍"}</span>
       </button>
@@ -224,7 +224,7 @@ export default function SearchPage() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="예: AAPL, 애플, 삼성전자"
-          className="mt-2 h-12 w-full rounded-md border border-border bg-card px-4 text-base text-primary outline-none transition placeholder:text-secondary focus:ring-2 focus:ring-brand/30"
+          className="mt-2 h-12 w-full rounded-md border border-border-strong bg-card px-4 text-base text-primary outline-none transition placeholder:text-secondary focus:ring-2 focus:ring-brand/30"
         />
 
         {showPopular ? (

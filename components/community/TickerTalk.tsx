@@ -32,7 +32,7 @@ export function TickerTalk({ ticker, name }: { ticker: string; name: string }) {
   const writeHref = `/board/free/write?tag=${encodeURIComponent(tag)}`;
 
   return (
-    <section className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <section className="min-w-0 rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-primary">커뮤니티에서 {name} 이야기</h2>
         <Link href={writeHref} className="text-[13px] font-medium text-brand transition hover:opacity-80">

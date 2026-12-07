@@ -185,7 +185,7 @@ export function YouthLeapCalculator() {
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="grid min-w-0 gap-5">
           {product === "future" ? (
-            <div className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+            <div className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
               <Field
                 label="매달 넣는 돈"
                 value={fut.monthlyMan}
@@ -215,7 +215,7 @@ export function YouthLeapCalculator() {
               </div>
             </div>
           ) : (
-            <div className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+            <div className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
               <Field
                 label="매달 넣는 돈"
                 value={leap.monthlyMan}
@@ -285,14 +285,14 @@ export function YouthLeapCalculator() {
         </div>
 
         <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-          <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+          <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">만기에 받는 돈 · {name}</p>
             <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary">{won(result.total)}</p>
             <p className="mt-2 text-[13px] tabular-nums text-secondary">
               월 {won(monthlyWon)} × {months}개월 · 약속된 금액(확정)
             </p>
 
-            <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
               <Row label="내가 넣은 원금" value={won(result.principal)} />
               <Row label="이자" sub="비과세라 세금 없이 그대로" value={won(result.interest)} />
               <Row label="정부 기여금" sub={`월 ${won(monthlyContribution)}`} value={won(result.contribution)} />
@@ -306,7 +306,7 @@ export function YouthLeapCalculator() {
               <p className="mt-1 text-[12px] tabular-nums text-secondary">일반 적금이었다면 {won(result.plainTotal)}</p>
             </div>
 
-            <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
               <Row label="일반 적금으로 치면" sub="세금 내는 단리 적금 금리로 환산 (정부 발표와 같은 방식)" value={`연 ${pct(result.equivalentTaxableRatePct, 2)}`} strong />
               <Row label="연 환산 수익률" sub="돈이 들어간 시점을 반영한 복리 수익률. 아래 S&P500과 같은 잣대" value={`연 ${pct(result.irrPct, 2)}`} />
             </dl>
@@ -317,7 +317,7 @@ export function YouthLeapCalculator() {
         </aside>
       </div>
 
-      <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Fixed vs Variable</p>
         <h2 className="mt-3 text-[24px] font-medium tracking-[-0.03em] text-primary sm:text-[28px]">같은 돈을 S&amp;P500에 매달 넣었다면</h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">

@@ -26,7 +26,7 @@ export function Field({
   return (
     <label className="grid min-w-0 content-start gap-2">
       <span className="text-[13px] font-medium text-secondary">{label}</span>
-      <span className="flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+      <span className="flex h-12 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
         <input
           type="number"
           inputMode="decimal"
@@ -78,7 +78,7 @@ export function SelectField<T extends string>({ label, value, onChange, options,
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="h-12 min-w-0 rounded-xl border border-transparent bg-card-subtle px-3 text-[15px] font-medium text-primary outline-none transition focus:border-border-strong focus:bg-card"
+        className="h-12 min-w-0 rounded-xl border border-border-strong bg-card px-3 text-[15px] font-medium text-primary outline-none transition focus:border-shape-orange focus:bg-card"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -94,7 +94,7 @@ export function SelectField<T extends string>({ label, value, onChange, options,
 /** 접었다 펴는 "제도 값 바꾸기" 묶음 */
 export function RuleBox({ title, note, children, onReset }: { title: string; note?: string; children: ReactNode; onReset?: () => void }) {
   return (
-    <details className="min-w-0 rounded-2xl border border-border bg-card">
+    <details className="min-w-0 rounded-2xl border border-border-strong bg-card">
       <summary className="cursor-pointer list-none px-5 py-4 text-[14px] font-medium text-primary">
         {title} <span className="ml-1 text-[12px] font-normal text-secondary">눌러서 펼치기</span>
       </summary>
@@ -133,12 +133,12 @@ const CONFIRM_LABEL: Record<SourceNote["confirmed"], string> = {
 
 export function SourceTable({ rows, checkedOn }: { rows: SourceNote[]; checkedOn: string }) {
   return (
-    <section className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <section className="min-w-0 rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-primary">계산에 쓴 제도 값과 출처</h2>
         <span className="text-[12px] tabular-nums text-secondary">확인한 날 {checkedOn}</span>
       </div>
-      <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border">
+      <ul className="grid gap-px overflow-hidden rounded-xl border border-border-strong bg-border-strong">
         {rows.map((r) => (
           <li key={r.item} className="grid min-w-0 gap-1 bg-card px-4 py-3 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)] sm:gap-4">
             <p className="text-[13px] font-medium text-primary">{r.item}</p>

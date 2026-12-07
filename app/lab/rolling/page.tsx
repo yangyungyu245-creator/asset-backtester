@@ -60,7 +60,7 @@ export default function RollingPage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">이 숫자의 한계</h2>
         <ul className="grid gap-2 text-[14px] leading-7 text-secondary">
           <li>· 구간들은 서로 크게 겹칩니다. 구간 수가 많아 보여도 독립된 역사는 몇 번뿐이라, 분위수는 확률이 아니라 과거에 있었던 범위입니다.</li>
@@ -71,7 +71,7 @@ export default function RollingPage() {
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>

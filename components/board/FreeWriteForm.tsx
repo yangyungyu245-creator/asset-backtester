@@ -78,7 +78,7 @@ export function FreeWriteForm() {
         <h1 className="mt-3 text-[34px] font-medium tracking-[-0.035em] text-primary">글쓰기</h1>
       </header>
 
-      <form onSubmit={submit} className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <form onSubmit={submit} className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <label className="grid gap-2">
           <span className="flex items-baseline justify-between text-[13px] font-medium text-secondary">
             제목
@@ -91,7 +91,7 @@ export function FreeWriteForm() {
             onChange={(event) => setTitle(event.target.value)}
             maxLength={TITLE_MAX}
             placeholder="예: SCHD 10년 적립 vs QQQ, 백테스트 돌려봤어요"
-            className="h-12 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium text-primary outline-none transition placeholder:text-secondary/70 focus:border-border-strong focus:bg-card focus-visible:outline-none"
+            className="h-12 rounded-xl border border-border-strong bg-card px-4 text-[16px] font-medium text-primary outline-none transition placeholder:text-secondary/70 focus:border-shape-orange focus:bg-card focus-visible:outline-none"
           />
         </label>
 
@@ -108,7 +108,7 @@ export function FreeWriteForm() {
             maxLength={CONTENT_MAX}
             rows={12}
             placeholder={"근거가 있는 이야기일수록 좋아요.\n$NVDA, $삼성전자처럼 쓰면 종목 페이지와 연결됩니다."}
-            className="min-h-[280px] rounded-xl border border-transparent bg-card-subtle px-4 py-3 text-[16px] leading-7 text-primary outline-none transition placeholder:text-secondary/70 focus:border-border-strong focus:bg-card focus-visible:outline-none"
+            className="min-h-[280px] rounded-xl border border-border-strong bg-card px-4 py-3 text-[16px] leading-7 text-primary outline-none transition placeholder:text-secondary/70 focus:border-shape-orange focus:bg-card focus-visible:outline-none"
           />
         </label>
 

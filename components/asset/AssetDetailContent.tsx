@@ -524,7 +524,7 @@ function AssetChartSvg({
             width={212}
             height={174}
           >
-            <div className="rounded-lg border border-border bg-card p-3 text-xs text-primary shadow-medium">
+            <div className="rounded-lg border border-border-strong bg-card p-3 text-xs text-primary shadow-medium">
               <p className="font-semibold">{formatDateLabel(hovered.date)}</p>
               <div className="mt-2 grid gap-1.5 text-secondary">
                 {mode === "candle" ? (
@@ -564,7 +564,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 function MetaCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[20px] border border-border p-5">
+    <section className="min-w-0 rounded-none border border-border-strong p-5">
       <h3 className="mb-2 text-[11px] font-medium uppercase tracking-[0.2em] text-secondary">{title}</h3>
       <div className="divide-y divide-border">{children}</div>
     </section>
@@ -773,7 +773,7 @@ function AssetInfoPanel({
 
   return (
     <div className="grid grid-cols-1 gap-5">
-      <section className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+      <section className="surface min-w-0 rounded-none border border-border-strong p-5 shadow-medium sm:p-7">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 className="text-[22px] font-medium tracking-[-0.02em] text-primary">{displayName}</h2>
           <span className="text-[14px] tabular-nums text-secondary">{symbol}</span>
@@ -826,7 +826,7 @@ function AssetInfoPanel({
       </section>
 
       {isFund ? (
-        <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong p-5 sm:p-7">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h2 className="text-[18px] font-medium text-primary">보유 비중 Top 10</h2>
             <span className="text-[12px] text-secondary">출처: Yahoo Finance · 운용사 공시 기준이라 한두 달 늦을 수 있습니다</span>
@@ -839,7 +839,7 @@ function AssetInfoPanel({
                   const row = (
                     <>
                       <span className="flex min-w-0 items-center gap-3">
-                        <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: SLICE_COLORS[index % SLICE_COLORS.length] }} />
+                        <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-none" style={{ backgroundColor: SLICE_COLORS[index % SLICE_COLORS.length] }} />
                         <span className="min-w-0 truncate text-[14px] text-primary">{h.name}</span>
                         {h.symbol ? <span className="hidden shrink-0 text-[12px] tabular-nums text-secondary sm:inline">{h.symbol}</span> : null}
                       </span>
@@ -873,7 +873,7 @@ function AssetInfoPanel({
                 {sectors.map((s) => (
                   <li key={s.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-[13px]">
                     <span className="truncate text-secondary">{SECTOR_LABELS[s.key] ?? s.key}</span>
-                    <span className="h-1.5 overflow-hidden rounded-full bg-border-strong">
+                    <span className="h-1.5 overflow-hidden rounded-full bg-border">
                       <span className="block h-full rounded-full bg-primary" style={{ width: `${(s.percent / maxSector) * 100}%` }} />
                     </span>
                     <span className="text-right tabular-nums text-primary">{s.percent.toFixed(1)}%</span>
@@ -888,7 +888,7 @@ function AssetInfoPanel({
       {metricItems.length > 0 ? (
         <section className="min-w-0">
           <h2 className="mb-4 text-[18px] font-medium text-primary">주요 지표</h2>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-border bg-border lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong lg:grid-cols-4">
             {metricItems.map(([label, value]) => (
               <div key={label} className="min-w-0 bg-page px-5 py-4">
                 <dt className="truncate text-[12px] text-secondary">{label}</dt>
@@ -926,7 +926,7 @@ function SimulationPanel({ symbol, displayName }: { symbol: string; displayName:
       </h2>
       <p className="mt-3 text-[14px] leading-7 text-secondary">두 가지 방법으로 계산해 볼 수 있습니다. 과거 수익률이 미래를 보장하지는 않습니다.</p>
 
-      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong md:grid-cols-2">
         {options.map((o) => (
           <Link key={o.no} href={o.href} className="group relative flex min-h-[170px] flex-col justify-between bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[210px] sm:p-7">
             <span className="flex items-center justify-between">
@@ -1089,7 +1089,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
                 ) : null}
                 {realtimeQuote ? (
                   <span className="inline-flex items-center gap-1 text-secondary">
-                    <span className={`h-2 w-2 rounded-full ${realtimeQuote.marketState === "REGULAR" ? "animate-pulse bg-green-500" : "bg-secondary"}`} />
+                    <span className={`h-2 w-2 rounded-[999px] ${realtimeQuote.marketState === "REGULAR" ? "animate-pulse bg-green-500" : "bg-secondary"}`} />
                     {realtimeQuote.marketState === "REGULAR" ? "거래 중" : "장 마감"}
                     {quoteUpdatedAt ? ` · ${formatClock(quoteUpdatedAt)} 기준` : ""}
                   </span>
@@ -1110,7 +1110,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
             ) : null}
             <WatchlistButton
               symbol={symbol}
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35"
             />
             <AddToPortfolioButton
               symbol={symbol}
@@ -1253,13 +1253,13 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
         <div className="mx-auto flex max-w-5xl gap-2">
           <WatchlistButton
             symbol={symbol}
-            className="inline-flex h-[52px] flex-1 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle"
+            className="inline-flex h-[52px] flex-1 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle"
           />
           <AddToPortfolioButton
             symbol={symbol}
             currentPrice={asset?.latestPrice}
             currency={asset?.currency}
-            className="inline-flex h-[52px] flex-1 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle"
+            className="inline-flex h-[52px] flex-1 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle"
           />
           <Button
             size="lg"

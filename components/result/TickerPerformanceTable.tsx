@@ -27,7 +27,7 @@ export function TickerPerformanceTable({ rows }: TickerPerformanceTableProps) {
   }
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border-strong bg-card p-4 shadow-subtle sm:p-5">
       <div>
         <h2 className="text-[22px] font-semibold text-primary">
           종목별 최종 성과

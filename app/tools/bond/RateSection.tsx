@@ -94,7 +94,7 @@ export function TltSection() {
   const H = 220;
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <Eyebrow>Rates and bond prices · TLT 2020–2023</Eyebrow>
       <h2 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-primary sm:text-[26px]">&ldquo;안전한&rdquo; 국채가 절반 가까이 빠진 3년</h2>
       <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">
@@ -169,7 +169,7 @@ export function TltSection() {
 
           {r.link ? (
             <div className="mt-6 grid gap-5 lg:grid-cols-2">
-              <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+              <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                 <Row label={`가상의 ${HYPO_YEARS}년 만기 국채 — 수정 듀레이션`} sub={`${r.link.d0} 금리 ${pct(r.link.y0)}로 발행된 액면가 채권이라고 가정`} value={r.link.modified.toFixed(1)} />
                 <Row label="듀레이션 근사" sub="−수정 듀레이션 × 금리 변화" value={signedPct(r.link.durationPct, 1)} />
                 <Row label="볼록성 포함 근사" value={signedPct(r.link.convexityPct, 1)} />
@@ -198,7 +198,7 @@ export function TltSection() {
               { slug: "114260-ks", name: "KODEX 국고채3년" },
               { slug: "148070-ks", name: "KOSEF 국고채10년" },
             ].map((t) => (
-              <Link key={t.slug} href={`/stocks/${t.slug}`} className="rounded-full border border-border px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
+              <Link key={t.slug} href={`/stocks/${t.slug}`} className="rounded-full border border-border-strong px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
                 {t.name} ↗
               </Link>
             ))}
@@ -240,7 +240,7 @@ export function YieldCurveSection() {
   }, [data]);
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+    <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
       <Eyebrow>US Treasury yield curve</Eyebrow>
       <h2 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-primary sm:text-[26px]">지금 미국 국채 금리는 만기별로 얼마인가</h2>
       <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">

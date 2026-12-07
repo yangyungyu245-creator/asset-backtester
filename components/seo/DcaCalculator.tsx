@@ -76,7 +76,7 @@ export function DcaCalculator({ name, monthly, periods, defaultYears, basis, krw
                 setCustom(v);
                 if (Number(v) > 0) setAmount(Number(v) * 10_000);
               }}
-              className="w-32 rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-primary placeholder:text-secondary focus:border-brand focus:outline-none"
+              className="w-32 rounded-lg border border-border-strong bg-card px-3 py-1.5 text-sm text-primary placeholder:text-secondary focus:border-brand focus:outline-none"
             />
           </div>
         </div>

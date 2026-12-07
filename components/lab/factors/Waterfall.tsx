@@ -34,8 +34,8 @@ export function Waterfall({ items, totalLabel, total, unit }: { items: Waterfall
           {sub ? <p className="truncate text-[10px] uppercase tracking-[0.08em] text-secondary">{sub}</p> : null}
         </div>
         <div className="relative h-6 min-w-0">
-          <span className="absolute inset-y-0 w-px bg-border-strong" style={{ left: `${zero}%` }} aria-hidden />
-          <span className={`absolute top-1 h-4 rounded-[3px] ${bar}`} style={{ left: `${Math.min(left, 100 - width)}%`, width: `${width}%` }} />
+          <span className="absolute inset-y-0 w-px bg-border" style={{ left: `${zero}%` }} aria-hidden />
+          <span className={`absolute top-1 h-4 rounded-none ${bar}`} style={{ left: `${Math.min(left, 100 - width)}%`, width: `${width}%` }} />
         </div>
         <p className={`text-right text-[13px] tabular-nums ${isTotal ? "font-semibold text-primary" : `font-medium ${toneClass(value)}`}`}>{signedPct(value, 1, unit)}</p>
       </div>

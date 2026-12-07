@@ -100,7 +100,7 @@ export function OverlapTool() {
 
   if (error) {
     return (
-      <div className="rounded-[24px] border border-border bg-card p-8 text-center">
+      <div className="rounded-none border border-border-strong bg-card p-8 text-center">
         <p className="text-[18px] font-medium text-primary">보유 종목 데이터를 불러오지 못했어요</p>
         <p className="mt-2 text-[14px] text-secondary">잠시 뒤 새로 고침해 주세요.</p>
       </div>
@@ -109,8 +109,8 @@ export function OverlapTool() {
   if (!data) {
     return (
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]" aria-busy="true">
-        <div className="h-[320px] animate-pulse rounded-[24px] bg-card-subtle" />
-        <div className="h-[320px] animate-pulse rounded-[24px] bg-card-subtle" />
+        <div className="h-[320px] animate-pulse rounded-none bg-card-subtle" />
+        <div className="h-[320px] animate-pulse rounded-none bg-card-subtle" />
       </div>
     );
   }
@@ -123,7 +123,7 @@ export function OverlapTool() {
     <div className="grid min-w-0 gap-6">
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* 입력 */}
-        <div className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <div className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-[13px] font-medium text-secondary">포트폴리오 구성 (최대 {MAX_ROWS}개)</p>
             <button type="button" onClick={equalize} className="text-[12px] text-secondary underline underline-offset-2 hover:text-primary">
@@ -136,8 +136,8 @@ export function OverlapTool() {
               const e = row.kind === "etf" ? data.etfs[row.ticker] : undefined;
               return (
                 <li key={row.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)_104px_36px] items-center gap-2">
-                  <span className="flex h-12 min-w-0 items-center gap-2 rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong focus-within:bg-card">
-                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: FUND_COLORS[idx % FUND_COLORS.length] }} />
+                  <span className="flex h-12 min-w-0 items-center gap-2 rounded-xl border border-border-strong bg-card px-3 transition focus-within:border-shape-orange focus-within:bg-card">
+                    <span className="h-2 w-2 shrink-0 rounded-[999px]" style={{ background: FUND_COLORS[idx % FUND_COLORS.length] }} />
                     {row.kind === "etf" ? (
                       <select
                         aria-label={`${idx + 1}번째 ETF`}
@@ -168,7 +168,7 @@ export function OverlapTool() {
                     )}
                     {e?.partial ? <span className="hidden shrink-0 rounded-full border border-brand/50 px-2 py-0.5 text-[10px] text-brand sm:inline">부분</span> : null}
                   </span>
-                  <span className="flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong focus-within:bg-card">
+                  <span className="flex h-12 items-center rounded-xl border border-border-strong bg-card px-3 transition focus-within:border-shape-orange focus-within:bg-card">
                     <input
                       type="number"
                       inputMode="decimal"
@@ -190,7 +190,7 @@ export function OverlapTool() {
                     onClick={() => remove(row.id)}
                     disabled={rows.length <= 1}
                     aria-label={`${row.ticker} 빼기`}
-                    className="h-9 w-9 rounded-full text-[18px] leading-none text-secondary transition hover:bg-card-subtle hover:text-primary disabled:opacity-30"
+                    className="h-9 w-9 rounded-[999px] text-[18px] leading-none text-secondary transition hover:bg-card-subtle hover:text-primary disabled:opacity-30"
                   >
                     ×
                   </button>
@@ -227,7 +227,7 @@ export function OverlapTool() {
                   placeholder="개별 주식 티커 (예: NVDA)"
                   aria-label="개별 주식 티커"
                   maxLength={12}
-                  className="h-11 min-w-0 flex-1 rounded-full border border-transparent bg-card-subtle px-4 text-[14px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card"
+                  className="h-11 min-w-0 flex-1 rounded-full border border-border-strong bg-card px-4 text-[14px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card"
                 />
                 <button type="submit" className="h-11 shrink-0 rounded-full border border-border-strong px-4 text-[14px] font-medium text-primary transition hover:bg-card-subtle">
                   주식 추가
@@ -260,7 +260,7 @@ export function OverlapTool() {
 
         {/* 요약 */}
         <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-          <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+          <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">한 종목 최대 노출</p>
             {top ? (
               <>
@@ -283,7 +283,7 @@ export function OverlapTool() {
               <p className="mt-3 text-[15px] text-secondary">비중을 입력하면 결과가 나옵니다.</p>
             )}
 
-            <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+            <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
               <div className="flex items-center justify-between gap-3 bg-card px-4 py-3">
                 <dt className="text-secondary">상위 10개 종목 합계</dt>
                 <dd className="font-medium tabular-nums text-primary">
@@ -349,7 +349,7 @@ export function OverlapTool() {
         </>
       ) : null}
 
-      <details className="rounded-2xl border border-border bg-card p-5 text-[13px]">
+      <details className="rounded-2xl border border-border-strong bg-card p-5 text-[13px]">
         <summary className="cursor-pointer font-medium text-primary">종목으로 풀 수 없어 뺀 ETF {options.excluded.length}개</summary>
         <p className="mt-3 leading-6 text-secondary">
           아래 상품은 주식을 그대로 들고 있지 않거나(스와프·선물·옵션), 주식이 아닌 자산을 담고 있어 “어느 종목이 몇 %”로 말할 수 없습니다.

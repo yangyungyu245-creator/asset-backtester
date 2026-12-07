@@ -92,7 +92,7 @@ export function WeightSlider({
           return (
             <div
               key={item.ticker}
-              className="grid min-w-0 gap-3 overflow-hidden rounded-2xl border border-border p-4 md:grid-cols-[11rem_minmax(0,1fr)_8rem] md:items-center"
+              className="grid min-w-0 gap-3 overflow-hidden rounded-2xl border border-border-strong p-4 md:grid-cols-[11rem_minmax(0,1fr)_8rem] md:items-center"
             >
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-medium text-primary">
@@ -113,7 +113,7 @@ export function WeightSlider({
                     onChange={(event) => onChange(item.ticker, Number(event.target.value))}
                     className="range-premium w-full min-w-0"
                   />
-                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong">
+                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-border-strong bg-card px-3 transition focus-within:border-shape-orange">
                     <input
                       type="number"
                       min={0}
@@ -132,7 +132,7 @@ export function WeightSlider({
                 </>
               ) : (
                 <div className="md:col-span-2 grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_7rem] sm:items-center">
-                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-3 transition focus-within:border-border-strong">
+                  <label className="flex h-11 min-w-0 items-center rounded-xl border border-border-strong bg-card px-3 transition focus-within:border-shape-orange">
                     <input
                       type="number"
                       min={0}

@@ -27,7 +27,7 @@ export function AnalyzingScreen({ slow = false }: { slow?: boolean }) {
         <h1 className="mt-4 text-[30px] font-medium tracking-[-0.035em] text-primary sm:text-[38px]">
           과거 데이터로 돌려보는 중
         </h1>
-        <div className="mx-auto mt-8 h-[3px] w-full max-w-xs overflow-hidden rounded-full bg-border-strong">
+        <div className="mx-auto mt-8 h-[3px] w-full max-w-xs overflow-hidden rounded-full bg-border">
           <div
             className="h-full rounded-full bg-primary"
             style={{ animation: `fl-progress ${ANALYZING_MS}ms cubic-bezier(0.3, 0.6, 0.2, 1) forwards` }}

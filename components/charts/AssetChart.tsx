@@ -237,7 +237,7 @@ function PulseDot({ chartRef, seriesRef, containerRef, price, time }: PulseDotPr
     >
       <span className="relative flex h-3 w-3">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B35] opacity-75" />
-        <span className="relative inline-flex h-3 w-3 rounded-full bg-[#FF6B35]" />
+        <span className="relative inline-flex h-3 w-3 rounded-[999px] bg-[#FF6B35]" />
       </span>
     </div>
   );
@@ -549,7 +549,7 @@ export default function AssetChart({
 
       <div className="relative mt-3">
         {hoverData ? (
-          <div className="pointer-events-none absolute left-2 top-2 z-20 w-[230px] rounded-lg border border-border bg-card/95 px-3 py-2 text-xs shadow-medium backdrop-blur-sm">
+          <div className="pointer-events-none absolute left-2 top-2 z-20 w-[230px] rounded-lg border border-border-strong bg-card/95 px-3 py-2 text-xs shadow-medium backdrop-blur-sm">
             <div className="mb-1.5 font-semibold text-secondary">{hoverData.date}</div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1">
               <TooltipRow label="시가" value={formatTooltipNumber(hoverData.open, priceLabel)} />

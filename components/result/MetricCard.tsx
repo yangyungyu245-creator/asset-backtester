@@ -24,7 +24,7 @@ export function MetricCard({
 
   return (
     <article
-      className={`animate-[fadeIn_320ms_ease-out_both] rounded-[20px] border border-border p-5 transition duration-200 ${
+      className={`animate-[fadeIn_320ms_ease-out_both] rounded-none border border-border-strong p-5 transition duration-200 ${
         featured ? "surface col-span-2 shadow-medium lg:col-span-2" : "bg-card"
       }`}
       style={{ animationDelay: `${index * 50}ms` }}

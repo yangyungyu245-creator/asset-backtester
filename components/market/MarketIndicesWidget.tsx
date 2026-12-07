@@ -200,7 +200,7 @@ export function MarketIndicesWidget() {
     isServerStale || (updatedAt ? Date.now() - updatedAt.getTime() > STALE_AFTER : false);
 
   return (
-    <section className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
+    <section className="min-w-0 rounded-2xl border border-border-strong bg-card p-4 shadow-subtle sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-[22px] font-semibold leading-tight text-primary">
@@ -229,7 +229,7 @@ export function MarketIndicesWidget() {
           <button
             type="button"
             onClick={() => reload()}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-primary transition hover:bg-card focus:outline-none focus:ring-2 focus:ring-brand/35"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-border-strong px-3 text-sm font-bold text-primary transition hover:bg-card focus:outline-none focus:ring-2 focus:ring-brand/35"
           >
             다시 시도
           </button>

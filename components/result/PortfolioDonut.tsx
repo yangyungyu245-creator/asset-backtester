@@ -8,16 +8,16 @@ type PortfolioDonutProps = {
 };
 
 const COLORS = [
-  "#2563eb",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
-  "#84cc16",
-  "#f97316",
-  "#14b8a6",
-  "#ec4899",
+  "#FF6B35",
+  "#1FA971",
+  "#FFC531",
+  "#7C5CFF",
+  "#8A8475",
+  "#F2A65A",
+  "#7FCFA9",
+  "#A994FF",
+  "#B8862B",
+  "#4F7A6A",
 ];
 
 export function PortfolioDonut({ tickers }: PortfolioDonutProps) {
@@ -76,7 +76,7 @@ export function PortfolioDonut({ tickers }: PortfolioDonutProps) {
             >
               <span className="flex min-w-0 items-center gap-2 text-neutral-700 dark:text-neutral-300">
                 <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  className="h-2.5 w-2.5 shrink-0 rounded-[999px]"
                   style={{ backgroundColor: COLORS[index % COLORS.length] }}
                 />
                 <span className="truncate">{ticker.ticker}</span>

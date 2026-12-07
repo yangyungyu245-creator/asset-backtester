@@ -72,7 +72,7 @@ export function FeedbackWriteForm() {
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value as BoardCategory)}
-              className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+              className="h-11 rounded-md border border-border-strong bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
             >
               {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -88,7 +88,7 @@ export function FeedbackWriteForm() {
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
-              className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+              className="h-11 rounded-md border border-border-strong bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
             />
           </label>
 
@@ -98,14 +98,14 @@ export function FeedbackWriteForm() {
               value={content}
               onChange={(event) => setContent(event.target.value)}
               rows={10}
-              className="min-h-[220px] rounded-md border border-border bg-card px-3 py-3 text-base leading-7 outline-none focus:ring-2 focus:ring-brand/30"
+              className="min-h-[220px] rounded-md border border-border-strong bg-card px-3 py-3 text-base leading-7 outline-none focus:ring-2 focus:ring-brand/30"
             />
           </label>
 
           <fieldset className="grid gap-3">
             <legend className="text-sm font-bold text-primary">공개 범위</legend>
             <div className="flex flex-wrap gap-3">
-              <label className="flex items-center gap-2 rounded-xl border border-border bg-card-subtle px-4 py-3 text-sm font-semibold text-primary">
+              <label className="flex items-center gap-2 rounded-xl border border-border-strong bg-card-subtle px-4 py-3 text-sm font-semibold text-primary">
                 <input
                   type="radio"
                   name="visibility"
@@ -115,7 +115,7 @@ export function FeedbackWriteForm() {
                 />
                 전체 공개
               </label>
-              <label className="flex items-center gap-2 rounded-xl border border-border bg-card-subtle px-4 py-3 text-sm font-semibold text-primary">
+              <label className="flex items-center gap-2 rounded-xl border border-border-strong bg-card-subtle px-4 py-3 text-sm font-semibold text-primary">
                 <input
                   type="radio"
                   name="visibility"

@@ -41,7 +41,7 @@ function renderTooltip({
   const profit = point.value - point.contributions;
 
   return (
-    <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-medium">
+    <div className="rounded-lg border border-border-strong bg-card px-3 py-2 text-xs shadow-medium">
       <p className="font-bold text-primary">{String(label ?? point.date)}</p>
       <div className="mt-2 grid gap-1 text-secondary">
         <p>평가금액 {formatKRW(point.value)}</p>

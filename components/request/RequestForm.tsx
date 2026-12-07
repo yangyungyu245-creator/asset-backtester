@@ -13,7 +13,7 @@ const categoryOptions = [
 ];
 
 const fieldClassName =
-  "w-full rounded-md border border-border bg-card px-3 text-sm text-primary outline-none transition placeholder:text-secondary focus:ring-2 focus:ring-brand/30";
+  "w-full rounded-md border border-border-strong bg-card px-3 text-sm text-primary outline-none transition placeholder:text-secondary focus:ring-2 focus:ring-brand/30";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 

@@ -48,7 +48,7 @@ function Field({ label, value, onChange, suffix, step = 1, min = 0, max, hint }:
   return (
     <label className="grid min-w-0 gap-2">
       <span className="text-[13px] font-medium text-secondary">{label}</span>
-      <span className="flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+      <span className="flex h-12 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
         <input
           type="number"
           inputMode="decimal"
@@ -186,7 +186,7 @@ export function RetireLab() {
   return (
     <div className="grid min-w-0 gap-6">
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+        <div className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
           <Field label="은퇴할 때 가진 돈" value={i.assets} onChange={set("assets")} suffix="만원" step={1000} hint={won(i.assets)} />
           <Field
             label="첫해에 꺼내 쓸 돈 (연)"
@@ -229,7 +229,7 @@ export function RetireLab() {
         </div>
 
         <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-          <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+          <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{years}년 동안 돈이 바닥나지 않을 확률</p>
             {failedLoad ? (
               <>
@@ -255,7 +255,7 @@ export function RetireLab() {
                   가상 경로 {result.paths.toLocaleString("ko-KR")}개 중 {Math.round(result.successRate * result.paths).toLocaleString("ko-KR")}개가 {years}년을 버텼습니다. 경로 수에서 오는
                   오차는 약 ±{(margin * 100).toFixed(1)}%p입니다.
                 </p>
-                <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+                <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                   <div className="flex items-center justify-between gap-3 bg-card px-4 py-3">
                     <dt className="text-secondary">인출률</dt>
                     <dd className="font-medium tabular-nums text-primary">{share(rate, 2)}</dd>
@@ -295,7 +295,7 @@ export function RetireLab() {
 
       {result && byRate && bad && good ? (
         <>
-          <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Fan chart · {result.paths.toLocaleString("ko-KR")} paths</p>
             <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-primary sm:text-[26px]">자산은 어디서 어디까지 퍼지나</h2>
             <p className="mt-2 text-[14px] leading-7 text-secondary">
@@ -338,7 +338,7 @@ export function RetireLab() {
           </section>
 
           <div className="grid min-w-0 gap-6 lg:grid-cols-2">
-            <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Withdrawal rate</p>
               <h2 className="mt-3 text-[20px] font-medium tracking-[-0.03em] text-primary sm:text-[22px]">덜 꺼내 쓰면 얼마나 달라지나</h2>
               <p className="mt-2 text-[13px] leading-6 text-secondary">인출률은 첫해에 자산의 몇 %를 꺼내느냐입니다. 같은 가상 경로 {result.paths.toLocaleString("ko-KR")}개에 인출률만 바꿔 넣었습니다.</p>
@@ -357,7 +357,7 @@ export function RetireLab() {
                       <td className="py-2.5 text-right tabular-nums text-secondary">{won((i.assets * r.rate) / 12)}</td>
                       <td className="py-2.5 text-right">
                         <span className="inline-flex items-center gap-2">
-                          <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-border-strong sm:block" aria-hidden>
+                          <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-border sm:block" aria-hidden>
                             <span className="block h-full rounded-full bg-primary" style={{ width: `${r.successRate * 100}%` }} />
                           </span>
                           <span className="font-semibold tabular-nums text-primary">{share(r.successRate)}</span>
@@ -369,7 +369,7 @@ export function RetireLab() {
               </table>
             </section>
 
-            <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">When it ran out</p>
               <h2 className="mt-3 text-[20px] font-medium tracking-[-0.03em] text-primary sm:text-[22px]">실패한 경로는 몇 년 차에 바닥났나</h2>
               {failTotal === 0 ? (
@@ -397,7 +397,7 @@ export function RetireLab() {
             </section>
           </div>
 
-          <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Sequence-of-returns risk</p>
             <h2 className="mt-3 text-[22px] font-medium tracking-[-0.03em] text-primary sm:text-[26px]">평균이 같아도, 나쁜 해가 먼저 오면 다르다</h2>
             <p className="mt-2 text-[14px] leading-7 text-secondary">

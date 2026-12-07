@@ -88,7 +88,7 @@ export default function StocksIndex() {
         </div>
       </Section>
 
-      <Link href="/strategies" className="flex items-center justify-between rounded-2xl border border-border bg-card p-5 transition hover:border-border-strong sm:p-6">
+      <Link href="/strategies" className="flex items-center justify-between rounded-2xl border border-border-strong bg-card p-5 transition hover:border-border-strong sm:p-6">
         <span>
           <span className="block text-lg font-semibold text-primary">유명한 투자 전략, 같은 자로 재 보기</span>
           <span className="mt-1 block text-sm text-secondary">S&amp;P500, 60/40, 올웨더, QQQ+SCHD… 10년 연평균과 최대낙폭 비교</span>

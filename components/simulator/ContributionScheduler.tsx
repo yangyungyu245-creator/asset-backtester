@@ -102,7 +102,7 @@ export function ContributionScheduler({
                 onChange={(event) =>
                   onUpdate(period.id, { startYearMonth: event.target.value })
                 }
-                className="mt-2 h-11 w-full min-w-0 rounded-md border border-border bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
+                className="mt-2 h-11 w-full min-w-0 rounded-md border border-border-strong bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
               />
             </label>
             <label className="block min-w-0 text-sm font-bold text-primary">
@@ -113,7 +113,7 @@ export function ContributionScheduler({
                 onChange={(event) =>
                   onUpdate(period.id, { endYearMonth: event.target.value })
                 }
-                className="mt-2 h-11 w-full min-w-0 rounded-md border border-border bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
+                className="mt-2 h-11 w-full min-w-0 rounded-md border border-border-strong bg-card px-3 text-sm text-primary outline-none focus:ring-2 focus:ring-brand/30"
               />
             </label>
             <NumberInput
@@ -130,7 +130,7 @@ export function ContributionScheduler({
               type="button"
               onClick={() => onRemove(period.id)}
               disabled={periods.length < 2}
-              className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-border px-3 text-sm font-bold text-secondary transition hover:bg-card disabled:cursor-not-allowed disabled:opacity-40 md:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-border-strong px-3 text-sm font-bold text-secondary transition hover:bg-card disabled:cursor-not-allowed disabled:opacity-40 md:w-auto"
             >
               삭제
             </button>

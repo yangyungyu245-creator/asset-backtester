@@ -43,7 +43,7 @@ export function DeleteMyData() {
   }
 
   return (
-    <section className="rounded-[20px] border border-border p-5 sm:p-6">
+    <section className="rounded-none border border-border-strong p-5 sm:p-6">
       <h2 className="text-[16px] font-medium text-primary">내 데이터 삭제</h2>
       <p className="mt-2 text-[13px] leading-6 text-secondary">
         포트폴리오, 관심종목, 저장한 시뮬레이션, 내가 쓴 글·댓글·좋아요를 모두 지우고 로그아웃합니다. 되돌릴 수 없습니다. 로그인 계정 기록(이메일)까지
@@ -56,7 +56,7 @@ export function DeleteMyData() {
             <input
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              className="mt-2 h-11 w-full rounded-xl border border-transparent bg-card-subtle px-4 text-[15px] text-primary outline-none focus:border-border-strong focus-visible:outline-none"
+              className="mt-2 h-11 w-full rounded-xl border border-border-strong bg-card px-4 text-[15px] text-primary outline-none focus:border-shape-orange focus-visible:outline-none"
             />
           </label>
           {message ? <p className="text-[13px] text-up">{message}</p> : null}

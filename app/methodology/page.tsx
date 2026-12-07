@@ -42,7 +42,7 @@ function List({ items }: { items: ReactNode[] }) {
     <ul className="grid min-w-0 gap-2">
       {items.map((x, i) => (
         <li key={i} className="flex min-w-0 gap-2.5">
-          <span aria-hidden className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-secondary" />
+          <span aria-hidden className="mt-[11px] h-1 w-1 shrink-0 rounded-[999px] bg-secondary" />
           <span className="min-w-0">{x}</span>
         </li>
       ))}
@@ -74,7 +74,7 @@ export default function MethodologyPage() {
         </header>
         <nav aria-label="목차" className="mt-8 flex flex-wrap gap-1.5">
           {TOC.map((x, i) => (
-            <a key={x.id} href={`#${x.id}`} className="rounded-full border border-border px-3 py-1.5 text-[12px] text-secondary transition hover:text-primary">
+            <a key={x.id} href={`#${x.id}`} className="rounded-full border border-border-strong px-3 py-1.5 text-[12px] text-secondary transition hover:text-primary">
               <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> {x.t}
             </a>
           ))}

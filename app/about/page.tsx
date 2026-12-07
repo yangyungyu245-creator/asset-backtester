@@ -56,7 +56,7 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <section aria-label="숫자로 보는 파이어족" className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-4">
+      <section aria-label="숫자로 보는 파이어족" className="grid grid-cols-2 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong md:grid-cols-4">
         {[
           [tickers.toLocaleString("ko-KR"), "분석 가능한 종목"],
           [tenYear.toLocaleString("ko-KR"), "10년 이상 데이터"],
@@ -87,7 +87,7 @@ export default function AboutPage() {
       <section aria-label="할 수 있는 것">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">What you can do</p>
         <h2 className="mt-3 text-[28px] font-medium tracking-[-0.03em] text-primary sm:text-[36px]">파이어족에서 할 수 있는 것</h2>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
             <Link key={f.href} href={f.href} className="group relative flex min-h-[220px] flex-col bg-page p-7 transition duration-300 hover:bg-card">
               <span className="flex h-6 items-center text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{String(i + 1).padStart(2, "0")}</span>
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Data</p>
           <h2 className="mt-3 text-[28px] font-medium tracking-[-0.03em] text-primary sm:text-[36px]">숫자는 어디서 오나요</h2>
         </div>
-        <dl className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border text-[14px]">
+        <dl className="grid gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong text-[14px]">
           {[
             ["출처", "Yahoo Finance 수정주가 (배당·분할 반영)"],
             ["갱신", `매주 월요일 03:00 (KST) 자동 · 현재 기준일 ${koDate(dataEnd)}`],
@@ -125,7 +125,7 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      <section className="grid gap-8 rounded-[28px] border border-border bg-card p-8 sm:p-12 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <section className="grid gap-8 rounded-none border border-border-strong bg-card p-8 sm:p-12 md:grid-cols-[1.4fr_1fr] md:items-end">
         <div>
           <h2 className="text-[28px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[40px]">
             내 계획, <span className="text-ember">과거</span>에 먼저

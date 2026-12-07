@@ -298,7 +298,7 @@ export function ResultActions() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-subtle">
+    <div className="rounded-2xl border border-border-strong bg-card p-4 shadow-subtle">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
         <Button
           type="button"

@@ -72,7 +72,7 @@ export function LoginContent() {
           백테스트는 로그인 없이도 쓸 수 있습니다. 로그인하면 결과와 보유 종목이 계정에 저장되어 어느 기기에서든 이어집니다.
         </p>
 
-        <div className="rise mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2" style={{ ["--delay" as string]: "0.24s" }}>
+        <div className="rise mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong sm:grid-cols-2" style={{ ["--delay" as string]: "0.24s" }}>
           {BENEFITS.map((b) => (
             <div key={b.no} className="bg-page p-5 sm:p-6">
               <span className="text-[12px] font-medium tabular-nums tracking-[0.2em] text-secondary">{b.no}</span>
@@ -84,7 +84,7 @@ export function LoginContent() {
       </div>
 
       <div className="rise min-w-0" style={{ ["--delay" as string]: "0.2s" }}>
-        <div className="surface rounded-[24px] border border-border p-6 shadow-medium sm:p-8">
+        <div className="surface rounded-none border border-border-strong p-6 shadow-medium sm:p-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">시작하기</p>
           <p className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-primary">구글 계정으로 3초 만에</p>
           <p className="mt-2 text-[13px] leading-6 text-secondary">별도 가입 절차나 비밀번호가 없습니다.</p>

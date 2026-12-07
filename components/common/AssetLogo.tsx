@@ -46,15 +46,14 @@ function getLogoUrl(symbol: string): string | null {
   return null;
 }
 
+// 지오메트릭 판: 도형 팔레트의 단색 면(빨강·파랑은 오름·내림 전용이라 쓰지 않는다)
 const BADGE_COLORS = [
-  ["#3B82F6", "#2563EB"],
-  ["#10B981", "#059669"],
-  ["#8B5CF6", "#7C3AED"],
-  ["#F97316", "#EA580C"],
-  ["#EC4899", "#DB2777"],
-  ["#14B8A6", "#0D9488"],
-  ["#6366F1", "#4F46E5"],
-  ["#EF4444", "#DC2626"],
+  ["#FF6B35", "#FF6B35"],
+  ["#1FA971", "#1FA971"],
+  ["#FFC531", "#FFC531"],
+  ["#A994FF", "#A994FF"],
+  ["#F2A65A", "#F2A65A"],
+  ["#7FCFA9", "#7FCFA9"],
 ] as const;
 
 function getHashColor(symbol: string) {
@@ -116,7 +115,7 @@ export function AssetLogo({
         alt={name || symbol}
         width={pixelSize}
         height={pixelSize}
-        className={`shrink-0 rounded-full bg-white object-cover p-0.5 shadow-subtle ring-1 ring-border ${className}`}
+        className={`shrink-0 border border-border-strong bg-white object-cover p-0.5 ${className}`}
         style={{ width: pixelSize, height: pixelSize, minWidth: pixelSize }}
         loading="lazy"
         referrerPolicy="no-referrer"
@@ -135,14 +134,13 @@ export function AssetLogo({
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full font-semibold tracking-tight ${className}`}
+      className={`flex shrink-0 items-center justify-center border border-border-strong font-bold tracking-tight ${className}`}
       style={{
         width: pixelSize,
         height: pixelSize,
         minWidth: pixelSize,
-        background: `linear-gradient(135deg, ${color1}2E, ${color2}1A)`,
-        boxShadow: `inset 0 0 0 1px ${color1}40`,
-        color: color1,
+        background: color1,
+        color: "#141412",
         fontSize,
       }}
       aria-label={name || symbol}

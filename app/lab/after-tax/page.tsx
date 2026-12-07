@@ -74,12 +74,12 @@ export default function AfterTaxPage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <p className="font-semibold text-primary">계산식과 가정을 전부 공개합니다</p>
           <p className="mt-1 text-sm text-secondary">데이터 출처, 수익률·낙폭 계산식, 세금 근사 방법과 알려진 한계를 한 문서에 적었습니다.</p>

@@ -25,7 +25,7 @@ export function Field({
   return (
     <label className="grid min-w-0 content-start gap-2">
       <span className="text-[13px] font-medium text-secondary">{label}</span>
-      <span className="flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+      <span className="flex h-12 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
         <input
           type="number"
           inputMode="decimal"

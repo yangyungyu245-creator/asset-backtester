@@ -51,7 +51,7 @@ export default function RetirePage() {
 
       <RetireLab />
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-3 text-lg font-semibold text-primary">파이어족 계산기와 무엇이 다른가</h2>
         <p className="text-[14px] leading-7 text-secondary">
           파이어족 계산기는 수익률이 매년 똑같다고 가정합니다. 연 7%를 넣으면 30년 내내 7%씩 불어난다고 보고, 필요한 은퇴 자산과 거기 닿는 데 걸리는 시간을
@@ -74,7 +74,7 @@ export default function RetirePage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">이 숫자의 한계 — 꼭 읽어 주세요</h2>
         <ul className="grid gap-2 text-[14px] leading-7 text-secondary">
           <li>
@@ -90,7 +90,7 @@ export default function RetirePage() {
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>

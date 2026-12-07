@@ -16,7 +16,7 @@ import type { ComparisonSeries } from "@/lib/types/comparison";
 import { useComparisonExportStore } from "@/store/useComparisonExportStore";
 import { formatCompactKRW, formatPercentValue } from "./format";
 
-const COLORS = ["#3182F6", "#06C167", "#8B5CF6"];
+const COLORS = ["#FF6B35", "#1FA971", "#7C5CFF"];
 
 type Slot = {
   id: string;
@@ -221,7 +221,7 @@ export function AssetChartComparisonPanel({
 
   return (
     <section className="grid gap-3">
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-subtle sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border-strong bg-card p-4 shadow-subtle sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-primary">내 포트폴리오와 비교</h2>
           <p className="mt-1 text-sm text-secondary">
@@ -243,7 +243,7 @@ export function AssetChartComparisonPanel({
       </div>
 
       {comparisonEnabled ? (
-        <div className="grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-subtle">
+        <div className="grid gap-3 rounded-2xl border border-border-strong bg-card p-4 shadow-subtle">
           <div className="flex flex-wrap gap-2">
             {slots.map((slot) => {
               const selectedPortfolio = portfolios.find(
@@ -253,7 +253,7 @@ export function AssetChartComparisonPanel({
               return (
                 <div
                   key={slot.id}
-                  className="flex min-w-0 flex-wrap items-center gap-2 rounded-full border border-border bg-card-subtle px-3 py-2"
+                  className="flex min-w-0 flex-wrap items-center gap-2 rounded-full border border-border-strong bg-card-subtle px-3 py-2"
                 >
                   <button
                     type="button"
@@ -262,7 +262,7 @@ export function AssetChartComparisonPanel({
                     style={{ color: slot.enabled ? slot.color : undefined }}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="h-2.5 w-2.5 rounded-[999px]"
                       style={{ backgroundColor: slot.color }}
                     />
                     {slot.label}
@@ -272,7 +272,7 @@ export function AssetChartComparisonPanel({
                     onChange={(event) =>
                       updateSlot(slot.id, { portfolioId: event.target.value })
                     }
-                    className="max-w-[180px] truncate rounded border border-border bg-card px-2 py-1 text-xs font-semibold text-primary"
+                    className="max-w-[180px] truncate rounded border border-border-strong bg-card px-2 py-1 text-xs font-semibold text-primary"
                     aria-label={`${slot.label} 비교 포트폴리오 선택`}
                   >
                     {portfolios.map((portfolio) => (
@@ -304,7 +304,7 @@ export function AssetChartComparisonPanel({
       />
 
       {visibleSeries.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle">
+        <div className="overflow-hidden rounded-2xl border border-border-strong bg-card p-4 shadow-subtle">
           <h3 className="text-sm font-bold text-primary">비교 메트릭</h3>
           <div className="mt-3 overflow-x-auto">
             <table className="min-w-[520px] w-full text-sm">

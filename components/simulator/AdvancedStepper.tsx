@@ -46,7 +46,7 @@ export function AdvancedStepper({ currentStep }: AdvancedStepperProps) {
             <li key={step.href}>
               <Link href={step.href} className="group block" aria-current={isCurrent ? "step" : undefined}>
                 {/* 트랙 위에 채움 막대. 앞으로 가면 왼쪽에서 차오르고, 뒤로 가면 오른쪽부터 빠진다 */}
-                <span className="relative block h-[3px] overflow-hidden rounded-full bg-border-strong">
+                <span className="relative block h-[3px] overflow-hidden rounded-full bg-border">
                   {fill ? (
                     <span
                       className={`absolute inset-0 origin-left rounded-full ${fill}`}

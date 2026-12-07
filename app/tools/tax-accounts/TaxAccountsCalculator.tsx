@@ -115,7 +115,7 @@ export function TaxAccountsCalculator() {
     const diff = headline - base.afterTax;
     const lock = lockOf(r.key);
     return (
-      <div key={r.key} className="surface flex min-w-0 flex-col rounded-[24px] border border-border p-5 shadow-medium">
+      <div key={r.key} className="surface flex min-w-0 flex-col rounded-none border border-border-strong p-5 shadow-medium">
         <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{ACCOUNT_SUB[r.key]}</p>
         <h3 className="mt-2 text-[18px] font-medium text-primary">{ACCOUNT_NAME[r.key]}</h3>
         <p className="mt-4 text-[12px] text-secondary">{isPension ? `세후 수령액 (${inputs.payoutYears}년 분할 + 환급금 재투자)` : "세후 금액"}</p>
@@ -124,7 +124,7 @@ export function TaxAccountsCalculator() {
           {r.key === "taxable" ? "비교 기준" : `일반 계좌보다 ${signedWon(diff)}`}
         </p>
 
-        <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+        <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
           <div className="bg-card px-4 py-3">
             <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-secondary">돈이 묶이는 기간</dt>
             <dd className="mt-1 text-[14px] font-medium text-primary">{lock.lock}</dd>
@@ -162,7 +162,7 @@ export function TaxAccountsCalculator() {
 
   return (
     <div className="grid min-w-0 gap-6">
-      <div className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7 lg:grid-cols-3">
+      <div className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7 lg:grid-cols-3">
         <Field label="한 해에 넣는 돈" value={annualMan} onChange={setAnnualMan} suffix="만원" step={50} hint="매년 초에 넣는다고 계산합니다. 세액공제 한도는 연금저축 600만원, IRP 포함 900만원" />
         <Field label="투자 기간" value={years} onChange={setYears} suffix="년" min={1} max={50} />
         <Field label="기대 수익률 (연, 배당 포함)" value={returnPct} onChange={setReturnPct} suffix="%" step={0.5} min={-10} max={20} hint="해마다 같다고 가정합니다. 실제 시장은 크게 흔들립니다." />
@@ -258,7 +258,7 @@ export function TaxAccountsCalculator() {
         ) : null}
       </section>
 
-      <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Year-end tax credit</p>
         <h2 className="mt-3 text-[24px] font-medium tracking-[-0.03em] text-primary sm:text-[28px]">올해 얼마 넣으면 얼마 돌려받나</h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">
@@ -271,13 +271,13 @@ export function TaxAccountsCalculator() {
             <Field label="ISA 만기 자금을 연금계좌로 옮긴 돈" value={isaMoveMan} onChange={setIsaMoveMan} suffix="만원" step={100} hint={`옮긴 금액의 ${rules.isa.pensionTransferExtraPct}%, 최대 ${rules.isa.pensionTransferExtraCap / 10000}만원까지 공제 대상이 늘어납니다(만기 후 60일 안에).`} />
             <Field label="돌려받고 싶은 금액" value={targetMan} onChange={setTargetMan} suffix="만원" step={10} hint="거꾸로 계산: 이만큼 받으려면 얼마를 넣어야 하는지" />
           </div>
-          <div className="surface min-w-0 rounded-[24px] border border-border p-6 shadow-medium">
+          <div className="surface min-w-0 rounded-none border border-border-strong p-6 shadow-medium">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">예상 환급액</p>
             <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary">{won(credit.credit)}</p>
             <p className="mt-2 text-[13px] tabular-nums text-secondary">
               공제 대상 {won(credit.eligible)} × {pct(credit.ratePct)}
             </p>
-            <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
               <Row label="연금저축 인정액" sub={`한도 ${rules.pension.deductLimitPensionSavings / 10000}만원`} value={won(credit.eligiblePensionSavings)} />
               <Row label="IRP 인정액" sub={`연금저축과 합쳐 ${rules.pension.deductLimitWithIrp / 10000}만원`} value={won(credit.eligibleIrp)} />
               {credit.eligibleIsaExtra > 0 ? <Row label="ISA 전환 추가 인정액" value={won(credit.eligibleIsaExtra)} /> : null}

@@ -64,12 +64,12 @@ export default function OverlapPage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-semibold text-primary">이 조합이 과거에 어떻게 움직였는지도 확인해 보세요</p>
           <p className="mt-1 text-sm text-secondary">같은 비중으로 과거 수익률과 최대 낙폭을 계산할 수 있습니다.</p>

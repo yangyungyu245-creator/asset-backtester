@@ -141,7 +141,7 @@ export function AddToPortfolioButton({
         }}
         className={
           className ??
-          "inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35"
+          "inline-flex h-10 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35"
         }
       >
         + 포트폴리오
@@ -152,7 +152,7 @@ export function AddToPortfolioButton({
 
       {open ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 px-4 py-6">
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-medium">
+          <div className="w-full max-w-lg rounded-2xl border border-border-strong bg-card p-6 shadow-medium">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-xl font-semibold text-primary">
                 포트폴리오에 {symbol} 추가
@@ -204,7 +204,7 @@ export function AddToPortfolioButton({
                   <input
                     value={newPortfolioName}
                     onChange={(event) => setNewPortfolioName(event.target.value)}
-                    className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                    className="h-11 rounded-md border border-border-strong bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
                     placeholder="미국 성장주"
                   />
                 </label>
@@ -219,7 +219,7 @@ export function AddToPortfolioButton({
                     step="0.000001"
                     value={shares}
                     onChange={(event) => setShares(event.target.value)}
-                    className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                    className="h-11 rounded-md border border-border-strong bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
                   />
                 </label>
                 <label className="grid gap-2 text-sm font-bold text-primary">
@@ -230,7 +230,7 @@ export function AddToPortfolioButton({
                     step="0.01"
                     value={avgPrice}
                     onChange={(event) => setAvgPrice(event.target.value)}
-                    className="h-11 rounded-md border border-border bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
+                    className="h-11 rounded-md border border-border-strong bg-card px-3 text-base font-medium outline-none focus:ring-2 focus:ring-brand/30"
                   />
                 </label>
               </div>

@@ -12,16 +12,16 @@ type PortfolioComparisonProps = {
 };
 
 const COLORS = [
-  "#2563eb",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
-  "#84cc16",
-  "#f97316",
-  "#14b8a6",
-  "#ec4899",
+  "#FF6B35",
+  "#1FA971",
+  "#FFC531",
+  "#7C5CFF",
+  "#8A8475",
+  "#F2A65A",
+  "#7FCFA9",
+  "#A994FF",
+  "#B8862B",
+  "#4F7A6A",
 ];
 
 function getColorMap(portfolios: PortfolioSnapshot[][]) {
@@ -42,7 +42,7 @@ function PortfolioTooltip({ active, payload }: TooltipProps<number, string>) {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-medium">
+    <div className="rounded-lg border border-border-strong bg-card px-3 py-2 text-xs shadow-medium">
       <p className="font-bold text-primary">
         {item.ticker} ({item.name_ko || item.name})
       </p>
@@ -101,7 +101,7 @@ function PortfolioDonut({
           >
             <span className="flex min-w-0 items-center gap-2 text-secondary">
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                className="h-2.5 w-2.5 shrink-0 rounded-[999px]"
                 style={{ backgroundColor: colorMap.get(item.ticker) ?? COLORS[0] }}
               />
               <span className="truncate">{item.ticker}</span>
@@ -171,7 +171,7 @@ export function PortfolioComparison({
   const changes = createChanges(initialPortfolio, finalPortfolio);
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border-strong bg-card p-4 shadow-subtle sm:p-5">
       <div>
         <h2 className="text-[22px] font-semibold text-primary">
           포트폴리오 변화
@@ -200,7 +200,7 @@ export function PortfolioComparison({
             >
               <div className="flex min-w-0 items-center gap-2">
                 <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  className="h-2.5 w-2.5 shrink-0 rounded-[999px]"
                   style={{ backgroundColor: colorMap.get(change.ticker) ?? COLORS[0] }}
                 />
                 <span className="font-mono font-bold text-primary">

@@ -8,7 +8,7 @@ const num = (v: number, d = 2) => (Number.isFinite(v) ? `${v < 0 ? "−" : ""}${
 export function BetaTable({ result }: { result: FactorRegressionOk }) {
   return (
     <div className="min-w-0">
-      <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border">
+      <ul className="grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
         <li className="hidden grid-cols-[minmax(0,1fr)_72px_72px_72px] gap-3 bg-card-subtle px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary sm:grid">
           <span>요인</span>
           <span className="text-right">베타</span>

@@ -131,7 +131,7 @@ export function HallSubmit() {
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="grid gap-6 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <div className="grid gap-6 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <div>
             <label htmlFor="hall-search" className="text-[13px] font-medium text-secondary">
               종목 추가 <span className="tabular-nums">({rows.length}/{MAX_HOLDINGS})</span>
@@ -141,7 +141,7 @@ export function HallSubmit() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="종목명이나 티커 — 10년 데이터가 있는 종목만 나와요"
-              className="mt-2 h-12 w-full rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary/70 focus:border-border-strong focus:bg-card focus-visible:outline-none"
+              className="mt-2 h-12 w-full rounded-xl border border-border-strong bg-card px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary/70 focus:border-shape-orange focus:bg-card focus-visible:outline-none"
             />
             <div className="mt-3 flex flex-wrap gap-1.5">
               {results.map((t) => (
@@ -150,7 +150,7 @@ export function HallSubmit() {
                   type="button"
                   onClick={() => add(t)}
                   disabled={rows.length >= MAX_HOLDINGS}
-                  className="rounded-full border border-border px-3 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary disabled:opacity-40"
+                  className="rounded-full border border-border-strong px-3 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary disabled:opacity-40"
                 >
                   + {t.short}
                   {t.short !== t.name ? <span className="ml-1 text-[11px] opacity-70">{t.name}</span> : null}
@@ -180,7 +180,7 @@ export function HallSubmit() {
               rows.map((r) => {
                 const meta = byTicker.get(r.ticker);
                 return (
-                  <div key={r.ticker} className="flex items-center gap-3 rounded-2xl border border-border p-3">
+                  <div key={r.ticker} className="flex items-center gap-3 rounded-2xl border border-border-strong p-3">
                     <StockLogo symbol={r.ticker} name={meta?.name} size={32} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-medium text-primary">{meta?.name ?? r.ticker}</span>
@@ -210,7 +210,7 @@ export function HallSubmit() {
                     <button
                       type="button"
                       onClick={() => setRows(rows.filter((x) => x.ticker !== r.ticker))}
-                      className="grid h-8 w-8 place-items-center rounded-full text-secondary transition hover:bg-card-subtle hover:text-primary"
+                      className="grid h-8 w-8 place-items-center rounded-[999px] text-secondary transition hover:bg-card-subtle hover:text-primary"
                       aria-label={`${meta?.name ?? r.ticker} 빼기`}
                     >
                       ×
@@ -228,7 +228,7 @@ export function HallSubmit() {
               onChange={(e) => setTitle(e.target.value)}
               maxLength={60}
               placeholder="예: 배당 + 성장 반반, 잠 잘 자는 올웨더"
-              className="h-12 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium text-primary outline-none transition placeholder:text-secondary/70 focus:border-border-strong focus:bg-card focus-visible:outline-none"
+              className="h-12 rounded-xl border border-border-strong bg-card px-4 text-[16px] font-medium text-primary outline-none transition placeholder:text-secondary/70 focus:border-shape-orange focus:bg-card focus-visible:outline-none"
             />
           </label>
           <label className="grid gap-2">
@@ -239,13 +239,13 @@ export function HallSubmit() {
               maxLength={1000}
               rows={3}
               placeholder="이렇게 구성한 이유를 적어 주세요."
-              className="rounded-xl border border-transparent bg-card-subtle px-4 py-3 text-[15px] leading-7 text-primary outline-none transition placeholder:text-secondary/70 focus:border-border-strong focus:bg-card focus-visible:outline-none"
+              className="rounded-xl border border-border-strong bg-card px-4 py-3 text-[15px] leading-7 text-primary outline-none transition placeholder:text-secondary/70 focus:border-shape-orange focus:bg-card focus-visible:outline-none"
             />
           </label>
         </div>
 
         <aside className="lg:sticky lg:top-24">
-          <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+          <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">10년 채점 미리보기</p>
             {score ? (
               <>
@@ -262,7 +262,7 @@ export function HallSubmit() {
                     vectorEffect="non-scaling-stroke"
                   />
                 </svg>
-                <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+                <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                   <div className="bg-card p-4">
                     <dt className="text-secondary">최대 낙폭</dt>
                     <dd className="mt-1 font-medium tabular-nums text-down">{(score.mdd * 100).toFixed(0)}%</dd>

@@ -21,7 +21,7 @@ export function Earnings({ name, f }: { name: string; f: Fundamentals }) {
           {bars.map((q, i) => (
             <div key={q.end} className="flex h-full min-w-0 flex-1 flex-col justify-end">
               <div
-                className={`w-full rounded-t-md ${i === bars.length - 1 ? "bg-brand" : "bg-border-strong"}`}
+                className={`w-full rounded-t-md ${i === bars.length - 1 ? "bg-brand" : "bg-border"}`}
                 style={{ height: `${Math.max(3, ((q.revenue ?? 0) / max) * 100)}%` }}
                 title={`${q.end} 매출 ${usd(q.revenue)}`}
               />

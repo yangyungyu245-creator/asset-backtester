@@ -66,7 +66,7 @@ const REBALANCE_LABEL: { [k in RebalanceMode]: string } = {
   band: "벗어났을 때만",
 };
 
-const INPUT_WRAP = "flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card";
+const INPUT_WRAP = "flex h-12 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card";
 const INPUT = "min-w-0 flex-1 bg-transparent text-[16px] font-medium tabular-nums text-primary outline-none focus-visible:outline-none";
 const LABEL = "text-[13px] font-medium text-secondary";
 
@@ -321,7 +321,7 @@ export function StrategyLab() {
       </datalist>
 
       {/* 01 전략 */}
-      <section className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Step 1 · Rule</p>
           <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">어떤 규칙을 시험할까요?</h2>
@@ -343,7 +343,7 @@ export function StrategyLab() {
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <span className="text-[12px] text-secondary">예시 불러오기</span>
           {PRESETS.map((p) => (
-            <button key={p.label} type="button" onClick={() => setForm(p.form)} className="rounded-full border border-border px-3 py-1.5 text-[12px] text-secondary transition hover:border-border-strong hover:text-primary">
+            <button key={p.label} type="button" onClick={() => setForm(p.form)} className="rounded-full border border-border-strong px-3 py-1.5 text-[12px] text-secondary transition hover:border-border-strong hover:text-primary">
               {p.label}
             </button>
           ))}
@@ -351,7 +351,7 @@ export function StrategyLab() {
       </section>
 
       {/* 02 입력 */}
-      <section className="grid min-w-0 gap-5 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="grid min-w-0 gap-5 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Step 2 · Assets &amp; parameters</p>
           <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">종목과 매개변수</h2>
@@ -415,7 +415,7 @@ export function StrategyLab() {
 
       {/* 03 결과 */}
       {loadError || computed.error ? (
-        <div className="rounded-[24px] border border-border bg-card p-8 text-center">
+        <div className="rounded-none border border-border-strong bg-card p-8 text-center">
           <p className="text-[18px] font-medium text-primary">이 설정으로는 계산하지 못했어요</p>
           <p className="mt-2 text-[14px] text-secondary">{loadError || computed.error}</p>
           <button type="button" onClick={() => setForm(PRESETS[0].form)} className="mt-5 h-11 rounded-full bg-primary px-6 text-[14px] font-semibold text-page transition hover:opacity-85">
@@ -425,15 +425,15 @@ export function StrategyLab() {
       ) : !c ? (
         problem ? null : (
           <div className="grid gap-4" aria-busy="true">
-            <div className="h-28 animate-pulse rounded-[24px] bg-card-subtle" />
-            <div className="h-80 animate-pulse rounded-[24px] bg-card-subtle" />
+            <div className="h-28 animate-pulse rounded-none bg-card-subtle" />
+            <div className="h-80 animate-pulse rounded-none bg-card-subtle" />
           </div>
         )
       ) : (
         <div className="grid min-w-0 gap-8">
           <WarningBox warnings={c.warnings} />
 
-          <section className="surface grid min-w-0 gap-6 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+          <section className="surface grid min-w-0 gap-6 rounded-none border border-border-strong p-5 shadow-medium sm:p-7">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Result · {c.usedTickers.join(" · ")}</p>
@@ -443,7 +443,7 @@ export function StrategyLab() {
                 {c.strategy.startDate} ~ {c.strategy.endDate} · {c.strategy.years.toFixed(1)}년 · 매수 후 보유 = {benchNote}
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong lg:grid-cols-4">
               {[
                 { label: "연환산 수익률", a: signedPct(c.strategy.cagr), b: signedPct(c.benchmark.cagr), cls: c.strategy.cagr >= 0 ? "text-up" : "text-down" },
                 { label: "최대 낙폭", a: pct(c.strategy.maxDrawdown), b: pct(c.benchmark.maxDrawdown), cls: "text-down" },
@@ -467,7 +467,7 @@ export function StrategyLab() {
             />
           </section>
 
-          <section className="grid min-w-0 gap-4 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="grid min-w-0 gap-4 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Metrics</p>
               <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">지표와 거래 비용의 영향</h2>
@@ -483,7 +483,7 @@ export function StrategyLab() {
 
           {c.report ? (
             <>
-              <section className="grid min-w-0 gap-4 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+              <section className="grid min-w-0 gap-4 rounded-none border border-border-strong bg-card p-5 sm:p-7">
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">In sample · Out of sample</p>
                   <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">앞에서 고른 값이 뒤에서도 통했나</h2>
@@ -495,7 +495,7 @@ export function StrategyLab() {
                 <SplitTable report={c.report} />
               </section>
 
-              <section className="grid min-w-0 gap-4 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+              <section className="grid min-w-0 gap-4 rounded-none border border-border-strong bg-card p-5 sm:p-7">
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Sensitivity</p>
                   <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">N을 바꾸면 결과가 얼마나 달라지나</h2>
@@ -508,7 +508,7 @@ export function StrategyLab() {
                 <SensitivityTable report={c.report} userMonths={form.months} />
               </section>
 
-              <section className="grid min-w-0 gap-4 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+              <section className="grid min-w-0 gap-4 rounded-none border border-border-strong bg-card p-5 sm:p-7">
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Multiple testing</p>
                   <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">여러 번 해 보면 운으로도 이만큼은 나옵니다</h2>
@@ -517,13 +517,13 @@ export function StrategyLab() {
               </section>
             </>
           ) : (
-            <p className="rounded-[20px] border border-border bg-card p-5 text-[13px] leading-6 text-secondary sm:p-6">
+            <p className="rounded-none border border-border-strong bg-card p-5 text-[13px] leading-6 text-secondary sm:p-6">
               이 전략에는 되돌아보는 기간(N)이 없어 표본 내/외 분리와 민감도 표를 만들지 않습니다. 대신 리밸런싱 주기나 비중을 바꿔 가며 결과가 얼마나 달라지는지
               직접 확인해 보세요. 설정을 여러 번 바꿔 가장 좋은 것을 고르면, 그것 역시 과거에 맞춘 결과라는 점은 같습니다.
             </p>
           )}
 
-          <section className="grid min-w-0 gap-4 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+          <section className="grid min-w-0 gap-4 rounded-none border border-border-strong bg-card p-5 sm:p-7">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">By year</p>
               <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">연도별 수익률</h2>

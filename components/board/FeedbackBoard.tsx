@@ -96,7 +96,7 @@ export function FeedbackBoard() {
             const isMine = post.is_mine;
             const isLocked = post.visibility === "private" && !isMine;
             const className =
-              "rounded-xl border border-border bg-card p-4 shadow-subtle transition sm:p-5";
+              "rounded-xl border border-border-strong bg-card p-4 shadow-subtle transition sm:p-5";
             const content = (
               <article>
                 <div className="flex flex-wrap items-center gap-2">

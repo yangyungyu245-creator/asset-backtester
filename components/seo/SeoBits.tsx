@@ -46,7 +46,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 export function Section({ title, children, id, aside }: { title: string; children: ReactNode; id?: string; aside?: ReactNode }) {
   return (
-    <section id={id} className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <section id={id} className="min-w-0 rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-primary">{title}</h2>
         {aside}
@@ -97,9 +97,9 @@ export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
 
 export function Stat({ label, value, tone, sub }: { label: string; value: string; tone?: "up" | "down"; sub?: string }) {
   return (
-    <div className="rounded-xl bg-card-subtle px-4 py-3">
+    <div className="border border-border-strong bg-card px-4 py-3">
       <p className="text-xs text-secondary">{label}</p>
-      <p className={`mt-1 text-xl font-extrabold tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : "text-primary"}`}>
+      <p className={`mt-1 text-[22px] font-extrabold tracking-[-0.03em] tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : "text-primary"}`}>
         {value}
       </p>
       {sub ? <p className="mt-0.5 text-[11px] text-secondary">{sub}</p> : null}
@@ -114,7 +114,7 @@ export function toneOf(v: number | null | undefined): "up" | "down" | undefined 
 
 export function CtaBox({ symbol }: { symbol: string }) {
   return (
-    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
       <div>
         <p className="font-bold text-primary">내 조건으로 직접 돌려보기</p>
         <p className="mt-1 text-sm text-secondary">시작일, 적립 금액, 여러 종목 비중까지 바꿔서 백테스트할 수 있습니다. 무료.</p>

@@ -65,7 +65,7 @@ export default function BondToolPage() {
 
       <BondCalculator />
 
-      <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">After-tax yield · {BOND_RULES.year}</p>
         <h2 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-primary sm:text-[26px]">세전 수익률이 같아도 세후는 다릅니다</h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">
@@ -120,12 +120,12 @@ export default function BondToolPage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <p className="font-semibold text-primary">채권 ETF를 주식과 섞으면 어땠는지 과거 데이터로 확인해 보세요</p>
           <p className="mt-1 text-sm text-secondary">TLT·BND·국고채 ETF를 포트폴리오에 넣어 낙폭과 수익률이 어떻게 달라졌는지 계산할 수 있습니다.</p>

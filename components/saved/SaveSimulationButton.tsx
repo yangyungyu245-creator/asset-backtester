@@ -77,7 +77,7 @@ export function SaveSimulationButton({
       disabled={isPending}
       className={
         className ??
-        "inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60"
+        "inline-flex h-10 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60"
       }
     >
       {isPending ? "저장 중..." : label}

@@ -65,7 +65,7 @@ export default async function BoardPage() {
         </p>
       </header>
 
-      <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-4">
         {boards.map((b) => (
           <Link
             key={b.href}
@@ -102,7 +102,7 @@ export default async function BoardPage() {
         </div>
         <ol className="grid gap-3">
           {RULES.map((r, i) => (
-            <li key={r.t} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
+            <li key={r.t} className="flex gap-4 rounded-2xl border border-border-strong bg-card p-5">
               <span className="text-[13px] font-medium tabular-nums text-secondary">{i + 1}</span>
               <span>
                 <span className="block text-[15px] font-medium text-primary">{r.t}</span>

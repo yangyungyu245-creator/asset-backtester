@@ -35,7 +35,7 @@ export function TickerChips({ text, limit = 4 }: { text: string; limit?: number 
   return (
     <span className="flex flex-wrap gap-1">
       {tickers.map((t) => (
-        <span key={t.ticker} className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-secondary">
+        <span key={t.ticker} className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] font-medium text-secondary">
           {t.nameKo}
         </span>
       ))}

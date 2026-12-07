@@ -73,7 +73,7 @@ export function LoanCalculator() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="grid min-w-0 gap-6">
-        <div className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+        <div className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
           <Field label="대출 금액" value={principal} onChange={setPrincipal} suffix="만원" step={1000} hint={manHint(principal)} />
           <Field label="금리 (연)" value={ratePct} onChange={setRatePct} suffix="%" step={0.1} max={30} />
           <Field label="대출 기간" value={years} onChange={setYears} suffix="년" min={1} max={50} />
@@ -105,7 +105,7 @@ export function LoanCalculator() {
           <Field label="DSR 한도" value={limitPct} onChange={setLimitPct} suffix="%" min={1} max={100} hint="은행 40%, 저축은행·보험 등 2금융권 50%" />
         </div>
 
-        <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <Eyebrow>Rate +1%p</Eyebrow>
           <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">금리가 1%p 오르면, 상환 방식별로</h2>
           <div className="mt-5 overflow-x-auto">
@@ -144,7 +144,7 @@ export function LoanCalculator() {
           </p>
         </section>
 
-        <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <Eyebrow>Amortization schedule</Eyebrow>
@@ -167,7 +167,7 @@ export function LoanCalculator() {
               ))}
             </div>
           </div>
-          <div className="mt-5 max-h-[420px] overflow-auto rounded-2xl border border-border">
+          <div className="mt-5 max-h-[420px] overflow-auto rounded-2xl border border-border-strong">
             <table className="w-full min-w-[480px] text-right text-[13px] tabular-nums">
               <thead className="sticky top-0 bg-card">
                 <tr className="border-b border-border text-[12px] text-secondary">
@@ -206,13 +206,13 @@ export function LoanCalculator() {
       </div>
 
       <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-        <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+        <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{type === "equalPayment" ? "매달 갚는 돈" : "첫 달 갚는 돈"}</p>
           <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary">{wonExact(r.sum.firstPayment)}</p>
           <p className="mt-2 text-[13px] tabular-nums text-secondary">
             {type === "equalPayment" ? `${REPAY_LABEL[type]} · ${Math.round(years * 12)}개월 동안 같은 금액` : `마지막 달 ${wonExact(r.sum.lastPayment)}`}
           </p>
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
             <Row label="총이자" value={won(r.sum.totalInterest)} sub={`원금의 ${((r.sum.totalInterest / Math.max(1, r.loan.principal)) * 100).toFixed(0)}%`} />
             <Row label="갚는 돈 전체" value={won(r.sum.totalPayment)} />
             <Row label="금리가 1%p 오르면 첫 달" value={`+${wonExact(r.plus.firstPayment - r.sum.firstPayment)}`} sub={`${wonExact(r.plus.firstPayment)} · 총이자 +${won(r.plus.totalInterest - r.sum.totalInterest)}`} />
@@ -221,14 +221,14 @@ export function LoanCalculator() {
           <div className="mt-6 rounded-2xl bg-card-subtle p-4">
             <p className="text-[12px] text-secondary">스트레스 DSR (규제 판단 기준)</p>
             <p className="mt-1 text-[26px] font-semibold tabular-nums tracking-[-0.02em] text-primary">{Number.isFinite(r.d.stressDsr) ? pct(r.d.stressDsr, 1) : "—"}</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border-strong">
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border">
               <div className="h-full rounded-full bg-brand" style={{ width: `${Math.min(100, Math.max(2, (r.d.stressDsr / Math.max(0.01, limitPct / 100)) * 100))}%` }} />
             </div>
             <p className="mt-2 text-[13px] leading-5 text-secondary">
               한도 {limitPct}% {over ? "를 넘습니다. 이 조건으로는 대출이 줄어들 수 있습니다." : "안에 들어옵니다."}
             </p>
           </div>
-          <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+          <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
             <Row label="실제 금리로 본 DSR" sub={`금리 ${ratePct}%`} value={Number.isFinite(r.d.dsr) ? pct(r.d.dsr, 1) : "—"} />
             <Row label="한도 안 최대 대출" sub={`금리 ${ratePct}% + 가산 ${addOnPct}%p로 계산`} value={won(r.d.maxPrincipal)} />
             <Row label="가산금리가 없다면" sub="스트레스 DSR이 줄인 한도" value={`${won(r.d.maxPrincipalNoStress)}`} />

@@ -30,7 +30,7 @@ export default function StrategiesIndex() {
         </p>
       </header>
 
-      <div className="-mx-2 overflow-x-auto rounded-[24px] border border-border bg-card px-4 py-2 sm:mx-0 sm:px-6">
+      <div className="-mx-2 overflow-x-auto rounded-none border border-border-strong bg-card px-4 py-2 sm:mx-0 sm:px-6">
         <table className="w-full min-w-[640px] text-[14px]">
           <thead>
             <tr className="text-left text-[12px] text-secondary">

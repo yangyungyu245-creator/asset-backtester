@@ -151,7 +151,7 @@ export default function ComparePage({ params }: Props) {
           {josa(displayName(a), "과", "와")} {josa(displayName(b), "을", "를")} 같은 기간, 같은 기준으로 비교했습니다. {koDate(a.dataEnd)} 기준.
         </p>
         {facts.length ? (
-          <div className="grid gap-1.5 rounded-2xl border border-border bg-card p-5 text-[15px] leading-relaxed text-primary">
+          <div className="grid gap-1.5 rounded-2xl border border-border-strong bg-card p-5 text-[15px] leading-relaxed text-primary">
             {facts.map((f) => (
               <p key={f}>{f}</p>
             ))}
@@ -167,7 +167,7 @@ export default function ComparePage({ params }: Props) {
             title={`${na} vs ${nb} ${p}년 누적 수익`}
             series={[
               { label: na, color: "#FF6B35", points: seriesA },
-              { label: nb, color: "#38bdf8", points: seriesB },
+              { label: nb, color: "#7C5CFF", points: seriesB },
             ]}
           />
         </Section>
@@ -243,7 +243,7 @@ export default function ComparePage({ params }: Props) {
 
       <div className="grid gap-2 sm:grid-cols-2">
         {[a, b].map((t) => (
-          <Link key={t.ticker} href={`/stocks/${t.slug}`} className="rounded-2xl border border-border bg-card p-5 transition hover:border-brand/50">
+          <Link key={t.ticker} href={`/stocks/${t.slug}`} className="rounded-2xl border border-border-strong bg-card p-5 transition hover:border-brand/50">
             <p className="text-xs text-secondary">단독 분석</p>
             <p className="mt-1 font-bold text-primary">{shortName(t)} 수익률 수익률·적립식 계산기 →</p>
           </Link>

@@ -89,7 +89,7 @@ export function TickerSearch({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="종목명이나 티커로 검색 — 애플, NVDA, 삼성전자"
-          className="h-14 w-full rounded-2xl border border-transparent bg-card-subtle px-5 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card focus-visible:outline-none"
+          className="h-14 w-full rounded-2xl border border-border-strong bg-card px-5 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card focus-visible:outline-none"
         />
 
         <div className="mt-4 grid gap-0.5">
@@ -172,7 +172,7 @@ export function TickerSearch({
         </div>
       </Card>
 
-      <aside className="surface rounded-[24px] border border-border p-6 shadow-medium lg:sticky lg:top-24 lg:self-start">
+      <aside className="surface rounded-none border border-border-strong p-6 shadow-medium lg:sticky lg:top-24 lg:self-start">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">
             My portfolio
@@ -199,7 +199,7 @@ export function TickerSearch({
                 <button
                   type="button"
                   onClick={() => onRemove(item.ticker)}
-                  className="grid h-7 w-7 place-items-center rounded-full text-secondary transition hover:bg-border hover:text-primary"
+                  className="grid h-7 w-7 place-items-center rounded-[999px] text-secondary transition hover:bg-border hover:text-primary"
                   aria-label={`${item.ticker} 제거`}
                 >
                   ×

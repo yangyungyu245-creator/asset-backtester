@@ -181,7 +181,7 @@ export function PortfolioDashboard() {
         </Link>
       </div>
 
-      <div className="surface overflow-hidden rounded-[24px] border border-border shadow-medium">
+      <div className="surface overflow-hidden rounded-none border border-border-strong shadow-medium">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="flex min-w-0 flex-col justify-between gap-8 p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4">
@@ -213,7 +213,7 @@ export function PortfolioDashboard() {
                 <button
                   type="button"
                   onClick={() => setIsMasked((value) => !value)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-secondary transition hover:bg-card-subtle hover:text-primary"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[999px] border border-border-strong text-secondary transition hover:bg-card-subtle hover:text-primary"
                   aria-label={isMasked ? "금액 보이기" : "금액 숨기기"}
                   aria-pressed={isMasked}
                 >
@@ -232,7 +232,7 @@ export function PortfolioDashboard() {
               </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong">
               <div className="min-w-0 bg-card px-4 py-3.5">
                 <dt className="truncate text-[12px] text-secondary">
                   {thisMonth + 1}월 예상 배당 <span className="text-[11px]">세전</span>

@@ -150,7 +150,7 @@ export default function StockPage({ params }: Props) {
           />
         </div>
         {facts.length ? (
-          <div className="grid gap-1.5 rounded-2xl border border-border bg-card p-5 text-[15px] leading-relaxed text-primary">
+          <div className="grid gap-1.5 rounded-2xl border border-border-strong bg-card p-5 text-[15px] leading-relaxed text-primary">
             {facts.map((f) => (
               <p key={f}>{f}</p>
             ))}

@@ -51,7 +51,7 @@ export function BondCalculator() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="grid min-w-0 gap-6">
-        <div className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+        <div className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
           <Field label="액면가" value={face} onChange={setFace} suffix="원" step={1000} min={1} hint="만기에 돌려받는 원금. 국내 채권은 보통 액면 10,000원당 가격으로 거래합니다." />
           <Field label="표면금리 (연)" value={couponPct} onChange={setCouponPct} suffix="%" step={0.125} max={50} hint="액면가에 대해 해마다 주는 이자율. 0이면 이자가 없는 무이표채(할인채)입니다." />
           <Segmented
@@ -97,7 +97,7 @@ export function BondCalculator() {
 
         {r ? (
           <>
-            <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <Eyebrow>Rate shock</Eyebrow>
               <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">금리가 {dyPct}%p 움직이면 가격은</h2>
               <p className="mt-2 text-[13px] leading-6 text-secondary">
@@ -136,14 +136,14 @@ export function BondCalculator() {
               </p>
             </section>
 
-            <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <Eyebrow>Holding period</Eyebrow>
               <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">금리가 오른 뒤, 얼마나 들고 있으면 회복되나</h2>
               <p className="mt-2 text-[13px] leading-6 text-secondary">
                 금리가 오르면 가격은 바로 떨어지지만, 그 뒤 받는 이자를 더 높은 금리로 굴릴 수 있습니다. 시간이 지나면 두 효과가 상쇄됩니다. 아래는 매수 직후 금리가 한 번
                 움직이고 그대로 유지된다고 가정한 누적 수익률입니다(이자는 그때의 금리로 재투자).
               </p>
-              <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+              <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                 <Row label={`금리 +${dyPct}%p 뒤 낸 돈을 되찾는 시점`} sub="가격 하락분을 이자로 메워 매수 금액으로 돌아오는 때" value={yearsText(r.be.recoverPrincipalYears)} />
                 <Row
                   label="금리가 안 올랐을 때를 따라잡는 시점"
@@ -182,7 +182,7 @@ export function BondCalculator() {
       </div>
 
       <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-        <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+        <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
           {r ? (
             <>
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{mode === "price" ? "만기수익률 (YTM)" : "적정 가격"}</p>
@@ -194,7 +194,7 @@ export function BondCalculator() {
                 {Math.abs(r.price - face) < face * 1e-6 ? " (액면가)" : r.price < face ? " (할인)" : " (할증)"}
               </p>
 
-              <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+              <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                 <Row label="맥컬리 듀레이션" sub="돈을 돌려받는 평균 시점" value={`${r.rk.macaulay.toFixed(2)}년`} />
                 <Row label="수정 듀레이션" sub="금리 1%p당 가격 변화율(어림)" value={`${r.rk.modified.toFixed(2)}`} />
                 <Row label="볼록성" sub="금리 변화가 클 때의 보정값" value={r.rk.convexity.toFixed(1)} />
@@ -214,7 +214,7 @@ export function BondCalculator() {
                 )}
               </div>
               {r.tax ? (
-                <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+                <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
                   <Row label="예금 환산 금리" sub="같은 세후 수익을 내려면 필요한 예금 금리(세전)" value={`연 ${pct(r.tax.depositEquivalent, 3)}`} />
                   <Row
                     label="세전 수익률 대비"

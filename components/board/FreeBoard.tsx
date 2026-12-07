@@ -138,7 +138,7 @@ export function FreeBoard() {
               <Link
                 key={post.id}
                 href={`/board/free/${post.id}`}
-                className="group flex min-w-[240px] snap-start gap-3 rounded-2xl border border-border bg-card p-4 transition hover:border-border-strong sm:min-w-0"
+                className="group flex min-w-[240px] snap-start gap-3 rounded-2xl border border-border-strong bg-card p-4 transition hover:border-border-strong sm:min-w-0"
               >
                 <span className="text-[20px] font-semibold tabular-nums text-brand">{i + 1}</span>
                 <span className="min-w-0">
@@ -179,14 +179,14 @@ export function FreeBoard() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="제목·내용·$종목 검색"
-              className="h-10 w-full rounded-full border border-transparent bg-card-subtle pl-10 pr-4 text-[14px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card focus-visible:outline-none"
+              className="h-10 w-full rounded-full border border-border-strong bg-card pl-10 pr-4 text-[14px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card focus-visible:outline-none"
             />
           </label>
         </div>
 
-        {error ? <p className="rounded-2xl border border-border bg-card px-4 py-3 text-[14px] text-secondary">{error}</p> : null}
+        {error ? <p className="rounded-2xl border border-border-strong bg-card px-4 py-3 text-[14px] text-secondary">{error}</p> : null}
 
-        <div className="rounded-[24px] border border-border bg-card px-4 sm:px-5">
+        <div className="rounded-none border border-border-strong bg-card px-4 sm:px-5">
           {loading ? (
             <Skeleton />
           ) : error ? (

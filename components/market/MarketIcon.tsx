@@ -90,7 +90,7 @@ export function MarketIcon({ symbol }: { symbol: string }) {
   if (symbol === "^VIX") {
     return (
       <span
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-card text-secondary"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[999px] border border-border-strong bg-card text-secondary"
         aria-hidden="true"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

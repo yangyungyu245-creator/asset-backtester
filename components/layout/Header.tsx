@@ -19,6 +19,9 @@ const navItems = [
   { href: "/lab", label: "실험실", match: "/lab|/tools|/methodology" },
 ];
 
+/** 지오메트릭 판: 흐림·반투명 없이 바탕색 면 + 먹색 선 하나. 메뉴의 현재 위치는 주황 밑줄. */
+const linkBase = "border-b-2 py-1.5 text-[14px] font-semibold text-primary transition-colors duration-200";
+
 export function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -55,66 +58,47 @@ export function Header() {
     setIsOpen(false);
   }
 
+  const isActive = (item: { href: string; match?: string }) =>
+    pathname === item.href || (item.match ? item.match.split("|").some((prefix) => pathname.startsWith(prefix)) : false);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/65 backdrop-blur-xl backdrop-saturate-150 [html.light_&]:border-black/[0.06] [html.light_&]:bg-white/75">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link
-          href="/"
-          className="rounded-lg"
-          onClick={() => setIsOpen(false)}
-          aria-label="파이어족 홈"
-        >
+    <header className="sticky top-0 z-40 border-b border-border-strong bg-page">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" onClick={() => setIsOpen(false)} aria-label="파이어족 홈">
           <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
-          <nav className="mr-3 flex items-center gap-0.5" aria-label="주요 메뉴">
-            {navItems.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.match ? item.match.split("|").some((prefix) => pathname.startsWith(prefix)) : false);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative rounded-full px-3.5 py-2 text-[14px] font-medium transition duration-200 ${
-                    active ? "text-primary" : "text-secondary hover:text-primary"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+        <div className="hidden items-center gap-4 lg:flex">
+          <nav className="flex items-center gap-4" aria-label="주요 메뉴">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${linkBase} ${isActive(item) ? "border-shape-orange" : "border-transparent hover:border-border-strong"}`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
           {user ? (
             <>
               <Link
                 href="/portfolio"
-                className={`rounded-full px-3.5 py-2 text-[14px] font-medium transition ${
-                  pathname.startsWith("/portfolio") ? "text-primary" : "text-secondary hover:text-primary"
-                }`}
+                className={`${linkBase} ${pathname.startsWith("/portfolio") ? "border-shape-orange" : "border-transparent hover:border-border-strong"}`}
               >
                 포트폴리오
               </Link>
-              <Link
-                href="/mypage"
-                className="max-w-[150px] truncate rounded-full px-3.5 py-2 text-[14px] font-medium text-secondary transition hover:text-primary"
-              >
+              <Link href="/mypage" className={`${linkBase} max-w-[88px] truncate border-transparent hover:border-border-strong`}>
                 {userLabel}
               </Link>
-              <button
-                type="button"
-                onClick={signOut}
-                className="rounded-full px-3.5 py-2 text-[14px] font-medium text-secondary transition hover:text-primary"
-              >
+              <button type="button" onClick={signOut} className={`${linkBase} border-transparent hover:border-border-strong`}>
                 로그아웃
               </button>
             </>
           ) : (
             <Link
               href={loginHref}
-              className="rounded-full border border-border-strong px-4 py-1.5 text-[13px] font-medium text-primary transition hover:bg-white/5 [html.light_&]:hover:bg-black/5"
+              className="inline-flex h-10 items-center border border-border-strong px-4 text-[13px] font-bold text-primary transition hover:bg-primary hover:text-page"
             >
               로그인
             </Link>
@@ -122,85 +106,45 @@ export function Header() {
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
             aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition hover:bg-white/5"
+            className="inline-flex h-10 w-10 items-center justify-center border border-border-strong text-primary"
           >
-            <span className="grid gap-1.5" aria-hidden="true">
-              <span
-                className={`h-0.5 w-5 rounded bg-current transition ${
-                  isOpen ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-5 rounded bg-current transition ${
-                  isOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-5 rounded bg-current transition ${
-                  isOpen ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
-            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden>
+              {isOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
           </button>
         </div>
       </div>
 
       {isOpen ? (
-        <nav
-          className="h-[calc(100vh-64px)] overflow-y-auto border-t border-white/[0.06] bg-page px-4 py-6 md:hidden"
-          aria-label="주요 메뉴"
-        >
-          <div className="mx-auto grid w-full max-w-5xl gap-2">
-            {navItems.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.match ? item.match.split("|").some((prefix) => pathname.startsWith(prefix)) : false);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`rounded-xl px-2 py-3 text-[26px] font-medium tracking-[-0.03em] transition ${
-                    active ? "text-primary" : "text-secondary hover:text-primary"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+        <nav className="h-[calc(100vh-64px)] overflow-y-auto border-t border-border-strong bg-page px-4 pb-10 lg:hidden" aria-label="주요 메뉴">
+          <div className="mx-auto grid w-full max-w-5xl">
+            {navItems.map((item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="flex items-baseline gap-4 border-b border-border py-4 text-[26px] font-extrabold tracking-[-0.04em] text-primary"
+              >
+                <span className="w-6 text-[12px] font-bold tabular-nums tracking-[0.1em] text-secondary">{String(i + 1).padStart(2, "0")}</span>
+                <span className={isActive(item) ? "geo-mark" : ""}>{item.label}</span>
+              </Link>
+            ))}
             {user ? (
               <>
-                <Link
-                  href="/mypage"
-                  onClick={() => setIsOpen(false)}
-                  className="rounded-xl px-4 py-4 text-base font-bold text-primary hover:bg-card-subtle"
-                >
+                <Link href="/mypage" onClick={() => setIsOpen(false)} className="border-b border-border py-4 text-base font-bold text-primary">
                   마이페이지
                 </Link>
-                <Link
-                  href="/portfolio"
-                  onClick={() => setIsOpen(false)}
-                  className={`rounded-xl px-4 py-4 text-base font-bold transition ${
-                    pathname.startsWith("/portfolio")
-                      ? "bg-card-subtle text-primary"
-                      : "text-primary hover:bg-card-subtle"
-                  }`}
-                >
-                  포트폴리오
+                <Link href="/portfolio" onClick={() => setIsOpen(false)} className="border-b border-border py-4 text-base font-bold text-primary">
+                  <span className={pathname.startsWith("/portfolio") ? "geo-mark" : ""}>포트폴리오</span>
                 </Link>
-                <button
-                  type="button"
-                  onClick={signOut}
-                  className="rounded-xl px-4 py-4 text-left text-base font-bold text-primary hover:bg-card-subtle"
-                >
+                <button type="button" onClick={signOut} className="border-b border-border py-4 text-left text-base font-bold text-primary">
                   로그아웃
                 </button>
               </>
@@ -208,7 +152,7 @@ export function Header() {
               <Link
                 href={loginHref}
                 onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-4 text-base font-bold text-primary hover:bg-card-subtle"
+                className="mt-6 inline-flex h-12 items-center justify-center bg-primary text-base font-bold text-page"
               >
                 로그인
               </Link>

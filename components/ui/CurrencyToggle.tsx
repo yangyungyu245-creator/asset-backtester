@@ -18,7 +18,7 @@ export function CurrencyToggle({
       type="button"
       onClick={onToggle}
       aria-label={ariaLabel}
-      className={`inline-flex h-9 items-center gap-1 rounded-md border border-border px-3 text-sm font-bold text-primary transition hover:bg-card-subtle ${className}`}
+      className={`inline-flex h-9 items-center gap-1 rounded-md border border-border-strong px-3 text-sm font-bold text-primary transition hover:bg-card-subtle ${className}`}
     >
       <span className="min-w-4 text-center">{value}</span>
       <svg

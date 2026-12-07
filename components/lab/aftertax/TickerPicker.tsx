@@ -46,10 +46,10 @@ export function TickerPicker({ tickers, selected, onSelect }: { tickers: TickerM
         onChange={(e) => setQuery(e.target.value)}
         placeholder="종목명이나 티커 — 애플, QQQ, 삼성전자"
         autoComplete="off"
-        className="h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card focus-visible:outline-none"
+        className="h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card focus-visible:outline-none"
       />
       {debounced ? (
-        <ul className="grid gap-0.5 rounded-xl border border-border bg-card p-1">
+        <ul className="grid gap-0.5 rounded-xl border border-border-strong bg-card p-1">
           {results.length === 0 ? <li className="px-3 py-3 text-[13px] text-secondary">&quot;{debounced}&quot;에 맞는 종목을 찾지 못했어요.</li> : null}
           {results.map((t) => (
             <li key={t.ticker}>

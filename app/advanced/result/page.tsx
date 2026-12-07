@@ -157,7 +157,7 @@ export default function AdvancedResultPage() {
         inflationAdjusted={options.inflationAdjusted}
       />
       {customInitialAlloc && initialAmount > 0 ? (
-        <div className="rounded-lg border border-border bg-card p-4">
+        <div className="rounded-lg border border-border-strong bg-card p-4">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-base font-semibold text-primary">
@@ -196,7 +196,7 @@ export default function AdvancedResultPage() {
       ) : null}
       <div className="flex min-w-0 justify-end">
         <SaveSimulationButton
-          className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60 sm:w-auto"
+          className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60 sm:w-auto"
           label="전략 저장"
           mode="advanced"
           defaultName={`${startDate} ~ ${endDate} 고급 백테스트`}

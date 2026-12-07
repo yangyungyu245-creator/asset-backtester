@@ -54,7 +54,7 @@ function Field({ label, value, onChange, suffix, step = 1, min = 0, max, hint }:
   return (
     <label className="grid gap-2">
       <span className="text-[13px] font-medium text-secondary">{label}</span>
-      <span className="flex h-12 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+      <span className="flex h-12 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
         <input
           type="number"
           inputMode="decimal"
@@ -118,7 +118,7 @@ export function FireCalculator() {
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+      <div className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
         <Field label="지금 나이" value={i.age} onChange={set("age")} suffix="세" min={15} max={90} />
         <Field label="지금 모은 돈" value={i.assets} onChange={set("assets")} suffix="만원" step={100} hint="투자 가능한 금융자산 기준" />
         <Field label="매달 모으는 돈" value={i.saving} onChange={set("saving")} suffix="만원" step={10} />
@@ -140,14 +140,14 @@ export function FireCalculator() {
       </div>
 
       <aside className="lg:sticky lg:top-24" aria-live="polite">
-        <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+        <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">필요한 은퇴 자산</p>
           <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary">{won(r.target)}</p>
           <p className="mt-2 text-[13px] text-secondary">
             월 {won(i.spending)} × 12개월 ÷ {i.withdrawPct}% · 오늘 돈 가치
           </p>
 
-          <div className="mt-5 h-2 overflow-hidden rounded-full bg-border-strong">
+          <div className="mt-5 h-2 overflow-hidden rounded-full bg-border">
             <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(2, progress * 100)}%` }} />
           </div>
           <p className="mt-2 text-[12px] tabular-nums text-secondary">지금 {(progress * 100).toFixed(0)}% 달성</p>
@@ -179,7 +179,7 @@ export function FireCalculator() {
             <span>{i.age + r.path.length - 1}세</span>
           </div>
 
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
             <div className="flex items-center justify-between bg-card px-4 py-3">
               <dt className="text-secondary">매달 50만원 더 모으면</dt>
               <dd className="font-medium tabular-nums text-primary">{spanText(more.months)}</dd>

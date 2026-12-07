@@ -69,7 +69,7 @@ export function RequestCard({ request }: { request: TickerRequest }) {
   const translatedComment = translateStatusMessage(request.comment);
 
   return (
-    <article className="rounded-xl border border-border bg-card p-4 shadow-subtle sm:p-5">
+    <article className="rounded-xl border border-border-strong bg-card p-4 shadow-subtle sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -98,7 +98,7 @@ export function RequestCard({ request }: { request: TickerRequest }) {
       </div>
 
       {translatedComment ? (
-        <p className="mt-4 rounded-md border border-border bg-card-subtle px-3 py-2 text-sm text-secondary">
+        <p className="mt-4 rounded-md border border-border-strong bg-card-subtle px-3 py-2 text-sm text-secondary">
           처리된 답변: {translatedComment}
         </p>
       ) : null}

@@ -38,7 +38,7 @@ function Grid({ eyebrow, title, tools, start }: { eyebrow: string; title: string
     <section>
       <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">{eyebrow}</p>
       <h2 className="mt-3 text-[24px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[30px]">{title}</h2>
-      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((t, i) => (
           <Link key={t.href} href={t.href} className="group relative flex min-h-[170px] min-w-0 flex-col justify-between bg-page p-6 transition duration-300 hover:bg-card sm:min-h-[200px] sm:p-7">
             <span className="flex items-center justify-between">
@@ -52,6 +52,11 @@ function Grid({ eyebrow, title, tools, start }: { eyebrow: string; title: string
               <span className="mt-2 block text-[14px] leading-relaxed text-secondary">{t.desc}</span>
             </span>
           </Link>
+        ))}
+        {/* 마지막 줄의 빈 칸: 선 색이 그대로 드러나지 않게 바탕색으로 채운다 */}
+        {tools.length % 2 === 1 ? <span aria-hidden className="hidden bg-page sm:block lg:hidden" /> : null}
+        {Array.from({ length: (3 - (tools.length % 3)) % 3 }, (_, i) => (
+          <span key={`fill-${i}`} aria-hidden className="hidden bg-page lg:block" />
         ))}
       </div>
     </section>

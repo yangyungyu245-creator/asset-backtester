@@ -102,7 +102,7 @@ export function InitialAllocationCard({
                     {item.ticker}
                   </span>
                 </div>
-                <label className="flex h-11 min-w-0 items-center rounded-md border border-border bg-card px-3 focus-within:ring-2 focus-within:ring-brand/30">
+                <label className="flex h-11 min-w-0 items-center rounded-md border border-border-strong bg-card px-3 focus-within:ring-2 focus-within:ring-brand/30">
                   <input
                     type="number"
                     min={0}
@@ -124,7 +124,7 @@ export function InitialAllocationCard({
           })}
 
           <div
-            className={`flex flex-col gap-2 rounded-xl border border-border bg-card p-4 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${
+            className={`flex flex-col gap-2 rounded-xl border border-border-strong bg-card p-4 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${
               isBalanced
                 ? "text-secondary"
                 : remaining > 0

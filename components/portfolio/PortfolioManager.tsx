@@ -173,13 +173,13 @@ function Modal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="surface w-full max-w-lg rounded-[24px] border border-border p-6 shadow-medium sm:p-7">
+      <div className="surface w-full max-w-lg rounded-none border border-border-strong p-6 shadow-medium sm:p-7">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-[20px] font-medium tracking-[-0.02em] text-primary">{title}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-secondary transition hover:bg-card-subtle hover:text-primary"
+            className="flex h-9 w-9 items-center justify-center rounded-[999px] text-secondary transition hover:bg-card-subtle hover:text-primary"
             aria-label="닫기"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -499,8 +499,8 @@ export function PortfolioManager() {
           <div className="mt-5 h-10 w-56 animate-pulse rounded-xl bg-card-subtle" />
         </div>
         <div className="grid gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
-          <div className="h-40 animate-pulse rounded-[24px] bg-card-subtle" />
-          <div className="h-96 animate-pulse rounded-[24px] bg-card-subtle" />
+          <div className="h-40 animate-pulse rounded-none bg-card-subtle" />
+          <div className="h-96 animate-pulse rounded-none bg-card-subtle" />
         </div>
         <p className="sr-only">포트폴리오를 불러오는 중입니다.</p>
       </div>
@@ -537,7 +537,7 @@ export function PortfolioManager() {
       ) : null}
 
       {portfolios.length === 0 ? (
-        <div className="rounded-[24px] border border-dashed border-border-strong px-6 py-14 text-center">
+        <div className="rounded-none border border-dashed border-border-strong px-6 py-14 text-center">
           <p className="text-[17px] font-medium text-primary">아직 포트폴리오가 없습니다</p>
           <p className="mt-2 text-[14px] leading-6 text-secondary">첫 포트폴리오를 만들고 보유 종목을 추가해 보세요.</p>
           <Button type="button" className="mt-6" onClick={openCreatePortfolio}>
@@ -564,14 +564,14 @@ export function PortfolioManager() {
                       setSelectedId(portfolio.id);
                     }
                   }}
-                  className={`min-w-0 cursor-pointer rounded-[20px] border p-5 text-left transition duration-300 ${
+                  className={`min-w-0 cursor-pointer rounded-none border p-5 text-left transition duration-300 ${
                     selected ? "surface border-border-strong shadow-medium" : "border-border hover:bg-card"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="flex items-center gap-2">
-                        <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${selected ? "bg-brand" : "bg-border-strong"}`} />
+                        <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-[999px] ${selected ? "bg-brand" : "bg-border"}`} />
                         <span className="truncate text-[16px] font-medium text-primary">{portfolio.name}</span>
                       </p>
                       <p className="mt-1 pl-3.5 text-[12px] tabular-nums text-secondary">{portfolio.holdings.length}개 종목</p>
@@ -613,7 +613,7 @@ export function PortfolioManager() {
 
                 return (
                   <>
-                    <div className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+                    <div className="surface min-w-0 rounded-none border border-border-strong p-5 shadow-medium sm:p-7">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0">
                           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">총 자산</p>
@@ -645,7 +645,7 @@ export function PortfolioManager() {
                         {selectedPortfolio.description ? ` · ${selectedPortfolio.description}` : ""}
                       </p>
 
-                      <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+                      <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong sm:grid-cols-3">
                         <Metric label="투자 원금" value={formatDisplayCurrency(selectedValues.totalCost, displayCurrency)} />
                         <Metric label="예상 연 배당" value={formatDisplayCurrency(selectedValues.annualDividend, displayCurrency)} />
                         <Metric label="월평균 배당" value={formatDisplayCurrency(selectedValues.monthlyDividend, displayCurrency)} />
@@ -671,7 +671,7 @@ export function PortfolioManager() {
                 );
               })()}
 
-              <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-7">
+              <section className="min-w-0 rounded-none border border-border-strong p-5 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-[18px] font-medium text-primary">
                     보유 종목 <span className="ml-1 text-[14px] tabular-nums text-secondary">{selectedPortfolio.holdings.length}</span>
@@ -701,7 +701,7 @@ export function PortfolioManager() {
                 )}
               </section>
 
-              <div className="flex flex-col items-start justify-between gap-3 rounded-[24px] border border-border p-5 sm:flex-row sm:items-center sm:p-6">
+              <div className="flex flex-col items-start justify-between gap-3 rounded-none border border-border-strong p-5 sm:flex-row sm:items-center sm:p-6">
                 <div className="min-w-0">
                   <p className="text-[15px] font-medium text-primary">이 구성을 10년 전에 샀다면?</p>
                   <p className="mt-1 text-[13px] text-secondary">지금 보유 비중 그대로 과거 수익률과 하락 폭을 계산합니다.</p>
@@ -775,7 +775,7 @@ export function PortfolioManager() {
               />
             </label>
             {tickerResults.length > 0 ? (
-              <div className="grid max-h-52 gap-1 overflow-y-auto rounded-2xl border border-border p-1.5">
+              <div className="grid max-h-52 gap-1 overflow-y-auto rounded-2xl border border-border-strong p-1.5">
                 {tickerResults.map((ticker) => {
                   const quote = quotes.get(ticker.ticker.toUpperCase());
                   const isUp = (quote?.changePercent ?? 0) >= 0;
@@ -888,7 +888,7 @@ export function PortfolioManager() {
 
 const labelClass = "grid gap-2 text-[13px] font-medium text-secondary";
 const inputClass =
-  "h-12 w-full rounded-xl border border-transparent bg-card-subtle px-4 text-[15px] font-medium text-primary outline-none transition focus:border-border-strong focus:bg-card focus-visible:outline-none";
+  "h-12 w-full rounded-xl border border-border-strong bg-card px-4 text-[15px] font-medium text-primary outline-none transition focus:border-shape-orange focus:bg-card focus-visible:outline-none";
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
@@ -928,7 +928,7 @@ function MonthlyDividendChart({
   const currentMonth = new Date().getMonth();
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-6">
+    <section className="min-w-0 rounded-none border border-border-strong p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-[15px] font-medium text-primary">월별 예상 배당금</h3>
         <span className="text-[11px] text-secondary">세전 · {displayCurrency}</span>
@@ -948,8 +948,8 @@ function MonthlyDividendChart({
                 {hasValue ? formatDividendAmount(amount, displayCurrency) : ""}
               </span>
               <div
-                className={`mt-1 w-full rounded-t-[4px] transition-all duration-300 ${
-                  hasValue ? (isCurrentMonth ? "bg-brand" : "bg-secondary opacity-50") : "bg-border-strong"
+                className={`mt-1 w-full rounded-none transition-all duration-300 ${
+                  hasValue ? (isCurrentMonth ? "bg-brand" : "bg-secondary opacity-50") : "bg-border"
                 }`}
                 style={{ height: barHeight }}
               />
@@ -1007,7 +1007,7 @@ function SectorBreakdown({
   if (sectorValues.length === 0) return null;
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-border p-5 sm:p-6">
+    <section className="min-w-0 rounded-none border border-border-strong p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-[15px] font-medium text-primary">분야별 비중</h3>
         <span className="text-[11px] text-secondary">{displayCurrency} 기준</span>
@@ -1028,7 +1028,7 @@ function SectorBreakdown({
         {sectorValues.map((item) => (
           <li key={item.sector} className="flex items-center justify-between gap-3 text-[13px]">
             <span className="flex min-w-0 items-center gap-2">
-              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: SECTOR_COLORS[item.sector] ?? SECTOR_COLORS["기타"] }} />
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-[999px]" style={{ backgroundColor: SECTOR_COLORS[item.sector] ?? SECTOR_COLORS["기타"] }} />
               <span className="truncate text-primary">{item.sector}</span>
             </span>
             <span className="shrink-0 tabular-nums text-secondary">

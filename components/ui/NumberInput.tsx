@@ -59,8 +59,8 @@ export function NumberInput({
         {label}
       </label>
       <div
-        className={`mt-2 flex h-12 items-center rounded-xl border bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card ${
-          isInvalid ? "border-up/60" : "border-transparent"
+        className={`mt-2 flex h-12 items-center rounded-xl border bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card ${
+          isInvalid ? "border-up" : "border-border-strong"
         }`}
       >
         <input

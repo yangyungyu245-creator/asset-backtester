@@ -21,7 +21,7 @@ function LineRow({ tag, title, note, line, valueText, color, annualLabel }: { ta
     <div className="grid min-w-0 gap-4 bg-card p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
       <div className="min-w-0">
         <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-secondary">
-          <span aria-hidden className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: color }} />
+          <span aria-hidden className="inline-block h-2 w-2 shrink-0 rounded-[999px]" style={{ background: color }} />
           {tag}
         </p>
         <p className="mt-2 truncate text-[16px] font-medium text-primary">{title}</p>
@@ -201,7 +201,7 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
 
   return (
     <div className="grid min-w-0 gap-6">
-      <section className="surface min-w-0 rounded-[24px] border border-border p-6 shadow-medium sm:p-7" aria-live="polite">
+      <section className="surface min-w-0 rounded-none border border-border-strong p-6 shadow-medium sm:p-7" aria-live="polite">
         <p className="truncate text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">
           {name} · {dotDate(r.startDate)} ~ {dotDate(r.endDate)}
         </p>
@@ -226,7 +226,7 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
         </p>
       </section>
 
-      <section className="grid min-w-0 gap-px overflow-hidden rounded-[24px] border border-border bg-border">
+      <section className="grid min-w-0 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong">
         {r.hasFx ? (
           <LineRow
             tag="A · Local, pre-tax"
@@ -258,14 +258,14 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
         />
       </section>
 
-      <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">Breakdown</p>
         <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">수익이 어디서 생기고 어디로 빠졌나</h2>
         <p className="mt-2 text-[13px] leading-6 text-secondary">넣은 돈에서 출발해 가격, 환율, 비용, 세금 순으로 더하고 뺀 결과가 손에 쥐는 돈입니다. 순서를 바꾸면 각 칸의 크기는 조금 달라집니다.</p>
         <div className="mt-6">
           <BreakdownBars r={r} />
         </div>
-        <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px] sm:grid-cols-2">
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px] sm:grid-cols-2">
           <Row k="매매 수수료" v={krwText(r.breakdown.costDetail.fee, true)} />
           {r.hasFx ? <Row k="환전 스프레드" v={krwText(r.breakdown.costDetail.fxSpread, true)} /> : null}
           <Row k={`배당세 영향 (${r.dividends.applied}회 배당)`} v={krwText(r.breakdown.taxDetail.dividendDrag, true)} />
@@ -274,7 +274,7 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
         </dl>
       </section>
 
-      <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">Equity curve</p>
         <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">자산이 걸어온 길</h2>
         <div className="mt-5">
@@ -283,10 +283,10 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
       </section>
 
       {tax.capitalGainsRate > 0 ? (
-        <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">Tax on sale</p>
           <h2 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-primary">기간 말 매도의 세금 계산</h2>
-          <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+          <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
             <Row k="판 금액 (매도일 환율 환산)" v={krwText(r.sale.proceeds)} />
             <Row k="산 금액 (세후 배당 재투자 포함)" v={krwText(r.sale.costBasis)} />
             <Row k="필요경비 (매도 수수료·거래세)" v={krwText(r.sale.deductibleExpenses)} />
@@ -299,10 +299,10 @@ export function AfterTaxResultView({ r, name, currency, kind, tax }: { r: AfterT
       ) : null}
 
       {notes.length > 0 ? (
-        <ul className="grid gap-2 rounded-2xl border border-border bg-card p-5 text-[13px] leading-6 text-secondary">
+        <ul className="grid gap-2 rounded-2xl border border-border-strong bg-card p-5 text-[13px] leading-6 text-secondary">
           {notes.map((t) => (
             <li key={t} className="flex gap-2">
-              <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-brand" />
+              <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-[999px] bg-brand" />
               <span className="min-w-0">{t}</span>
             </li>
           ))}

@@ -89,7 +89,7 @@ export default function AdvancedTickersPage() {
 
       <div className="mt-6">
         {loading ? (
-          <div className="rounded-2xl border border-border bg-card p-5 text-sm text-secondary shadow-subtle">
+          <div className="rounded-2xl border border-border-strong bg-card p-5 text-sm text-secondary shadow-subtle">
             종목 인덱스를 불러오는 중입니다.
           </div>
         ) : error ? (

@@ -99,7 +99,7 @@ export function FeedbackDetail({ id }: { id: string }) {
             목록으로
           </Button>
 
-          <article className="rounded-2xl border border-border bg-card p-5 shadow-subtle sm:p-7">
+          <article className="rounded-2xl border border-border-strong bg-card p-5 shadow-subtle sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded bg-brand/10 px-2 py-1 text-xs font-bold text-brand">
                 {CATEGORY_LABELS[summary.category]}
@@ -124,7 +124,7 @@ export function FeedbackDetail({ id }: { id: string }) {
               {formatDate(summary.created_at)}
             </time>
 
-            <div className="mt-6 rounded-xl border border-border bg-card-subtle p-4 text-sm leading-7 text-secondary">
+            <div className="mt-6 rounded-xl border border-border-strong bg-card-subtle p-4 text-sm leading-7 text-secondary">
               비공개 글입니다. 작성자만 본문을 열람할 수 있습니다.
             </div>
 
@@ -166,7 +166,7 @@ export function FeedbackDetail({ id }: { id: string }) {
         목록으로
       </Button>
 
-      <article className="rounded-2xl border border-border bg-card p-5 shadow-subtle sm:p-7">
+      <article className="rounded-2xl border border-border-strong bg-card p-5 shadow-subtle sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded bg-brand/10 px-2 py-1 text-xs font-bold text-brand">
             {CATEGORY_LABELS[post.category]}

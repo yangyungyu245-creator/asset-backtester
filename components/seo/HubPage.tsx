@@ -30,7 +30,7 @@ export function HubPage({
           {intro} {koDate(dataEnd)} 기준, 배당 재투자 수정주가로 계산했습니다.
         </p>
         {summary.length ? (
-          <div className="grid gap-1.5 rounded-2xl border border-border bg-card p-5 text-[15px] leading-relaxed text-primary">
+          <div className="grid gap-1.5 rounded-2xl border border-border-strong bg-card p-5 text-[15px] leading-relaxed text-primary">
             {summary.map((s) => (
               <p key={s}>{s}</p>
             ))}

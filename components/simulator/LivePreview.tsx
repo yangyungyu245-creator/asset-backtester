@@ -35,7 +35,7 @@ export function LivePreview({ result, years }: { result: SimpleSimulationResult;
 
   return (
     <aside className="lg:sticky lg:top-24" aria-live="polite">
-      <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+      <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
         <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{years}년 뒤 예상 자산</p>
         <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary">{won(result.finalValue)}</p>
         <p className={`mt-2 text-[14px] font-medium tabular-nums ${up ? "text-up" : "text-down"}`}>
@@ -60,12 +60,12 @@ export function LivePreview({ result, years }: { result: SimpleSimulationResult;
             평가금액
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-3 rounded-full bg-border-strong" />
+            <span className="h-1.5 w-3 rounded-full bg-border" />
             넣은 원금
           </span>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
           {[
             ["넣은 원금", won(result.totalContributions)],
             ["불어난 돈", won(result.totalReturn)],

@@ -86,7 +86,7 @@ export function WatchlistButton({ symbol, className }: WatchlistButtonProps) {
       aria-label={isWatched ? "관심종목 해제" : "관심종목 추가"}
       className={
         className ??
-        "inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60"
+        "inline-flex h-10 items-center justify-center rounded-lg border border-border-strong px-4 text-sm font-bold text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-brand/35 disabled:opacity-60"
       }
     >
       <span className={isWatched ? "text-up" : "text-secondary"} aria-hidden="true">

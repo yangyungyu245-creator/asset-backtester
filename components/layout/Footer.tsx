@@ -40,10 +40,12 @@ const columns: { title: string; links: [string, string][] }[] = [
   },
 ];
 
+const footLink = "w-fit border-b border-transparent text-[14px] text-primary transition-colors hover:border-border-strong";
+
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-16 sm:px-6">
+    <footer className="mt-24 border-t border-border-strong">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6">
         <div className="grid gap-12 md:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div className="grid content-start gap-4">
             <Wordmark />
@@ -54,10 +56,10 @@ export function Footer() {
             </p>
           </div>
           {columns.map((c) => (
-            <nav key={c.title} aria-label={c.title} className="grid content-start gap-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-secondary">{c.title}</p>
+            <nav key={c.title} aria-label={c.title} className="grid content-start gap-2.5">
+              <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.2em] text-primary">{c.title}</p>
               {c.links.map(([href, label]) => (
-                <Link key={href} href={href} className="w-fit text-[14px] text-secondary transition hover:text-primary">
+                <Link key={href} href={href} className={footLink}>
                   {label}
                 </Link>
               ))}
@@ -65,7 +67,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-[12px] leading-relaxed text-secondary md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border-strong pt-5 text-[12px] leading-relaxed text-secondary md:flex-row md:items-center md:justify-between">
           <p>데이터 Yahoo Finance · 매주 월요일 03:00(KST) 자동 갱신 · 과거 데이터 기반 추정이며 실제 투자 결과를 보장하지 않습니다.</p>
           <p className="shrink-0">
             <Link href="/about" className="transition hover:text-primary">
@@ -76,7 +78,7 @@ export function Footer() {
               이용약관
             </Link>
             <span className="mx-2">·</span>
-            <Link href="/privacy" className="font-medium text-primary/80 transition hover:text-primary">
+            <Link href="/privacy" className="font-bold text-primary">
               개인정보처리방침
             </Link>
             <span className="mx-2">·</span>

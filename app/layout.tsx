@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { GrainDefs } from "@/components/geo/Shapes";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="dark">
+    <html lang="ko" className="light">
       <head>
         {/* Pretendard: 쓰인 글자만 받는 dynamic subset (첫 화면 수십 KB) */}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
@@ -72,6 +73,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <GrainDefs />
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">

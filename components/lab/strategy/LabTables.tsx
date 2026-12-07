@@ -55,7 +55,7 @@ export function WarningBox({ warnings }: { warnings: Warning[] }) {
   return (
     <section className="grid gap-3" aria-live="polite">
       {warns.length > 0 ? (
-        <div className="rounded-[20px] border border-brand/40 bg-brand-bg p-5 sm:p-6">
+        <div className="rounded-none border border-brand/40 bg-brand-bg p-5 sm:p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand">Check · 경고 {warns.length}건</p>
           <ul className="mt-4 grid gap-4">
             {warns.map((w) => (
@@ -68,7 +68,7 @@ export function WarningBox({ warnings }: { warnings: Warning[] }) {
         </div>
       ) : null}
       {notes.length > 0 ? (
-        <div className="rounded-[20px] border border-border bg-card p-5 sm:p-6">
+        <div className="rounded-none border border-border-strong bg-card p-5 sm:p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">Note · 읽을 때 알아 둘 점</p>
           <ul className="mt-4 grid gap-4">
             {notes.map((w) => (
@@ -281,7 +281,7 @@ export function SensitivityTable({ report, userMonths }: { report: RobustnessRep
               <td className="px-3 py-2.5 text-left text-[13px] tabular-nums text-primary">
                 <span className={mine ? "font-semibold" : ""}>{r.months}</span>
                 {mine ? <span className="ml-2 rounded-full border border-border-strong px-2 py-0.5 text-[10px] text-primary">지금 설정</span> : null}
-                {picked ? <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-[10px] text-secondary">표본 내 1등</span> : null}
+                {picked ? <span className="ml-2 rounded-full border border-border-strong px-2 py-0.5 text-[10px] text-secondary">표본 내 1등</span> : null}
               </td>
               <td className={`${TD} ${tone(r.full.cagr)}`}>{signedPct(r.full.cagr)}</td>
               <td className={`${TD} text-down`}>{pct(r.full.maxDrawdown)}</td>
@@ -290,7 +290,7 @@ export function SensitivityTable({ report, userMonths }: { report: RobustnessRep
                 <div className="flex items-center gap-2">
                   <span className="w-9 shrink-0 text-right text-[13px] tabular-nums text-primary">{r.full.sharpe.toFixed(2)}</span>
                   <span className="h-1.5 min-w-[60px] flex-1 overflow-hidden rounded-full bg-card-subtle">
-                    <span className={`block h-full rounded-full ${mine ? "bg-primary" : "bg-border-strong"}`} style={{ width: `${width}%` }} />
+                    <span className={`block h-full rounded-full ${mine ? "bg-primary" : "bg-border"}`} style={{ width: `${width}%` }} />
                   </span>
                 </div>
               </td>
@@ -334,7 +334,7 @@ export function LuckCard({ report }: { report: RobustnessReport }) {
             <div className="min-w-0">
               <p className="truncate text-[12px] text-secondary">{b.label}</p>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-card-subtle">
-                <div className={`h-full rounded-full ${b.strong ? "bg-primary" : "bg-border-strong"}`} style={{ width: `${Math.max(2, (Math.max(0, b.v) / max) * 100)}%` }} />
+                <div className={`h-full rounded-full ${b.strong ? "bg-primary" : "bg-border"}`} style={{ width: `${Math.max(2, (Math.max(0, b.v) / max) * 100)}%` }} />
               </div>
             </div>
             <p className="text-right text-[15px] font-semibold tabular-nums text-primary">{b.v.toFixed(2)}</p>
@@ -346,7 +346,7 @@ export function LuckCard({ report }: { report: RobustnessReport }) {
         <span className="font-medium tabular-nums text-primary">{l.nullHurdle.toFixed(2)}</span> 정도가 우연히 나옵니다. 주식은 시장이 오른 것만으로 샤프가 0보다
         높으므로, 규칙의 몫은 매수 후 보유와의 차이 <span className="font-medium tabular-nums text-primary">{signedNum(edge)}</span>로 보는 편이 공정합니다.
       </p>
-      <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[12px] sm:grid-cols-2">
+      <dl className="grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[12px] sm:grid-cols-2">
         <div className="flex items-center justify-between gap-3 bg-card px-4 py-3">
           <dt className="min-w-0 text-secondary">최고값 계수 (표준정규 {l.trials}개의 최대 기대값)</dt>
           <dd className="shrink-0 tabular-nums text-primary">{l.factor.toFixed(3)}</dd>

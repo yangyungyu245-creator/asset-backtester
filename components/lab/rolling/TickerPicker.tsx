@@ -56,7 +56,7 @@ export function TickerPicker({ label, value, onChange, presets, hint }: { label:
             onClick={() => pick(p.ticker)}
             aria-pressed={value === p.ticker}
             className={`rounded-full px-3 py-1.5 text-[13px] transition ${
-              value === p.ticker ? "bg-primary font-semibold text-page" : "border border-border text-secondary hover:text-primary"
+              value === p.ticker ? "bg-primary font-semibold text-page" : "border border-border-strong text-secondary hover:text-primary"
             }`}
           >
             {p.label}
@@ -77,7 +77,7 @@ export function TickerPicker({ label, value, onChange, presets, hint }: { label:
           }}
           placeholder="다른 종목 검색 (이름 또는 티커)"
           aria-label={`${label} 검색`}
-          className="h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card"
+          className="h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card"
         />
         {open && query.trim() ? (
           <ul className="absolute left-0 right-0 top-[52px] z-20 max-h-72 overflow-y-auto rounded-xl border border-border-strong bg-card p-1 shadow-medium">

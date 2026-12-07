@@ -67,7 +67,7 @@ const DEFAULTS: S = {
 function GroupTitle({ color, children }: { color?: string; children: string }) {
   return (
     <h3 className="flex items-center gap-2 text-[15px] font-medium text-primary sm:col-span-2">
-      {color ? <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: color }} /> : null}
+      {color ? <span className="inline-block h-2.5 w-2.5 rounded-[999px]" style={{ background: color }} /> : null}
       {children}
     </h3>
   );
@@ -144,7 +144,7 @@ export function CompareCalculator() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="grid min-w-0 gap-6">
-        <div className="grid gap-5 rounded-[24px] border border-border bg-card p-5 sm:grid-cols-2 sm:p-7">
+        <div className="grid gap-5 rounded-none border border-border-strong bg-card p-5 sm:grid-cols-2 sm:p-7">
           <GroupTitle>공통 조건</GroupTitle>
           <Field label="지금 가진 현금" value={s.cash} onChange={set("cash")} suffix="만원" step={1000} hint={`${manHint(s.cash)} · 세 경우 모두 이 돈으로 시작합니다`} />
           <Field label="매달 주거·저축에 쓰는 돈" value={s.budget} onChange={set("budget")} suffix="만원" step={10} hint="대출 상환·월세를 내고 남는 돈은 투자한다고 봅니다" />
@@ -198,7 +198,7 @@ export function CompareCalculator() {
           </details>
         </div>
 
-        <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <Eyebrow>Net worth path</Eyebrow>
           <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">해마다 순자산은 이렇게 달라집니다</h2>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-secondary">
@@ -231,11 +231,11 @@ export function CompareCalculator() {
           </p>
         </section>
 
-        <section className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <section className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <Eyebrow>Cost breakdown</Eyebrow>
           <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">{r.years}년 동안 나가는 돈</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
-            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
               <Row label="매매 — 취득세 등" sub={`세율 ${pct(r.acq.rate)} + 지방교육세${s.over85 ? " + 농특세" : ""}`} value={won(r.buy.acquisition)} />
               <Row label="중개보수 (살 때+팔 때)" sub="상한 요율 기준" value={won(r.buy.brokerBuy + r.buy.brokerSell)} />
               <Row label="대출 이자 합계" value={won(r.buy.interestTotal)} />
@@ -243,12 +243,12 @@ export function CompareCalculator() {
               <Row label="양도세" sub={r.buy.cgt.exempt ? "1세대 1주택 비과세" : r.buy.cgt.gain <= 0 ? "차익 없음" : `과세 대상 차익 ${won(r.buy.cgt.taxableGain)}`} value={won(r.buy.cgt.total)} />
               <Row label="파는 값" sub={`남은 대출 ${won(r.buy.loanBalance)}`} value={won(r.buy.salePrice)} />
             </dl>
-            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
               <Row label="전세 — 중개보수" value={won(r.jeonse.broker)} />
               <Row label="전세대출 이자 합계" value={won(r.jeonse.interestTotal)} />
               <Row label="마지막 보증금" sub="재계약 때 오른 만큼 더 냄" value={won(r.jeonse.depositEnd)} />
             </dl>
-            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+            <dl className="grid content-start gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
               <Row label="월세 — 중개보수" value={won(r.rent.broker)} />
               <Row label="월세 합계" value={won(r.rent.rentTotal)} />
               <Row label="마지막 월세" value={won(r.rent.rentEnd)} />
@@ -258,7 +258,7 @@ export function CompareCalculator() {
       </div>
 
       <aside className="min-w-0 lg:sticky lg:top-24" aria-live="polite">
-        <div className="surface rounded-[24px] border border-border p-6 shadow-medium">
+        <div className="surface rounded-none border border-border-strong p-6 shadow-medium">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">{r.years}년 뒤 순자산</p>
           <p className="mt-3 text-[15px] text-secondary">
             이 가정에서는 <span className="font-semibold text-primary">{best.name}</span>가 가장 많이 남습니다
@@ -268,12 +268,12 @@ export function CompareCalculator() {
               <div key={i.key} className="min-w-0">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="flex items-center gap-2 text-[13px] text-secondary">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: COLOR[i.key] }} />
+                    <span className="inline-block h-2.5 w-2.5 rounded-[999px]" style={{ background: COLOR[i.key] }} />
                     {i.name}
                   </span>
                   <span className="text-[20px] font-semibold tabular-nums tracking-[-0.02em] text-primary">{won(i.res.netWorth)}</span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-border-strong">
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-border">
                   <div className="h-full rounded-full" style={{ width: `${Math.max(2, (Math.max(0, i.res.netWorth) / maxAbs) * 100)}%`, background: COLOR[i.key] }} />
                 </div>
                 {i.key !== best.key ? (
@@ -290,7 +290,7 @@ export function CompareCalculator() {
             <p className="mt-1 text-[26px] font-semibold tabular-nums tracking-[-0.02em] text-primary">{beText(r.beJeonse)}</p>
             <p className="mt-1 text-[13px] leading-5 text-secondary">집값이 해마다 이보다 많이 오르면 전세보다 매매가 유리합니다.</p>
           </div>
-          <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+          <dl className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
             <Row label="월세와 비교한 손익분기" value={beText(r.beRent)} />
             <Row label="지금 넣은 집값 상승률 가정" value={`연 ${s.growthPct}%`} />
             <Row

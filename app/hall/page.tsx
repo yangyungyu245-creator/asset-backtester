@@ -102,7 +102,7 @@ function Holdings({ score, limit = 4 }: { score: HallScore; limit?: number }) {
   return (
     <span className="flex flex-wrap gap-1">
       {sorted.slice(0, limit).map((h) => (
-        <span key={h.ticker} className="rounded-full border border-border px-2 py-0.5 text-[11px] text-secondary">
+        <span key={h.ticker} className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] text-secondary">
           {h.name} <span className="tabular-nums">{Math.round(h.weight)}%</span>
         </span>
       ))}
@@ -132,7 +132,7 @@ function ForwardBoard({ entries }: { entries: Entry[] }) {
   return (
     <>
       {ranked.length === 0 ? (
-        <div className="grid justify-items-center gap-3 rounded-[24px] border border-border bg-card px-6 py-16 text-center">
+        <div className="grid justify-items-center gap-3 rounded-none border border-border-strong bg-card px-6 py-16 text-center">
           <p className="text-[20px] font-medium text-primary">아직 {MIN_RANK_DAYS}일을 넘긴 출품작이 없어요</p>
           <p className="max-w-md text-[14px] leading-6 text-secondary">
             등록하고 {MIN_RANK_DAYS}일이 지나야 순위에 오릅니다. 며칠의 등락은 실력이 아니라 우연에 가깝기 때문이에요.
@@ -192,7 +192,7 @@ function ForwardBoard({ entries }: { entries: Entry[] }) {
                 <li key={e.id} className="min-w-0">
                   <Link
                     href={`/board/free/${e.id}`}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 transition hover:border-border-strong"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-card px-4 py-3.5 transition hover:border-border-strong"
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-medium text-primary">{e.title}</span>
@@ -298,7 +298,7 @@ export default async function HallPage({ searchParams }: { searchParams: { sort?
       </nav>
 
       {entries.length === 0 ? (
-        <div className="grid justify-items-center gap-3 rounded-[24px] border border-border bg-card px-6 py-20 text-center">
+        <div className="grid justify-items-center gap-3 rounded-none border border-border-strong bg-card px-6 py-20 text-center">
           <p className="text-[20px] font-medium text-primary">아직 출품작이 없어요</p>
           <p className="max-w-md text-[14px] leading-6 text-secondary">
             첫 번째로 이름을 올려 보세요. 1위 자리가 비어 있습니다.
@@ -314,7 +314,7 @@ export default async function HallPage({ searchParams }: { searchParams: { sort?
               <li key={e.id}>
                 <Link
                   href={`/board/free/${e.id}`}
-                  className={`surface flex h-full flex-col gap-4 rounded-[24px] border p-6 transition hover:-translate-y-0.5 ${
+                  className={`surface flex h-full flex-col gap-4 rounded-none border p-6 transition hover:-translate-y-0.5 ${
                     i === 0 ? "border-brand/40 shadow-glow" : "border-border shadow-medium"
                   }`}
                 >
@@ -413,7 +413,7 @@ export default async function HallPage({ searchParams }: { searchParams: { sort?
               <Link
                 key={s.slug}
                 href={`/strategies/${s.slug}`}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 transition hover:border-border-strong"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-card px-4 py-3.5 transition hover:border-border-strong"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-medium text-primary">{s.title}</span>

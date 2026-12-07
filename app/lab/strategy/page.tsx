@@ -65,7 +65,7 @@ export default function StrategyLabPage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">계산 방법</h2>
         <ul className="grid gap-2 text-[13px] leading-6 text-secondary">
           <li>· 가격은 배당을 재투자한 것으로 보는 일별 수정종가입니다. 여러 종목을 쓰면 모두 거래된 날만 사용합니다.</li>
@@ -81,12 +81,12 @@ export default function StrategyLabPage() {
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <p className="font-semibold text-primary">규칙 없이 그냥 들고 있었다면?</p>
           <p className="mt-1 text-sm text-secondary">종목과 기간을 정해 적립식·거치식 결과를 계산해 볼 수 있습니다.</p>

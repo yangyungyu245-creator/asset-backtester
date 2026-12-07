@@ -107,7 +107,7 @@ export function EquityChart({ dates, strategy, benchmark, splitIndex, strategyLa
           ))}
         </div>
         <div
-          className="relative h-[260px] min-w-0 flex-1 touch-pan-y overflow-hidden rounded-xl border border-border sm:h-[340px]"
+          className="relative h-[260px] min-w-0 flex-1 touch-pan-y overflow-hidden rounded-xl border border-border-strong sm:h-[340px]"
           onPointerMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             if (rect.width > 0) setHover(Math.round(((e.clientX - rect.left) / rect.width) * (n - 1)));
@@ -132,7 +132,7 @@ export function EquityChart({ dates, strategy, benchmark, splitIndex, strategyLa
           ) : null}
           {h !== null ? (
             <div
-              className="pointer-events-none absolute bottom-2 rounded-lg border border-border bg-card px-3 py-2 text-[11px] tabular-nums shadow-medium"
+              className="pointer-events-none absolute bottom-2 rounded-lg border border-border-strong bg-card px-3 py-2 text-[11px] tabular-nums shadow-medium"
               style={h / (n - 1) > 0.5 ? { right: `${(1 - h / (n - 1)) * 100 + 1}%` } : { left: `${(h / (n - 1)) * 100 + 1}%` }}
             >
               <p className="text-secondary">{dates[h]}</p>

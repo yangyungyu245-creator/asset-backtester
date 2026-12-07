@@ -113,7 +113,7 @@ export default function StrategyPage({ params }: Props) {
         </div>
         <div className="flex flex-wrap gap-1.5">
           {r.holdings.map((h) => (
-            <Link key={h.ticker} href={`/stocks/${h.slug}`} className="rounded-full border border-border px-3 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary">
+            <Link key={h.ticker} href={`/stocks/${h.slug}`} className="rounded-full border border-border-strong px-3 py-1.5 text-[13px] text-secondary transition hover:border-border-strong hover:text-primary">
               {h.name} <span className="tabular-nums text-primary">{h.weight}%</span>
             </Link>
           ))}
@@ -124,7 +124,7 @@ export default function StrategyPage({ params }: Props) {
           <Stat label="최대 낙폭" value={`-${drop(r.mdd)}`} tone="down" sub="월말 기준" />
           <Stat label="10년 적립식" value={pct(r.dca, 0)} tone={toneOf(r.dca)} sub="매달 같은 금액" />
         </div>
-        <div className="grid gap-1.5 rounded-2xl border border-border bg-card p-5 text-[15px] leading-relaxed text-primary">
+        <div className="grid gap-1.5 rounded-2xl border border-border-strong bg-card p-5 text-[15px] leading-relaxed text-primary">
           {facts.map((f) => (
             <p key={f}>{f}</p>
           ))}
@@ -192,7 +192,7 @@ export default function StrategyPage({ params }: Props) {
         <FaqBlock items={faqItems} />
       </Section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-semibold text-primary">내 비중으로 바꿔서 돌려보기</p>
           <p className="mt-1 text-sm text-secondary">시작일·적립 금액·비중을 바꾸거나, 내 포트폴리오를 명예의 전당에 올려 순위를 확인해 보세요.</p>

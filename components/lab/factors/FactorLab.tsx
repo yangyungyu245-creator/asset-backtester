@@ -54,7 +54,7 @@ function shiftMonth(month: string, delta: number): string {
 
 function Segment<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { key: T; label: string }[]; label: string }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full flex-wrap rounded-[22px] bg-card-subtle p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full flex-wrap rounded-none bg-card-subtle p-1">
       {options.map((o) => (
         <button
           key={o.key}
@@ -218,12 +218,12 @@ export function FactorLab() {
   }, [result, view]);
 
   const inputCls =
-    "h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card";
+    "h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-4 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-shape-orange focus:bg-card";
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
       {/* ---------- 입력 ---------- */}
-      <div className="grid min-w-0 gap-6 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <div className="grid min-w-0 gap-6 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <div className="grid gap-3">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">01 대상</p>
           <Segment
@@ -261,7 +261,7 @@ export function FactorLab() {
                           <span className="block truncate text-[14px] font-medium text-primary">{t.name_ko || t.name}</span>
                           <span className="block truncate text-[12px] text-secondary">{t.ticker}</span>
                         </span>
-                        {!ok ? <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-secondary">{blockReason(t)}</span> : null}
+                        {!ok ? <span className="shrink-0 rounded-full border border-border-strong px-2 py-0.5 text-[11px] text-secondary">{blockReason(t)}</span> : null}
                       </button>
                     </li>
                   );
@@ -275,7 +275,7 @@ export function FactorLab() {
                 key={t}
                 type="button"
                 onClick={() => addTicker(metaOf[t])}
-                className="rounded-full border border-border px-3 py-1 text-[12px] text-secondary transition hover:border-border-strong hover:text-primary"
+                className="rounded-full border border-border-strong px-3 py-1 text-[12px] text-secondary transition hover:border-border-strong hover:text-primary"
               >
                 {t}
               </button>
@@ -367,12 +367,12 @@ export function FactorLab() {
       {/* ---------- 결과 ---------- */}
       <div className="grid min-w-0 gap-6" aria-live="polite">
         {loadError ? (
-          <div className="rounded-[24px] border border-border bg-card p-6">
+          <div className="rounded-none border border-border-strong bg-card p-6">
             <p className="text-[17px] font-medium text-primary">자료를 불러오지 못했어요</p>
             <p className="mt-2 text-[14px] text-secondary">{loadError}</p>
           </div>
         ) : !result ? (
-          <div className="grid gap-3 rounded-[24px] border border-border bg-card p-6">
+          <div className="grid gap-3 rounded-none border border-border-strong bg-card p-6">
             {mode === "portfolio" && ready && (active.length < 2 || !(weightSum > 0)) ? (
               <p className="text-[14px] text-secondary">포트폴리오는 종목 2개 이상과 0보다 큰 비중이 필요합니다.</p>
             ) : (
@@ -383,13 +383,13 @@ export function FactorLab() {
             )}
           </div>
         ) : !result.ok ? (
-          <div className="rounded-[24px] border border-border bg-card p-6">
+          <div className="rounded-none border border-border-strong bg-card p-6">
             <p className="text-[17px] font-medium text-primary">이 기간으로는 계산하지 않았어요</p>
             <p className="mt-2 text-[14px] leading-7 text-secondary">{result.reason} 기간을 늘리거나 더 오래 상장된 종목을 골라 주세요.</p>
           </div>
         ) : (
           <>
-            <div className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-7">
+            <div className="surface min-w-0 rounded-none border border-border-strong p-5 shadow-medium sm:p-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">Return attribution</p>
               <p className="mt-2 truncate text-[15px] font-medium text-primary">{title}</p>
               <p className="mt-1 text-[12px] tabular-nums text-secondary">
@@ -397,7 +397,7 @@ export function FactorLab() {
                 {result.skippedMonths > 0 ? ` · 자료 없는 ${result.skippedMonths}개월 제외` : ""}
               </p>
 
-              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong sm:grid-cols-4">
                 <div className="min-w-0 bg-card px-4 py-3.5">
                   <dt className="text-[12px] text-secondary">누적 수익률</dt>
                   <dd className={`mt-1 truncate text-[20px] font-semibold tabular-nums ${toneClass(result.decomposition.total)}`}>{signedPct(result.decomposition.total)}</dd>
@@ -446,7 +446,7 @@ export function FactorLab() {
               </p>
             </div>
 
-            <div className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+            <div className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
               <h2 className="mb-4 text-[17px] font-medium text-primary">요인별 민감도 (베타)</h2>
               <BetaTable result={result} />
             </div>

@@ -54,7 +54,7 @@ export function RangeWithNumber({
           onChange={(event) => update(Number(event.target.value))}
           className="range-premium min-w-0"
         />
-        <label className="flex h-12 min-w-0 items-center rounded-xl border border-transparent bg-card-subtle px-4 transition focus-within:border-border-strong focus-within:bg-card">
+        <label className="flex h-12 min-w-0 items-center rounded-xl border border-border-strong bg-card px-4 transition focus-within:border-shape-orange focus-within:bg-card">
           <input
             id={id}
             type="number"

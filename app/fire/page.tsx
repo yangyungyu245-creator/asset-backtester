@@ -61,12 +61,12 @@ export default function FirePage() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-semibold text-primary">수익률 가정이 맞는지, 과거 데이터로 확인해 보세요</p>
           <p className="mt-1 text-sm text-secondary">내 포트폴리오가 지난 10년 동안 실제로 연 몇 %였는지 계산할 수 있습니다.</p>

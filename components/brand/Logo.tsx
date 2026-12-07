@@ -1,19 +1,15 @@
 import { SITE_NAME_EN } from "@/lib/site";
-/** 파이어족(FIREZOK) 마크: 불꽃을 위로 오르는 차트 선으로 그린 것. */
-export function LogoMark({ size = 22, className }: { size?: number; className?: string }) {
+
+/**
+ * 파이어족(FIREZOK) 마크 — 지오메트릭 판. 네모 타일 안에 삼각형 불꽃과 반원 그릇(화로).
+ * 타일과 그릇 색은 테마를 따라 뒤집히고, 불꽃은 언제나 브랜드 주황이다.
+ */
+export function LogoMark({ size = 24, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="fl-mark" x1="4" y1="22" x2="20" y2="2" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FF6B35" />
-          <stop offset="1" stopColor="#FFC29E" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12 2.5c.6 3.1 3.9 4.9 5.2 8 1.6 3.8-.4 8.9-5.2 9.9-4.6 1-8.4-2.4-8.2-6.6.1-2.6 1.6-4.3 3-5.4.2 1.6.9 2.8 2.1 3.4-.4-3.7.9-6.8 3.1-9.3Z"
-        fill="url(#fl-mark)"
-      />
-      <path d="M8.4 16.2l2.3-2.4 1.9 1.6 3.2-3.6" stroke="#0B0B0F" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
+      <rect width="24" height="24" fill="var(--text-primary)" />
+      <path d="M12 3.5L18.6 12.6H5.4Z" fill="#FF6B35" />
+      <path d="M4.5 14.2H19.5A7.5 7.5 0 0 1 4.5 14.2Z" fill="var(--bg-page)" />
     </svg>
   );
 }
@@ -22,7 +18,7 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className="text-[13px] font-semibold tracking-[0.22em] text-primary">{SITE_NAME_EN}</span>
+      <span className="text-[15px] font-extrabold tracking-[0.16em] text-primary">{SITE_NAME_EN}</span>
     </span>
   );
 }

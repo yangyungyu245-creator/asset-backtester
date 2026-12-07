@@ -82,13 +82,13 @@ export default function RealEstateToolPage() {
           상환표와 DSR 한도 계산기가 있습니다.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-[13px]">
-          <a href="#compare" className="rounded-full border border-border px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
+          <a href="#compare" className="rounded-full border border-border-strong px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
             전세 vs 월세 vs 매매
           </a>
-          <a href="#loan" className="rounded-full border border-border px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
+          <a href="#loan" className="rounded-full border border-border-strong px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
             대출 상환·DSR
           </a>
-          <a href="#rules" className="rounded-full border border-border px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
+          <a href="#rules" className="rounded-full border border-border-strong px-3 py-1.5 text-secondary transition hover:border-border-strong hover:text-primary">
             적용한 제도 값
           </a>
         </div>
@@ -110,14 +110,14 @@ export default function RealEstateToolPage() {
         <LoanCalculator />
       </section>
 
-      <section id="rules" className="min-w-0 scroll-mt-24 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+      <section id="rules" className="min-w-0 scroll-mt-24 rounded-none border border-border-strong bg-card p-5 sm:p-7">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Rules applied · {R.year}</p>
         <h2 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-primary sm:text-[26px]">이 계산기에 넣은 제도 값</h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-7 text-secondary">
           {R.asOf}에 확인한 {R.year}년 기준입니다. 2026년 8월 정부가 발표한 세제개편안(양도세 장기보유특별공제를 거주 중심으로 개편 등, 2027년 이후 양도분)은 국회 통과 여부를
           확인하지 못해 반영하지 않았습니다.
         </p>
-        <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border text-[13px]">
+        <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border-strong bg-border-strong text-[13px]">
           {ruleRows.map((x) => (
             <div key={x.k} className="grid gap-1 bg-card px-4 py-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4">
               <dt className="text-secondary">{x.k}</dt>
@@ -135,7 +135,7 @@ export default function RealEstateToolPage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <div className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">REITs · Indirect</p>
           <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">부동산에 간접 투자하는 방법</h2>
           <p className="mt-3 text-[14px] leading-7 text-secondary">
@@ -144,7 +144,7 @@ export default function RealEstateToolPage() {
           </p>
           <Link
             href="/stocks/xlre"
-            className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border px-4 py-3 text-[14px] text-primary transition hover:border-border-strong hover:bg-card-subtle"
+            className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border-strong px-4 py-3 text-[14px] text-primary transition hover:border-border-strong hover:bg-card-subtle"
           >
             <span className="min-w-0 truncate">
               XLRE · 부동산 섹터 ETF <span className="text-secondary">(S&amp;P500 안의 리츠·부동산 기업)</span>
@@ -153,7 +153,7 @@ export default function RealEstateToolPage() {
           </Link>
           <p className="mt-3 text-[12px] leading-5 text-secondary">리얼티인컴(O), 뱅가드 리츠 ETF(VNQ), 국내 상장 리츠는 아직 데이터에 없습니다.</p>
         </div>
-        <div className="min-w-0 rounded-[24px] border border-border bg-card p-5 sm:p-7">
+        <div className="min-w-0 rounded-none border border-border-strong bg-card p-5 sm:p-7">
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">Not included</p>
           <h2 className="mt-3 text-[20px] font-medium tracking-[-0.02em] text-primary">실제 아파트 가격 데이터는 아직 없습니다</h2>
           <p className="mt-3 text-[14px] leading-7 text-secondary">
@@ -171,12 +171,12 @@ export default function RealEstateToolPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section className="rounded-2xl border border-border-strong bg-card p-5 sm:p-6">
         <h2 className="mb-4 text-lg font-semibold text-primary">자주 묻는 질문</h2>
         <FaqBlock items={faq} />
       </section>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <p className="font-semibold text-primary">투자 수익률 가정이 현실적인지 과거 데이터로 확인해 보세요</p>
           <p className="mt-1 text-sm text-secondary">보증금을 굴렸을 때의 수익률은 결과를 크게 바꿉니다. 실제 자산의 과거 연평균 수익률과 낙폭을 볼 수 있습니다.</p>

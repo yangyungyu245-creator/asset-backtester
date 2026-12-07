@@ -82,7 +82,7 @@ export function RequestBoard({
               setVisibleCount(20);
             }}
             placeholder="이미 누가 요청했는지 확인하세요..."
-            className="h-11 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-sm text-primary outline-none transition focus:ring-2 focus:ring-brand/30"
+            className="h-11 min-w-0 flex-1 rounded-md border border-border-strong bg-card px-3 text-sm text-primary outline-none transition focus:ring-2 focus:ring-brand/30"
           />
           <Button type="button" onClick={() => openForm()} className="sm:w-auto">
             + 새 요청 작성
@@ -148,7 +148,7 @@ export function RequestBoard({
           aria-modal="true"
           aria-labelledby="requestFormTitle"
         >
-          <div className="mx-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-strong sm:rounded-2xl">
+          <div className="mx-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border-strong bg-card p-5 shadow-strong sm:rounded-2xl">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm text-secondary">
@@ -164,7 +164,7 @@ export function RequestBoard({
               <button
                 type="button"
                 onClick={closeForm}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-xl leading-none text-secondary transition hover:bg-card-subtle hover:text-primary"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong text-xl leading-none text-secondary transition hover:bg-card-subtle hover:text-primary"
                 aria-label="요청 작성 닫기"
               >
                 ×

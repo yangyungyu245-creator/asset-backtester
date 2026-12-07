@@ -49,7 +49,7 @@ function SectionHead({ eyebrow, title, count, action }: { eyebrow: string; title
 
 function Empty({ title, desc, actions }: { title: string; desc: string; actions: { href: string; label: string; primary?: boolean }[] }) {
   return (
-    <div className="rounded-[24px] border border-dashed border-border-strong px-6 py-10 text-center">
+    <div className="rounded-none border border-dashed border-border-strong px-6 py-10 text-center">
       <p className="text-[15px] font-medium text-primary">{title}</p>
       <p className="mt-2 text-[13px] leading-6 text-secondary">{desc}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -87,7 +87,7 @@ export function MyPageView({ displayName, email, joinedAt, watchlist, savedSimul
         <div className="mt-5 flex min-w-0 items-center gap-4 sm:gap-5">
           <span
             aria-hidden
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border-strong text-[20px] font-medium text-primary sm:h-16 sm:w-16 sm:text-[22px]"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[999px] border border-border-strong text-[20px] font-medium text-primary sm:h-16 sm:w-16 sm:text-[22px]"
           >
             {initial}
           </span>
@@ -100,7 +100,7 @@ export function MyPageView({ displayName, email, joinedAt, watchlist, savedSimul
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-border bg-border lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong lg:grid-cols-4">
           {tiles.map((t) => (
             <Link key={t.no} href={t.href} className="group relative flex min-h-[132px] flex-col justify-between bg-page p-5 transition duration-300 hover:bg-card sm:min-h-[160px] sm:p-6">
               <span className="flex items-center justify-between">
@@ -121,7 +121,7 @@ export function MyPageView({ displayName, email, joinedAt, watchlist, savedSimul
       <section id="watchlist" className="scroll-mt-24">
         <SectionHead eyebrow="Watchlist" title="관심종목" count={watchlist.length} action={{ href: "/search", label: "종목 추가" }} />
         {watchlist.length > 0 ? (
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[24px] border border-border bg-border sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-none border border-border-strong bg-border-strong sm:grid-cols-2">
             {watchlist.map((row) => (
               <Link
                 key={row.id}
@@ -155,7 +155,7 @@ export function MyPageView({ displayName, email, joinedAt, watchlist, savedSimul
       <section id="saved" className="scroll-mt-24">
         <SectionHead eyebrow="Saved" title="저장한 시뮬레이션" count={savedSimulations.length} action={{ href: "/advanced/dates", label: "새 백테스트" }} />
         {savedSimulations.length > 0 ? (
-          <div className="divide-y divide-border rounded-[24px] border border-border px-5 sm:px-6">
+          <div className="divide-y divide-border rounded-none border border-border-strong px-5 sm:px-6">
             {savedSimulations.map((item) => (
               <SavedSimulationCard key={item.id} item={item} />
             ))}

@@ -65,7 +65,7 @@ function CommentForm({
         onChange={(event) => setContent(event.target.value)}
         placeholder={placeholder}
         rows={4}
-        className="min-h-[108px] rounded-lg border border-border bg-card px-3 py-3 text-sm leading-6 outline-none focus:ring-2 focus:ring-brand/30"
+        className="min-h-[108px] rounded-lg border border-border-strong bg-card px-3 py-3 text-sm leading-6 outline-none focus:ring-2 focus:ring-brand/30"
       />
       {error ? <p className="text-sm font-semibold text-up">{error}</p> : null}
       <div className="flex justify-end gap-2">
@@ -248,7 +248,7 @@ export function FreeDetail({ id }: { id: string }) {
         ← 라운지
       </Link>
 
-      <article className="rounded-[24px] border border-border bg-card p-5 sm:p-8">
+      <article className="rounded-none border border-border-strong bg-card p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-secondary">
           <span>익명</span>
           <span aria-hidden="true">·</span>
@@ -313,7 +313,7 @@ export function FreeDetail({ id }: { id: string }) {
 
               return (
                 <div key={comment.id} className="grid gap-3">
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="rounded-xl border border-border-strong bg-card p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-secondary">
                         <span>익명</span>
@@ -347,7 +347,7 @@ export function FreeDetail({ id }: { id: string }) {
                     return (
                       <div
                         key={reply.id}
-                        className="ml-5 rounded-xl border border-border bg-card-subtle p-4 sm:ml-8"
+                        className="ml-5 rounded-xl border border-border-strong bg-card-subtle p-4 sm:ml-8"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-secondary">

@@ -11,7 +11,7 @@ const variantClasses: Record<BadgeVariant, string> = {
   brand: "bg-brand-bg text-brand",
   up: "bg-up-bg text-up",
   down: "bg-down-bg text-down",
-  neutral: "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300",
+  neutral: "border border-border bg-card-subtle text-secondary",
 };
 
 export function Badge({

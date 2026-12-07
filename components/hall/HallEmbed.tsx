@@ -142,7 +142,7 @@ export function HallEmbed({ holdings }: { holdings: Holding[] }) {
   if (failed) return null;
 
   return (
-    <div className="surface my-5 rounded-[20px] border border-border p-5 shadow-medium">
+    <div className="surface my-5 rounded-none border border-border-strong p-5 shadow-medium">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-secondary">🏆 명예의 전당 출품작</span>
         <Link href="/hall" className="text-[12px] font-medium text-brand hover:opacity-80">
@@ -173,7 +173,7 @@ export function HallEmbed({ holdings }: { holdings: Holding[] }) {
             {[...score.holdings]
               .sort((a, b) => b.weight - a.weight)
               .map((h) => (
-                <Link key={h.ticker} href={`/stocks/${h.slug}`} className="rounded-full border border-border px-2.5 py-1 text-[12px] text-secondary transition hover:text-primary">
+                <Link key={h.ticker} href={`/stocks/${h.slug}`} className="rounded-full border border-border-strong px-2.5 py-1 text-[12px] text-secondary transition hover:text-primary">
                   {h.name} <span className="tabular-nums">{Math.round(h.weight)}%</span>
                 </Link>
               ))}

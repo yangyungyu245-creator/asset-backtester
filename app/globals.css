@@ -2,25 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/*
+ * 지오메트릭 전체 적용본(demo/geo-full, 머지하지 않음).
+ * 크림 바탕 + 먹색 1px 선, 그림자·그라데이션·둥근 모서리 없음. 밝은 바탕이 기본이고 html.dark가 어두운 버전이다.
+ * --border는 표·목록의 가는 구분선, --border-strong은 상자·버튼의 먹색 선.
+ */
+:root,
+html.light {
+  color-scheme: light;
+  --bg-page: #f5f0e6;
+  --bg-card: #fbf8f1;
+  --bg-card-subtle: #ece5d6;
+  --text-primary: #141412;
+  --text-secondary: #5c584e;
+  --border: #d6cebd;
+  --border-strong: #141412;
+  --brand-rgb: 199 66 12;
+  --up-rgb: 212 42 57;
+  --down-rgb: 27 95 208;
+  --glow: transparent;
+  --card-highlight: transparent;
+  --chart-value: #141412;
+  --chart-down: #1b5fd0;
+  --chart-contribution: #8a8475;
+  --chart-grid: rgba(20, 20, 18, 0.16);
+  --chart-axis: #5c584e;
+  --donut-stroke: #fbf8f1;
+  --tooltip-bg: #141412;
+  --tooltip-text: #f5f0e6;
+  /* 도형 색. 빨강·파랑은 오름·내림에만 쓴다 */
+  --s-orange: #ff6b35;
+  --s-green: #1fa971;
+  --s-yellow: #ffc531;
+  --s-violet: #7c5cff;
+  --s-up: #f04452;
+  --s-down: #2f6bff;
+  --s-on: #141412;
+}
+
+html.dark {
   color-scheme: dark;
-  --bg-page: #000000;
-  --bg-card: #0D0D10;
-  --bg-card-subtle: #16161A;
-  --text-primary: #F4F4F5;
-  --text-secondary: #8E8E96;
-  --border: #1F1F24;
-  --border-strong: #2E2E35;
-  --glow: rgba(255, 255, 255, 0.035);
-  --card-highlight: rgba(255, 255, 255, 0.035);
-  --chart-value: #38bdf8;
-  --chart-down: #3182F6;
-  --chart-contribution: #94a3b8;
-  --chart-grid: rgba(148, 163, 184, 0.2);
-  --chart-axis: #a3a3a3;
-  --donut-stroke: #0D0D10;
-  --tooltip-bg: #16161A;
-  --tooltip-text: #f5f5f5;
+  --bg-page: #121210;
+  --bg-card: #191917;
+  --bg-card-subtle: #262521;
+  --text-primary: #f3eee4;
+  --text-secondary: #aaa598;
+  --border: #38362f;
+  --border-strong: #f3eee4;
+  --brand-rgb: 255 138 91;
+  --up-rgb: 255 107 118;
+  --down-rgb: 106 166 255;
+  --chart-value: #f3eee4;
+  --chart-down: #6aa6ff;
+  --chart-contribution: #8f8a7d;
+  --chart-grid: rgba(243, 238, 228, 0.18);
+  --chart-axis: #aaa598;
+  --donut-stroke: #191917;
+  --tooltip-bg: #f3eee4;
+  --tooltip-text: #141412;
 }
 
 html {
@@ -30,10 +69,7 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background:
-    radial-gradient(1100px 520px at 50% -180px, var(--glow), transparent 70%),
-    var(--bg-page);
-  background-repeat: no-repeat;
+  background: var(--bg-page);
   color: var(--text-primary);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -46,10 +82,16 @@ body {
   overflow-x: clip;
 }
 
+/* 제목은 굵고 촘촘하게. 페이지마다 붙어 있는 font-medium보다 우선한다 */
 h1,
-h2,
-h3 {
-  letter-spacing: -0.025em;
+h2 {
+  font-weight: 800 !important;
+  letter-spacing: -0.045em;
+}
+h3,
+h4 {
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
 }
 
 .tabular-nums,
@@ -59,7 +101,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(255, 107, 53, 0.7);
+  outline: 2px solid #ff6b35;
   outline-offset: 2px;
 }
 
@@ -68,9 +110,9 @@ h3 {
   scrollbar-color: var(--border-strong) transparent;
 }
 
-/* 카드 위쪽 가장자리의 은은한 하이라이트 — 깊이감 */
+/* 예전의 은은한 하이라이트 카드 — 이제는 평평한 면 */
 .surface {
-  background: linear-gradient(180deg, var(--card-highlight), transparent 120px), var(--bg-card);
+  background: var(--bg-card);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,31 +122,6 @@ h3 {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-html.light {
-  color-scheme: light;
-  --bg-page: #F7F8FA;
-  --bg-card: #FFFFFF;
-  --bg-card-subtle: #F2F4F6;
-  --text-primary: #191F28;
-  --text-secondary: #6B7684;
-  --border: #E5E8EB;
-  --border-strong: #D1D6DB;
-  --glow: rgba(255, 107, 53, 0.07);
-  --card-highlight: rgba(255, 255, 255, 0);
-  --chart-value: #2563eb;
-  --chart-down: #3182F6;
-  --chart-contribution: #64748b;
-  --chart-grid: rgba(100, 116, 139, 0.22);
-  --chart-axis: #737373;
-  --donut-stroke: #ffffff;
-  --tooltip-bg: #ffffff;
-  --tooltip-text: #171717;
-}
-
-html.light body {
-  color: var(--text-primary);
 }
 
 * {
@@ -117,8 +134,14 @@ select {
   font: inherit;
 }
 
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--text-primary);
+}
+
 ::selection {
-  background: rgba(255, 107, 53, 0.28);
+  background: rgba(255, 107, 53, 0.32);
 }
 
 .text-numeric {
@@ -144,7 +167,6 @@ input[type="number"]::-webkit-inner-spin-button {
   appearance: none;
 }
 
-/* ---------- 홈 히어로: 떠다니는 카드 ---------- */
 @keyframes drift {
   0%,
   100% {
@@ -164,40 +186,49 @@ input[type="number"]::-webkit-inner-spin-button {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
 .rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--delay, 0s);
 }
 
-.text-ember {
-  background: linear-gradient(100deg, #ff8a5b 0%, #ffb38a 45%, #ffd9c2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* 강조 한 단어: 그라데이션 글자 대신 주황 밑줄 */
+.text-ember,
+.geo-mark {
+  color: inherit;
+  background-image: linear-gradient(#ff6b35, #ff6b35);
+  background-repeat: no-repeat;
+  background-size: 100% 0.14em;
+  background-position: 0 96%;
 }
 
-html.light .text-ember {
-  background: linear-gradient(100deg, #e5571e 0%, #ff6b35 50%, #ff9a6b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+/* ---------- 도형 ---------- */
+/* 글줄 안에 끼우는 도형 */
+.geo-inline {
+  display: inline-block;
+  height: 0.74em;
+  width: auto;
+  vertical-align: -0.05em;
+  margin: 0 0.08em;
+}
+/* 입자 질감. 필터 정의는 app/layout.tsx의 GrainDefs */
+.geo-grain {
+  filter: url(#geo-grain);
 }
 
 /* ---------- 범위 슬라이더 ---------- */
 .range-premium {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 999px;
+  height: 2px;
+  border-radius: 0;
   background: var(--border-strong);
   outline: none;
 }
@@ -207,9 +238,8 @@ html.light .text-ember {
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: var(--text-primary);
-  border: 4px solid var(--bg-page);
-  box-shadow: 0 0 0 1px var(--border-strong), 0 4px 12px rgba(0, 0, 0, 0.4);
+  background: #ff6b35;
+  border: 1px solid var(--border-strong);
   cursor: pointer;
   transition: transform 0.15s;
 }
@@ -217,15 +247,15 @@ html.light .text-ember {
   transform: scale(1.12);
 }
 .range-premium::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
-  background: var(--text-primary);
-  border: 4px solid var(--bg-page);
+  background: #ff6b35;
+  border: 1px solid var(--border-strong);
   cursor: pointer;
 }
 
-/* ---------- 고급 모드 단계 바: 왼쪽에서 오른쪽으로 차오름 ---------- */
+/* ---------- 고급 모드 단계 바 ---------- */
 @keyframes step-fill {
   from {
     transform: scaleX(0);
@@ -239,7 +269,6 @@ html.light .text-ember {
   animation: step-fill 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
 }
 
-/* 이전 단계로 돌아갈 때: 채워져 있던 막대가 오른쪽에서 왼쪽으로 빠진다 */
 @keyframes step-unfill {
   from {
     transform: scaleX(1);

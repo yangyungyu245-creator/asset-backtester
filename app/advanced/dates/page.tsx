@@ -91,7 +91,7 @@ export default function AdvancedDatesPage() {
       ) : null}
 
       <form
-        className="mt-8 grid min-w-0 gap-6 overflow-hidden rounded-[24px] border border-border bg-card p-5 shadow-subtle sm:p-7"
+        className="mt-8 grid min-w-0 gap-6 overflow-hidden rounded-none border border-border-strong bg-card p-5 shadow-subtle sm:p-7"
         onSubmit={(event) => {
           event.preventDefault();
           if (assetSymbol) {
@@ -145,7 +145,7 @@ export default function AdvancedDatesPage() {
               type="date"
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
-              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-border-strong focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
+              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-shape-orange focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
             />
           </label>
           <label className="block min-w-0 text-[13px] font-medium text-secondary">
@@ -160,13 +160,13 @@ export default function AdvancedDatesPage() {
                   updateOptions({ futureMode: false });
                 }
               }}
-              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-transparent bg-card-subtle px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-border-strong focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
+              className="mt-2 h-12 w-full min-w-0 rounded-xl border border-border-strong bg-card px-4 text-[16px] font-medium tabular-nums text-primary outline-none transition focus:border-shape-orange focus:bg-card [color-scheme:dark] [html.light_&]:[color-scheme:light]"
             />
           </label>
         </div>
 
         {isEndDateInFuture ? (
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card-subtle p-4">
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border-strong bg-card-subtle p-4">
             <input
               type="checkbox"
               checked={options.futureMode}

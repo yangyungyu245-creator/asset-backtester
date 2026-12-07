@@ -12,9 +12,9 @@ type CardProps = ComponentPropsWithoutRef<"div"> & {
 };
 
 const variantClasses: Record<CardVariant, string> = {
-  default: "border border-border bg-card shadow-subtle",
-  elevated: "border border-transparent bg-card shadow-medium",
-  outline: "border border-border bg-transparent shadow-none",
+  default: "border border-border-strong bg-card shadow-subtle",
+  elevated: "border border-border-strong bg-card shadow-medium",
+  outline: "border border-border-strong bg-transparent shadow-none",
 };
 
 const paddingClasses: Record<CardPadding, string> = {

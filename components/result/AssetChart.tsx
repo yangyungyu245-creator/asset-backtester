@@ -71,7 +71,7 @@ function renderTooltip({ active, payload, label }: TooltipProps<number, string>)
       : null;
 
   return (
-    <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-medium">
+    <div className="rounded-lg border border-border-strong bg-card px-3 py-2 text-xs shadow-medium">
       <p className="font-bold text-primary">
         {String(label ?? point.date)}
         {point.isFuture ? " · 미래 예측" : ""}
@@ -171,7 +171,7 @@ export function AssetChart({ data, futureStartDate, comparisons = [] }: AssetCha
   const hasFuture = chartData.some((point) => point.isFuture);
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-subtle sm:p-5">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border-strong bg-card p-4 shadow-subtle sm:p-5">
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-[22px] font-semibold text-primary">
