@@ -9,6 +9,7 @@ import { DcaCalculator } from "@/components/seo/DcaCalculator";
 import { Earnings } from "@/components/seo/Earnings";
 import { getFundamentals } from "@/lib/seo/fundamentals";
 import { GrowthChart } from "@/components/seo/GrowthChart";
+import { ShareButton } from "@/components/seo/ShareButton";
 import { Breadcrumbs, CtaBox, Disclaimer, FaqBlock, JsonLd, Section, Stat, toneOf } from "@/components/seo/SeoBits";
 import { YearlyBars } from "@/components/seo/YearlyBars";
 import {
@@ -16,6 +17,7 @@ import {
   SITE_URL,
   alignSeries,
   allTickers,
+  basisLabel,
   benchmarkFor,
   benchmarkLabel,
   categoryLabel,
@@ -134,9 +136,19 @@ export default function StockPage({ params }: Props) {
             <Stat label={`${lp}년 수익률 (거치식)`} value={pct(m.total, 0)} tone={toneOf(m.total)} sub={`${koDate(m.start)}부터`} />
             <Stat label="연평균 수익률 (CAGR)" value={pct(m.cagr)} tone={toneOf(m.cagr)} />
             <Stat label="최대 낙폭 (MDD)" value={`-${drop(m.mdd)}`} tone="down" />
-            <Stat label={`${lp}년 적립식`} value={pct(m.dca, 0)} tone={toneOf(m.dca)} sub="매달 같은 금액" />
+            <Stat label={`${lp}년 적립식`} value={pct(m.dca, 0)} tone={toneOf(m.dca)} sub="매달 말 같은 금액" />
           </div>
         ) : null}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <p className="min-w-0 text-[12px] leading-relaxed text-secondary">
+            {m ? `${koDate(t.dataEnd)} 종가 기준 · 수익률은 ${basisLabel(t)} · 배당 재투자` : `${koDate(t.dataEnd)} 종가 기준`}
+          </p>
+          <ShareButton
+            title={`${name} ${lp ? `${lp}년 수익률` : "수익률"}`}
+            text={m ? `${short} ${lp}년 ${pct(m.total, 0)} · 최대 낙폭 -${drop(m.mdd)} (${koDate(t.dataEnd)} 기준, ${basisLabel(t)})` : `${short} 수익률`}
+            url={`${SITE_URL}/stocks/${t.slug}`}
+          />
+        </div>
         {facts.length ? (
           <div className="grid gap-1.5 rounded-2xl border border-border bg-card p-5 text-[15px] leading-relaxed text-primary">
             {facts.map((f) => (
@@ -209,7 +221,8 @@ export default function StockPage({ params }: Props) {
           </table>
         </div>
         <p className="mt-3 text-xs text-secondary">
-          배당·분할을 반영한 수정주가 기준. {t.currency !== "KRW" ? `수익률은 ${t.currency} 기준이고, '원화 환산'은 매수·평가 시점 환율을 반영한 값입니다.` : ""}
+          배당·분할을 반영한 수정주가 기준. 적립식은 매달 마지막 거래일 종가에 같은 금액을 산 경우이고(10년이면 120번), 아래 계산기와 같은 계산입니다.{" "}
+          {t.currency !== "KRW" ? `수익률은 적립식을 포함해 ${basisLabel(t)}이고, '원화 환산'은 매수·평가 시점 환율을 반영한 거치식 값입니다.` : ""}
           {bench ? ` 시장 대비는 같은 기간 ${benchmarkLabel(bench)} 연평균 수익률과의 차이입니다.` : ""}
         </p>
       </Section>
@@ -221,7 +234,10 @@ export default function StockPage({ params }: Props) {
           <DcaCalculator
             name={short}
             monthly={t.monthly}
-            currencyNote={t.currency !== "KRW" ? `${t.currency} 기준 수익률을 원화 금액에 적용(환율 변동 미반영)` : undefined}
+            periods={PERIODS.filter((p) => t.periods[p]?.dca != null)}
+            defaultYears={lp}
+            basis={basisLabel(t)}
+            krwReturns={isForeign(t) ? Object.fromEntries(PERIODS.map((p) => [String(p), t.periods[p]?.dcaKrw ?? null])) : undefined}
           />
         </Section>
       ) : null}

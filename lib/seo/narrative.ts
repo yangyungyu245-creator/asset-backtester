@@ -4,6 +4,7 @@
  * 추천·매수 권유 표현은 쓰지 않는다(정보 제공 범위).
  */
 import {
+  basisLabel,
   benchmarkFor,
   benchmarkLabel,
   drop,
@@ -109,22 +110,37 @@ export function faqs(t: SeoTicker): Faq[] {
   const m = t.periods[lp]!;
   const principal = 10_000_000;
 
-  const lumpFinal = principal * (1 + (isForeign(t) && m.totalKrw != null ? m.totalKrw : m.total));
+  // 해외 종목은 기준이 둘이다. 위 타일·표·홈 화면은 거래 통화 기준, 여기서는 원화 환산도 함께 적는다.
+  // 숫자마다 어느 기준인지 바로 옆에 적어, 서로 다른 숫자로 보이지 않게 한다.
+  const basis = basisLabel(t);
+  const lumpKrw = isForeign(t) ? m.totalKrw : null;
   out.push({
     q: `${name} ${lp}년 전에 1,000만 원을 넣었다면 지금 얼마일까요?`,
-    a: `${koDate(m.start)}에 1,000만 원어치를 샀다면 ${koDate(t.dataEnd)} 기준 약 ${won(lumpFinal)}입니다(수익률 ${pct(
-      isForeign(t) && m.totalKrw != null ? m.totalKrw : m.total,
-      0,
-    )}${isForeign(t) && m.totalKrw != null ? ", 환율 변화 반영" : ""}). 배당은 재투자한 것으로 계산했고 세금·수수료는 빼지 않았습니다.`,
+    a:
+      lumpKrw != null
+        ? `${koDate(m.start)}에 1,000만 원어치를 샀다면 ${koDate(t.dataEnd)} 기준으로, ${basis} 수익률 ${pct(m.total, 0)}를 그대로 적용하면 약 ${won(
+            principal * (1 + m.total),
+          )}이고 그동안의 환율 변화까지 반영하면(원화 환산 기준 ${pct(lumpKrw, 0)}) 약 ${won(principal * (1 + lumpKrw))}입니다. 배당은 재투자한 것으로 계산했고 세금·수수료는 빼지 않았습니다.`
+        : `${koDate(m.start)}에 1,000만 원어치를 샀다면 ${koDate(t.dataEnd)} 기준 약 ${won(principal * (1 + m.total))}입니다(수익률 ${pct(
+            m.total,
+            0,
+          )}, ${basis}). 배당은 재투자한 것으로 계산했고 세금·수수료는 빼지 않았습니다.`,
   });
 
   if (m.dca != null && m.dcaMonths) {
     const monthly = 500_000;
-    const dcaRet = isForeign(t) && m.dcaKrw != null ? m.dcaKrw : m.dca;
     const invested = monthly * m.dcaMonths;
+    const dcaKrw = isForeign(t) ? m.dcaKrw : null;
+    const rule = "매달 마지막 거래일 종가에 샀다고 가정했고, 위 적립식 계산기와 같은 계산입니다.";
     out.push({
       q: `${name}에 매달 50만 원씩 ${lp}년 적립식으로 투자했다면?`,
-      a: `${m.dcaMonths}개월 동안 원금 ${won(invested)}을 넣어 약 ${won(invested * (1 + dcaRet))}이 됐습니다(원금 대비 ${pct(dcaRet, 0)}${isForeign(t) && m.dcaKrw != null ? ", 매달 그 시점 환율로 환전해 산 경우" : ""}). 매달 첫 거래일에 샀다고 가정했습니다.`,
+      a:
+        dcaKrw != null
+          ? `${m.dcaMonths}번에 걸쳐 원금 ${won(invested)}을 넣은 경우입니다. ${basis} 수익률은 원금 대비 ${pct(m.dca, 0)}이고, 매달 같은 원화 금액을 그날 환율로 바꿔 샀다면 원화 환산 기준 ${pct(
+              dcaKrw,
+              0,
+            )}로 약 ${won(invested * (1 + dcaKrw))}이 됐습니다. ${rule}`
+          : `${m.dcaMonths}번에 걸쳐 원금 ${won(invested)}을 넣어 약 ${won(invested * (1 + m.dca))}이 됐습니다(원금 대비 ${pct(m.dca, 0)}, ${basis}). ${rule}`,
     });
   }
 

@@ -8,6 +8,8 @@ import {
 } from "@/lib/seo/catalog";
 
 export { SITE_URL } from "@/lib/site";
+// 숫자·날짜 표기는 lib/seo/format.ts에 있다(브라우저 컴포넌트도 지표 JSON 없이 같은 표기를 쓰도록).
+export { drop, koDate, pct, won } from "@/lib/seo/format";
 export const PERIODS = [1, 3, 5, 10] as const;
 export type Period = (typeof PERIODS)[number];
 
@@ -254,25 +256,8 @@ export function pairStats(a: SeoTicker, b: SeoTicker) {
 
 // ---------- 포맷 ----------
 
-export function pct(v: number | null | undefined, digits = 1, signed = true) {
-  if (v == null || !Number.isFinite(v)) return "—";
-  const x = v * 100;
-  const s = Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("ko-KR") : x.toFixed(digits);
-  return `${signed && x > 0 ? "+" : ""}${s}%`;
-}
-
 export function pp(v: number, digits = 1) {
   return `${Math.abs(v * 100).toFixed(digits)}%p`;
-}
-
-export function won(amount: number) {
-  const a = Math.round(amount);
-  if (a >= 100_000_000) {
-    const eok = Math.floor(a / 100_000_000);
-    const man = Math.round((a % 100_000_000) / 10_000);
-    return man > 0 ? `${eok.toLocaleString("ko-KR")}억 ${man.toLocaleString("ko-KR")}만 원` : `${eok}억 원`;
-  }
-  return `${Math.round(a / 10_000).toLocaleString("ko-KR")}만 원`;
 }
 
 export function priceText(t: SeoTicker) {
@@ -280,11 +265,6 @@ export function priceText(t: SeoTicker) {
   if (t.currency === "KRW") return `${Math.round(p).toLocaleString("ko-KR")}원`;
   if (t.currency === "JPY") return `${Math.round(p).toLocaleString("ko-KR")}엔`;
   return `$${p.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-}
-
-export function koDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${y}년 ${m}월 ${d}일`;
 }
 
 export function durationText(days: number) {
@@ -301,6 +281,11 @@ export function isForeign(t: SeoTicker) {
   return t.currency === "USD" || t.currency === "JPY";
 }
 
+/** 수익률 숫자 옆에 적는 통화 기준. 가격 데이터는 각 종목의 거래 통화다. */
+export function basisLabel(t: SeoTicker) {
+  return t.currency === "USD" ? "달러 기준" : t.currency === "JPY" ? "엔화 기준" : "원화 기준";
+}
+
 /** 한국어 조사: 받침 유무로 은/는, 이/가 */
 export function josa(word: string, withBatchim: string, without: string) {
   // "엔비디아(NVDA)"처럼 괄호로 끝나면 괄호 앞 단어로 판단
@@ -314,12 +299,6 @@ export function josa(word: string, withBatchim: string, without: string) {
   const lower = ch.toLowerCase();
   const batchimLike = "lmnr013678".includes(lower);
   return word + (batchimLike ? withBatchim : without);
-}
-
-/** 낙폭을 양수 퍼센트로: -0.52 → "52%" */
-export function drop(v: number | null | undefined) {
-  if (v == null || !Number.isFinite(v)) return "—";
-  return `${Math.abs(v * 100).toFixed(0)}%`;
 }
 
 /** 공유 카드 URL. 경로는 0~100으로 정규화해 60점으로 줄인다. */

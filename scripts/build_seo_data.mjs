@@ -97,24 +97,42 @@ function annualVolatility(prices, times, from, to) {
   return Math.sqrt(variance * perYear);
 }
 
-/** 매월 첫 거래일에 같은 금액을 산다. 반환: 투자원금 대비 최종 평가액 비율 - 1. */
-function dcaReturn(prices, times, from, to, fx) {
-  let units = 0;
-  let invested = 0;
-  let lastMonth = -1;
-  for (let i = from; i <= to; i += 1) {
+/** 각 달의 마지막 거래일 인덱스 (오래된 달부터). 마지막 원소는 데이터 기준일. */
+function monthEndIndices(times) {
+  const out = [];
+  let prev = -1;
+  for (let i = 0; i < times.length; i += 1) {
     const d = new Date(times[i]);
     const m = d.getUTCFullYear() * 12 + d.getUTCMonth();
-    if (m === lastMonth) continue;
-    lastMonth = m;
+    if (m === prev) out[out.length - 1] = i;
+    else out.push(i);
+    prev = m;
+  }
+  return out;
+}
+
+/**
+ * 적립식: 최근 n×12개 달의 마지막 거래일 종가에 같은 금액을 사고, 데이터 기준일 종가로 평가한다.
+ * 기준일이 속한 달에는 사지 않는다(10년 = 120번). 종목 페이지 계산기(lib/seo/dca.ts)와 같은 규칙이다.
+ * fx를 주면 매달 그날 환율로 환전해 산 원화 기준. 반환: 원금 대비 최종 평가액 비율 - 1.
+ * 가격은 페이지에 싣는 월말 시계열(monthly)과 같은 자리(소수 6자리)로 맞춰 쓴다. 계산기가 그 시계열로
+ * 다시 계산했을 때 반올림 끝자리까지 같은 숫자가 나오게 하기 위해서다.
+ */
+function dcaMonthEnd(prices, times, ends, n, fx) {
+  const slice = ends.slice(-(n * 12 + 1));
+  const months = slice.length - 1;
+  if (months < 1) return null;
+  let units = 0;
+  for (let k = 0; k < months; k += 1) {
+    const i = slice[k];
     const rate = fx ? fxAt(fx, times[i]) : 1;
     if (rate == null) return null;
-    units += 1 / (prices[i] * rate);
-    invested += 1;
+    units += 1 / (round(prices[i], 6) * rate);
   }
+  const to = slice[months];
   const endRate = fx ? fxAt(fx, times[to]) : 1;
-  if (endRate == null || invested === 0) return null;
-  return { ret: (units * prices[to] * endRate) / invested - 1, months: invested };
+  if (endRate == null) return null;
+  return { ret: (units * round(prices[to], 6) * endRate) / months - 1, months };
 }
 
 /**
@@ -153,6 +171,8 @@ function computeTicker(meta, raw, fxSeries) {
 
   const fx = meta.currency === "USD" ? fxSeries.USD : meta.currency === "JPY" ? fxSeries.JPY : null;
 
+  const ends = monthEndIndices(times);
+
   const periods = {};
   for (const n of PERIODS) {
     const target = endT - n * 365.25 * DAY;
@@ -165,7 +185,7 @@ function computeTicker(meta, raw, fxSeries) {
     const years = (endT - times[from]) / (365.25 * DAY);
     const total = prices[last] / prices[from] - 1;
     const dd = maxDrawdown(prices, from, last);
-    const dca = dcaReturn(prices, times, from, last, null);
+    const dca = dcaMonthEnd(prices, times, ends, n, null);
 
     let totalKrw = null;
     let dcaKrw = null;
@@ -173,7 +193,7 @@ function computeTicker(meta, raw, fxSeries) {
       const r0 = fxAt(fx, times[from]);
       const r1 = fxAt(fx, endT);
       if (r0 && r1) totalKrw = (prices[last] * r1) / (prices[from] * r0) - 1;
-      const d = dcaReturn(prices, times, from, last, fx);
+      const d = dcaMonthEnd(prices, times, ends, n, fx);
       dcaKrw = d ? d.ret : null;
     }
 
