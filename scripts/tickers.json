@@ -1867,6 +1867,11 @@
       "category": "us_stock"
     },
     {
+      "ticker": "SGOV",
+      "name_ko": "단기채",
+      "category": "us_stock"
+    },
+    {
       "ticker": "SSO",
       "name_ko": "S&P500 2배 ETF",
       "category": "us_stock"
