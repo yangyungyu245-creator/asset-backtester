@@ -49,7 +49,7 @@ export function TickerPerformanceTable({ rows }: TickerPerformanceTableProps) {
               <th className="py-3 pl-4 text-right font-medium">최종 비중</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200 dark:divide-white/10">
+          <tbody className="divide-y divide-border">
             {rows.map((row) => (
               <tr key={row.ticker}>
                 <td className="py-3 pr-4">

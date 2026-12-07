@@ -62,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="dark">
+    <html lang="ko" className="light" suppressHydrationWarning>
       <head>
         {/* Pretendard: 쓰인 글자만 받는 dynamic subset (첫 화면 수십 KB) */}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
@@ -72,6 +72,15 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* 저장된 테마를 첫 그림 전에 적용한다. 기본은 밝은 유리 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.remove('light');document.documentElement.classList.add('dark')}}catch(e){}",
+          }}
+        />
+        {/* 화면 가장자리에 고정된 색 번짐 한 장. 본문 카드 뒤가 아니라 가장자리에 둔다 */}
+        <div className="glass-backdrop" aria-hidden />
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">

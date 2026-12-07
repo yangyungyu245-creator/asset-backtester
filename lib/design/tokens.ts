@@ -5,13 +5,14 @@ export const colors = {
     dark: "#E5571E",
     bg: "rgba(255, 107, 53, 0.1)",
   },
+  // 시안 A: 밝은 유리 위에서 읽히도록 조금 짙게. 값은 globals.css 의 --up-rgb / --down-rgb
   up: {
-    DEFAULT: "#F04452",
-    bg: "rgba(240, 68, 82, 0.1)",
+    DEFAULT: "rgb(var(--up-rgb) / <alpha-value>)",
+    bg: "rgb(var(--up-rgb) / 0.1)",
   },
   down: {
-    DEFAULT: "#3182F6",
-    bg: "rgba(49, 130, 246, 0.1)",
+    DEFAULT: "rgb(var(--down-rgb) / <alpha-value>)",
+    bg: "rgb(var(--down-rgb) / 0.1)",
   },
   neutral: {
     50: "#FAFBFC",
@@ -41,16 +42,17 @@ export const typography = {
 };
 
 export const radius = {
-  sm: "8px",
-  md: "12px",
-  lg: "16px",
-  xl: "20px",
-  "2xl": "24px",
+  sm: "10px",
+  md: "14px",
+  lg: "18px",
+  xl: "22px",
+  "2xl": "28px",
+  "3xl": "32px",
 };
 
 export const shadow = {
-  subtle: "0 1px 2px rgba(0, 0, 0, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.35)",
-  medium: "0 2px 4px rgba(0, 0, 0, 0.12), 0 16px 40px -20px rgba(0, 0, 0, 0.5)",
-  strong: "0 4px 8px rgba(0, 0, 0, 0.16), 0 24px 64px -24px rgba(0, 0, 0, 0.6)",
+  subtle: "var(--glass-shadow), var(--glass-sheen)",
+  medium: "var(--glass-shadow-lg), var(--glass-sheen)",
+  strong: "var(--glass-shadow-lg), var(--glass-sheen)",
   glow: "0 0 0 1px rgba(255, 107, 53, 0.35), 0 12px 40px -12px rgba(255, 107, 53, 0.45)",
 };

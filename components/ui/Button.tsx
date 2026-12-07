@@ -31,14 +31,13 @@ const baseClass =
   "inline-flex items-center justify-center rounded-full border text-[14px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "border-transparent bg-primary text-page hover:opacity-85",
+  primary: "btn-ink border-transparent bg-primary text-page hover:opacity-85",
   secondary:
     "border-transparent bg-card-subtle text-primary hover:bg-border",
   ghost:
     "border-transparent bg-transparent text-primary hover:bg-card-subtle",
   danger: "border-up bg-up text-white hover:bg-up/90",
-  outline:
-    "border-border-strong bg-transparent text-primary hover:bg-card-subtle",
+  outline: "glass-btn",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

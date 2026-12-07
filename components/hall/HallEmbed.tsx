@@ -164,7 +164,7 @@ export function HallEmbed({ holdings }: { holdings: Holding[] }) {
             <polyline
               points={score.path.map((v, i) => `${((i / (score.path.length - 1)) * 100).toFixed(1)},${(40 - (v / 100) * 40).toFixed(1)}`).join(" ")}
               fill="none"
-              stroke={score.cagr >= 0 ? "#F04452" : "#3182F6"}
+              stroke={score.cagr >= 0 ? "var(--up)" : "var(--down)"}
               strokeWidth="1.8"
               vectorEffect="non-scaling-stroke"
             />

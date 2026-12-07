@@ -11,7 +11,7 @@ const variantClasses: Record<BadgeVariant, string> = {
   brand: "bg-brand-bg text-brand",
   up: "bg-up-bg text-up",
   down: "bg-down-bg text-down",
-  neutral: "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300",
+  neutral: "bg-card-subtle text-secondary  ",
 };
 
 export function Badge({
@@ -21,7 +21,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-sm px-2 py-1 text-xs font-semibold leading-none ${variantClasses[variant]} ${
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold leading-none ${variantClasses[variant]} ${
         className ?? ""
       }`}
       {...props}

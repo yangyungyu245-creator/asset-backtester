@@ -60,7 +60,7 @@ export function QuickResult() {
     <section aria-label="10년 전 1,000만 원을 넣었다면" className="min-w-0">
       <div className="mb-6 sm:mb-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">One tap · {YEARS} years</p>
-        <h2 className="mt-3 text-[26px] font-medium leading-tight tracking-[-0.03em] text-primary sm:text-[32px]">
+        <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-[-0.035em] text-primary sm:text-[38px]">
           <span className="text-ember">10년</span> 전 1,000만 원을 넣었다면
         </h2>
         <p className="mt-2 text-[14px] leading-relaxed text-secondary">종목을 눌러 보세요. 오른 만큼, 중간에 얼마나 빠졌는지도 함께 나옵니다.</p>

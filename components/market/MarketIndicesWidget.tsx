@@ -150,9 +150,9 @@ function useMarketIndices() {
 function MarketCardSkeleton() {
   return (
     <div className="h-[118px] animate-pulse rounded-xl bg-card-subtle p-4">
-      <div className="h-4 w-16 rounded bg-neutral-200 dark:bg-neutral-700" />
-      <div className="mt-4 h-7 w-24 rounded bg-neutral-200 dark:bg-neutral-700" />
-      <div className="mt-3 h-4 w-20 rounded bg-neutral-200 dark:bg-neutral-700" />
+      <div className="h-4 w-16 rounded bg-card-subtle " />
+      <div className="mt-4 h-7 w-24 rounded bg-card-subtle " />
+      <div className="mt-3 h-4 w-20 rounded bg-card-subtle " />
     </div>
   );
 }

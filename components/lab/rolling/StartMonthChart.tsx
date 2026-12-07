@@ -28,7 +28,7 @@ export function StartMonthChart({ stat }: { stat: HorizonStats }) {
           {w.map((win, i) => {
             const top = Math.min(zero, y(win.annual));
             const h = Math.max(0.6, Math.abs(y(win.annual) - zero));
-            return <rect key={win.startMonth} x={i} y={top} width={1.02} height={h} fill={win.annual >= 0 ? "#F04452" : "#3182F6"} opacity="0.85" />;
+            return <rect key={win.startMonth} x={i} y={top} width={1.02} height={h} fill={win.annual >= 0 ? "var(--up)" : "var(--down)"} opacity="0.85" />;
           })}
           <line x1="0" x2={w.length} y1={zero} y2={zero} stroke="var(--text-secondary)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </svg>

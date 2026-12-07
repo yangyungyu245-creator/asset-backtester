@@ -79,7 +79,7 @@ export function TickerSearch({
   const canAddMore = selectedTickers.length < 10;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <Card rounded="2xl" padding="lg">
         <label htmlFor="tickerSearch" className="sr-only">
           종목 검색
@@ -92,7 +92,7 @@ export function TickerSearch({
           className="h-14 w-full rounded-2xl border border-transparent bg-card-subtle px-5 text-[16px] text-primary outline-none transition placeholder:text-secondary focus:border-border-strong focus:bg-card focus-visible:outline-none"
         />
 
-        <div className="mt-4 grid gap-0.5">
+        <div className="mt-4 grid grid-cols-1 gap-0.5">
           {!debouncedQuery ? (
             <p className="px-1 pt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-secondary">
               Popular
@@ -181,7 +181,7 @@ export function TickerSearch({
             {selectedTickers.length} / 10
           </span>
         </div>
-        <div className="mt-5 grid gap-2">
+        <div className="mt-5 grid grid-cols-1 gap-2">
           {selectedTickers.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-border-strong px-4 py-8 text-center text-[13px] leading-relaxed text-secondary">
               왼쪽에서 종목을 추가하세요.

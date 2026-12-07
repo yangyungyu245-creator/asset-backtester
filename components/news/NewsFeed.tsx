@@ -53,11 +53,11 @@ function NewsPlaceholder() {
 function NewsSkeleton() {
   return (
     <div className="flex animate-pulse gap-3 p-3">
-      <div className="h-14 w-20 shrink-0 rounded-lg bg-neutral-200 dark:bg-neutral-700" />
+      <div className="h-14 w-20 shrink-0 rounded-lg bg-card-subtle " />
       <div className="min-w-0 flex-1 space-y-2">
-        <div className="h-4 w-4/5 rounded bg-neutral-200 dark:bg-neutral-700" />
-        <div className="h-4 w-2/3 rounded bg-neutral-200 dark:bg-neutral-700" />
-        <div className="h-3 w-1/3 rounded bg-neutral-200 dark:bg-neutral-700" />
+        <div className="h-4 w-4/5 rounded bg-card-subtle " />
+        <div className="h-4 w-2/3 rounded bg-card-subtle " />
+        <div className="h-3 w-1/3 rounded bg-card-subtle " />
       </div>
     </div>
   );

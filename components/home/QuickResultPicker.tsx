@@ -31,8 +31,8 @@ export type QuickItem = {
 
 type Props = { items: QuickItem[]; principal: number; years: number };
 
-const UP = "#F04452";
-const DOWN = "#3182F6";
+const UP = "var(--up)";
+const DOWN = "var(--down)";
 
 function Spark({ points, up }: { points: number[]; up: boolean }) {
   const w = 600;
@@ -43,8 +43,17 @@ function Spark({ points, up }: { points: number[]; up: boolean }) {
   const x = (i: number) => (i / (points.length - 1)) * w;
   const y = (v: number) => pad + (h - pad * 2) * (1 - (v - lo) / (hi - lo || 1));
   const line = points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const area = `M0,${h} L${points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" L")} L${w},${h} Z`;
+  const color = up ? UP : DOWN;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-24 w-full sm:h-32" preserveAspectRatio="none" aria-hidden>
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-32 w-full sm:h-44 lg:h-full lg:min-h-[180px]" preserveAspectRatio="none" aria-hidden>
+      <defs>
+        <linearGradient id="quick-spark-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={color} stopOpacity="0.28" />
+          <stop offset="1" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill="url(#quick-spark-fill)" />
       <line x1="0" x2={w} y1={y(1)} y2={y(1)} stroke="var(--chart-grid)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
       <polyline points={line} fill="none" stroke={up ? UP : DOWN} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
@@ -58,7 +67,7 @@ export function QuickResultPicker({ items, principal, years }: Props) {
   const value = principal * (1 + it.total);
 
   return (
-    <div className="surface min-w-0 rounded-[24px] border border-border p-5 shadow-medium sm:p-8">
+    <div className="glass-blur min-w-0 rounded-[32px] p-5 sm:p-8">
       <div className="flex flex-wrap gap-2" role="group" aria-label="종목 선택">
         {items.map((x) => {
           const on = x.ticker === it.ticker;
@@ -69,7 +78,7 @@ export function QuickResultPicker({ items, principal, years }: Props) {
               aria-pressed={on}
               onClick={() => setPicked(x.ticker)}
               className={`h-10 rounded-full px-4 text-[14px] transition ${
-                on ? "bg-primary font-semibold text-page" : "border border-border font-medium text-secondary hover:border-border-strong hover:text-primary"
+                on ? "btn-ink bg-primary font-semibold text-page" : "glass-chip font-medium !text-secondary hover:!text-primary"
               }`}
             >
               {x.label}
@@ -78,7 +87,7 @@ export function QuickResultPicker({ items, principal, years }: Props) {
         })}
       </div>
 
-      <div className="mt-7 grid min-w-0 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10" aria-live="polite">
+      <div className="mt-7 grid min-w-0 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8" aria-live="polite">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2.5">
             <StockLogo symbol={it.ticker} name={it.name} size={26} />
@@ -87,21 +96,21 @@ export function QuickResultPicker({ items, principal, years }: Props) {
             </p>
           </div>
           <p className="mt-5 text-[12px] text-secondary">지금은</p>
-          <p className={`mt-1 text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] tabular-nums sm:text-[52px] ${up ? "text-up" : "text-down"}`}>
+          <p className={`mt-1 text-[36px] font-bold leading-[1.1] tracking-[-0.04em] tabular-nums sm:text-[56px] ${up ? "text-up" : "text-down"}`}>
             {won(value)}
           </p>
-          <dl className="mt-6 grid grid-cols-3 gap-3">
-            <div className="min-w-0">
-              <dt className="text-[12px] text-secondary">{years}년 수익률</dt>
-              <dd className={`mt-1 text-[17px] font-semibold tabular-nums sm:text-[20px] ${up ? "text-up" : "text-down"}`}>{pct(it.total, 0)}</dd>
+          <dl className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="glass-inner min-w-0 rounded-[18px] p-3 sm:p-4">
+              <dt className="text-[11px] text-secondary sm:text-[12px]">{years}년 수익률</dt>
+              <dd className={`mt-1 text-[16px] font-bold tabular-nums sm:text-[21px] ${up ? "text-up" : "text-down"}`}>{pct(it.total, 0)}</dd>
             </div>
-            <div className="min-w-0">
-              <dt className="text-[12px] text-secondary">연평균</dt>
-              <dd className={`mt-1 text-[17px] font-semibold tabular-nums sm:text-[20px] ${it.cagr >= 0 ? "text-up" : "text-down"}`}>{pct(it.cagr)}</dd>
+            <div className="glass-inner min-w-0 rounded-[18px] p-3 sm:p-4">
+              <dt className="text-[11px] text-secondary sm:text-[12px]">연평균</dt>
+              <dd className={`mt-1 text-[16px] font-bold tabular-nums sm:text-[21px] ${it.cagr >= 0 ? "text-up" : "text-down"}`}>{pct(it.cagr)}</dd>
             </div>
-            <div className="min-w-0">
-              <dt className="text-[12px] text-secondary">최대 낙폭</dt>
-              <dd className="mt-1 text-[17px] font-semibold tabular-nums text-down sm:text-[20px]">-{drop(it.mdd)}</dd>
+            <div className="glass-inner min-w-0 rounded-[18px] p-3 sm:p-4">
+              <dt className="text-[11px] text-secondary sm:text-[12px]">최대 낙폭</dt>
+              <dd className="mt-1 text-[16px] font-bold tabular-nums text-down sm:text-[21px]">-{drop(it.mdd)}</dd>
             </div>
           </dl>
           <p className="mt-3 text-[12px] leading-relaxed text-secondary">
@@ -109,9 +118,9 @@ export function QuickResultPicker({ items, principal, years }: Props) {
           </p>
         </div>
 
-        <div className="min-w-0">
+        <div className="glass-inner flex min-w-0 flex-col justify-end rounded-[24px] p-4 sm:p-5">
           <Spark points={it.points} up={up} />
-          <div className="mt-2 flex justify-between text-[11px] tabular-nums text-secondary">
+          <div className="mt-3 flex justify-between gap-2 text-[11px] tabular-nums text-secondary">
             <span>{it.start.slice(0, 7).replace("-", ".")}</span>
             <span>가격 흐름 · 점선은 산 가격</span>
             <span>{it.dataEnd.slice(0, 7).replace("-", ".")}</span>
@@ -127,7 +136,7 @@ export function QuickResultPicker({ items, principal, years }: Props) {
         </p>
         <Link
           href={`/stocks/${it.slug}`}
-          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-border-strong px-5 text-[14px] font-medium text-primary transition hover:bg-card-subtle"
+          className="glass-btn inline-flex h-11 shrink-0 items-center justify-center rounded-full px-5 text-[14px] font-semibold transition"
         >
           {it.label} 자세히 보기 →
         </Link>

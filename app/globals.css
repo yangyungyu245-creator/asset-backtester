@@ -3,37 +3,52 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg-page: #000000;
-  --bg-card: #0D0D10;
-  --bg-card-subtle: #16161A;
-  --text-primary: #F4F4F5;
-  --text-secondary: #8E8E96;
-  --border: #1F1F24;
-  --border-strong: #2E2E35;
-  --glow: rgba(255, 255, 255, 0.035);
-  --card-highlight: rgba(255, 255, 255, 0.035);
-  --chart-value: #38bdf8;
-  --chart-down: #3182F6;
-  --chart-contribution: #94a3b8;
-  --chart-grid: rgba(148, 163, 184, 0.2);
-  --chart-axis: #a3a3a3;
-  --donut-stroke: #0D0D10;
-  --tooltip-bg: #16161A;
-  --tooltip-text: #f5f5f5;
+  /* 시안 A(글래스모피즘) 전체 적용본 — 밝은 유리가 기본, html.dark 가 어두운 유리 */
+  color-scheme: light;
+  --bg-page: #f3f4f9;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-solid: rgba(255, 255, 255, 0.95);
+  --bg-card-opaque: #ffffff;
+  --bg-subtle-opaque: #eeedf6;
+  --bg-card-subtle: rgba(96, 88, 160, 0.085);
+  --text-primary: #12141a;
+  --text-secondary: #535c6b;
+  --border: rgba(18, 20, 26, 0.1);
+  --border-strong: rgba(18, 20, 26, 0.2);
+  --glass-line: rgba(255, 255, 255, 0.95);
+  --glass-inner: rgba(255, 255, 255, 0.6);
+  --glass-nav: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 30px 60px -38px rgba(84, 66, 168, 0.42), 0 12px 26px -20px rgba(255, 107, 53, 0.2);
+  --glass-shadow-lg: 0 40px 80px -36px rgba(84, 66, 168, 0.38), 0 14px 30px -18px rgba(255, 107, 53, 0.22);
+  --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --btn-shadow: 0 14px 28px -14px rgba(18, 20, 26, 0.55);
+  --blob-alpha: 1;
+  --up-rgb: 217 44 59;
+  --down-rgb: 27 100 218;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --glow: rgba(255, 107, 53, 0.07);
+  --card-highlight: rgba(255, 255, 255, 0.5);
+  --chart-value: #6a4cf0;
+  --chart-down: #1b64da;
+  --chart-contribution: #7c8598;
+  --chart-grid: rgba(18, 20, 26, 0.1);
+  --chart-axis: #5f6878;
+  --donut-stroke: #ffffff;
+  --tooltip-bg: rgba(255, 255, 255, 0.96);
+  --tooltip-text: #12141a;
 }
 
 html {
   min-height: 100%;
+  background: var(--bg-page);
 }
 
 body {
   min-height: 100%;
   margin: 0;
-  background:
-    radial-gradient(1100px 520px at 50% -180px, var(--glow), transparent 70%),
-    var(--bg-page);
-  background-repeat: no-repeat;
+  /* 바탕색은 html 과 .glass-backdrop 이 칠한다. body 를 칠하면 색 번짐 층(z-index:-1)이 가려진다 */
+  background: transparent;
   color: var(--text-primary);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -50,6 +65,15 @@ h1,
 h2,
 h3 {
   letter-spacing: -0.025em;
+}
+
+/* 시안 A: 제목은 굵게(700). 화면마다 font-medium 으로 적혀 있어 뿌리에서 덮는다 */
+h1,
+h2 {
+  font-weight: 700 !important;
+}
+h3 {
+  font-weight: 650 !important;
 }
 
 .tabular-nums,
@@ -71,6 +95,7 @@ h3 {
 /* 카드 위쪽 가장자리의 은은한 하이라이트 — 깊이감 */
 .surface {
   background: linear-gradient(180deg, var(--card-highlight), transparent 120px), var(--bg-card);
+  border-color: var(--glass-line) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,29 +107,38 @@ h3 {
   }
 }
 
-html.light {
-  color-scheme: light;
-  --bg-page: #F7F8FA;
-  --bg-card: #FFFFFF;
-  --bg-card-subtle: #F2F4F6;
-  --text-primary: #191F28;
-  --text-secondary: #6B7684;
-  --border: #E5E8EB;
-  --border-strong: #D1D6DB;
-  --glow: rgba(255, 107, 53, 0.07);
-  --card-highlight: rgba(255, 255, 255, 0);
-  --chart-value: #2563eb;
-  --chart-down: #3182F6;
-  --chart-contribution: #64748b;
-  --chart-grid: rgba(100, 116, 139, 0.22);
-  --chart-axis: #737373;
-  --donut-stroke: #ffffff;
-  --tooltip-bg: #ffffff;
-  --tooltip-text: #171717;
-}
-
-html.light body {
-  color: var(--text-primary);
+html.dark {
+  color-scheme: dark;
+  --bg-page: #07070b;
+  --bg-card: rgba(255, 255, 255, 0.065);
+  --bg-card-solid: rgba(24, 24, 32, 0.9);
+  --bg-card-opaque: #17171e;
+  --bg-subtle-opaque: #1e1e27;
+  --bg-card-subtle: rgba(255, 255, 255, 0.075);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a6a9b6;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-inner: rgba(255, 255, 255, 0.055);
+  --glass-nav: rgba(20, 20, 28, 0.7);
+  --glass-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+  --glass-shadow-lg: 0 40px 80px -36px rgba(0, 0, 0, 0.9);
+  --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --btn-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.8);
+  --blob-alpha: 0.5;
+  --up-rgb: 255 107 118;
+  --down-rgb: 106 166 255;
+  --glow: rgba(255, 255, 255, 0.035);
+  --card-highlight: rgba(255, 255, 255, 0.04);
+  --chart-value: #a996ff;
+  --chart-down: #6aa6ff;
+  --chart-contribution: #9aa1b2;
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-axis: #a6a9b6;
+  --donut-stroke: #17171e;
+  --tooltip-bg: rgba(28, 28, 36, 0.96);
+  --tooltip-text: #f4f4f6;
 }
 
 * {
@@ -180,14 +214,14 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .text-ember {
-  background: linear-gradient(100deg, #ff8a5b 0%, #ffb38a 45%, #ffd9c2 100%);
+  background: linear-gradient(100deg, #e5571e 0%, #ff6b35 50%, #ff9a6b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-html.light .text-ember {
-  background: linear-gradient(100deg, #e5571e 0%, #ff6b35 50%, #ff9a6b 100%);
+html.dark .text-ember {
+  background: linear-gradient(100deg, #ff8a5b 0%, #ffb38a 45%, #ffd9c2 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -208,8 +242,8 @@ html.light .text-ember {
   height: 20px;
   border-radius: 999px;
   background: var(--text-primary);
-  border: 4px solid var(--bg-page);
-  box-shadow: 0 0 0 1px var(--border-strong), 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 4px solid var(--bg-card-opaque);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 4px 12px rgba(18, 20, 26, 0.25);
   cursor: pointer;
   transition: transform 0.15s;
 }
@@ -221,7 +255,7 @@ html.light .text-ember {
   height: 14px;
   border-radius: 999px;
   background: var(--text-primary);
-  border: 4px solid var(--bg-page);
+  border: 4px solid var(--bg-card-opaque);
   cursor: pointer;
 }
 
@@ -251,4 +285,292 @@ html.light .text-ember {
 
 .step-unfill {
   animation: step-unfill 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* =====================================================================
+   시안 A — 글래스모피즘 (사이트 전체)
+   - 색 번짐은 화면 가장자리에 고정된 한 장(.glass-backdrop)뿐이고 filter 를 쓰지 않는다.
+   - backdrop-filter 를 쓰는 곳: 헤더 알약(.glass-nav), .glass-blur 를 붙인 큰 카드,
+     홈 히어로의 겹친 카드 2장. 그 밖의 카드(.bg-card)는 반투명 채움 + 흰 테두리 + 색 그림자만.
+     → 한 지점에 겹치는 블러는 최대 3겹(헤더 1 + 카드 2), 목록의 행에는 블러가 없다.
+   ===================================================================== */
+.glass-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+.glass-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--blob-alpha);
+  background:
+    radial-gradient(540px 500px at 101% 4%, rgba(255, 138, 91, 0.5), rgba(255, 138, 91, 0.16) 55%, transparent 100%),
+    radial-gradient(480px 520px at -3% 40%, rgba(150, 120, 255, 0.42), rgba(150, 120, 255, 0.14) 55%, transparent 100%),
+    radial-gradient(470px 460px at 103% 78%, rgba(96, 200, 255, 0.44), rgba(96, 200, 255, 0.15) 55%, transparent 100%),
+    radial-gradient(440px 400px at 6% 106%, rgba(255, 130, 190, 0.4), rgba(255, 130, 190, 0.13) 55%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .glass-backdrop::before {
+    background:
+      radial-gradient(250px 260px at 104% 2%, rgba(255, 138, 91, 0.46), rgba(255, 138, 91, 0.14) 55%, transparent 100%),
+      radial-gradient(210px 300px at -8% 44%, rgba(150, 120, 255, 0.36), rgba(150, 120, 255, 0.12) 55%, transparent 100%),
+      radial-gradient(220px 260px at 108% 80%, rgba(96, 200, 255, 0.38), rgba(96, 200, 255, 0.12) 55%, transparent 100%),
+      radial-gradient(240px 220px at 4% 104%, rgba(255, 130, 190, 0.34), rgba(255, 130, 190, 0.1) 55%, transparent 100%);
+  }
+}
+
+/* 카드: bg-card 에 사방 테두리가 있으면 유리 카드로 본다 */
+.bg-card.border.border-border:not(input, select, textarea),
+.bg-card.border.border-transparent:not(input, select, textarea) {
+  border-color: var(--glass-line);
+}
+:where(.bg-card.border:not(input, select, textarea), .surface.border) {
+  box-shadow: var(--glass-shadow), var(--glass-sheen);
+}
+/* 표·차트가 들어 있는 카드는 더 불투명하게 — 숫자가 뒤 배경에 묻히지 않게 */
+.bg-card:has(table),
+.bg-card:has(.recharts-wrapper),
+.surface:has(table) {
+  background-color: var(--bg-card-solid);
+}
+/* 떠 있는 층(드롭다운·고정 막대·모달)은 뒤가 비치면 안 된다 */
+.fixed .bg-card,
+.bg-card.absolute,
+.bg-card.fixed,
+.bg-card.sticky,
+.bg-page.sticky,
+.bg-page.fixed {
+  background-color: var(--bg-card-opaque);
+}
+.bg-card-subtle.sticky,
+.bg-card-subtle.fixed {
+  background-color: var(--bg-subtle-opaque);
+}
+html.dark .bg-page.sticky,
+html.dark .bg-page.fixed {
+  background-color: var(--bg-page);
+}
+
+/* 진짜 블러를 쓰는 층 */
+.glass-nav,
+.glass-blur {
+  background: var(--glass-nav);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--glass-shadow-lg), var(--glass-sheen);
+}
+.glass-blur {
+  background: var(--bg-card);
+}
+.glass-nav {
+  border-radius: 28px;
+}
+.glass-nav[data-open="true"] {
+  background: var(--bg-card-solid);
+}
+/* 블러 없는 유리 (안쪽 타일, 푸터) */
+.glass-plain {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-sheen);
+}
+.glass-inner {
+  background: var(--glass-inner);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-sheen);
+}
+.glass-chip {
+  border-radius: 999px;
+  background: var(--glass-inner);
+  border: 1px solid var(--glass-line);
+  color: var(--text-primary);
+  box-shadow: var(--glass-sheen);
+}
+.glass-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff6b35;
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+}
+.glass-btn {
+  background: var(--glass-inner);
+  border: 1px solid var(--glass-line);
+  color: var(--text-primary);
+  box-shadow: var(--glass-sheen), 0 10px 24px -16px rgba(84, 66, 168, 0.35);
+}
+.glass-btn:hover {
+  background: var(--bg-card-solid);
+}
+.btn-ink {
+  box-shadow: var(--btn-shadow);
+}
+
+/* 홈 히어로의 색 번짐 (히어로 구역 안에서만, 글자 뒤가 아니라 카드 쪽) */
+.hero-blob {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: var(--blob-alpha);
+}
+.hero-blob-peach {
+  background: radial-gradient(closest-side, rgba(255, 138, 91, 0.6), rgba(255, 138, 91, 0.22) 55%, transparent);
+}
+.hero-blob-violet {
+  background: radial-gradient(closest-side, rgba(150, 120, 255, 0.55), rgba(150, 120, 255, 0.2) 55%, transparent);
+}
+.hero-blob-sky {
+  background: radial-gradient(closest-side, rgba(96, 200, 255, 0.55), rgba(96, 200, 255, 0.2) 55%, transparent);
+}
+
+/* 홈 히어로의 겹친 카드 */
+.hero-stack {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 0.9;
+}
+.hero-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  aspect-ratio: 1.6;
+  padding: 5.5%;
+  border-radius: 26px;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow-lg), var(--glass-sheen);
+  transition: transform 0.3s;
+}
+.hero-card-back {
+  background: linear-gradient(140deg, rgba(255, 196, 160, 0.75), rgba(255, 255, 255, 0.5));
+}
+html.dark .hero-card-back {
+  background: linear-gradient(140deg, rgba(255, 138, 91, 0.3), rgba(255, 255, 255, 0.06));
+}
+.hero-card-mid {
+  background: linear-gradient(140deg, rgba(214, 204, 255, 0.72), rgba(255, 255, 255, 0.58));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+html.dark .hero-card-mid {
+  background: linear-gradient(140deg, rgba(150, 120, 255, 0.24), rgba(255, 255, 255, 0.06));
+}
+.hero-card-front {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+html.dark .hero-card-front {
+  background: rgba(28, 28, 36, 0.86);
+}
+
+/* 기능 타일 — 타일마다 다른 색 */
+.tile {
+  position: relative;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  box-shadow: 0 28px 48px -30px var(--t-shadow);
+  transition: transform 0.3s;
+}
+.tile:hover {
+  transform: translateY(-3px);
+}
+.tile-icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--t-chip);
+}
+.tile-desc {
+  color: var(--t-sub);
+}
+.tile-brand {
+  --t-bg: linear-gradient(150deg, #ff8f62, #ff6b35);
+  --t-ink: #1c0d05;
+  --t-sub: rgba(28, 13, 5, 0.8);
+  --t-chip: rgba(255, 255, 255, 0.34);
+  --t-shadow: rgba(255, 107, 53, 0.7);
+}
+.tile-ink {
+  --t-bg: linear-gradient(150deg, #23252e, #101116);
+  --t-ink: #ffffff;
+  --t-sub: rgba(255, 255, 255, 0.74);
+  --t-chip: rgba(255, 255, 255, 0.12);
+  --t-shadow: rgba(16, 17, 22, 0.7);
+}
+html.dark .tile-ink {
+  --t-bg: linear-gradient(150deg, #ffffff, #e9e9f0);
+  --t-ink: #12141a;
+  --t-sub: rgba(18, 20, 26, 0.72);
+  --t-chip: rgba(18, 20, 26, 0.08);
+  --t-shadow: rgba(0, 0, 0, 0.8);
+}
+.tile-violet {
+  --t-bg: linear-gradient(150deg, #7d5cf5, #5a3fd6);
+  --t-ink: #ffffff;
+  --t-sub: rgba(255, 255, 255, 0.86);
+  --t-chip: rgba(255, 255, 255, 0.18);
+  --t-shadow: rgba(90, 63, 214, 0.7);
+}
+.tile-teal {
+  --t-bg: linear-gradient(150deg, #c9f1e8, #9fe3d6);
+  --t-ink: #06302a;
+  --t-sub: rgba(6, 48, 42, 0.8);
+  --t-chip: rgba(255, 255, 255, 0.5);
+  --t-shadow: rgba(60, 170, 150, 0.6);
+}
+.tile-amber {
+  --t-bg: linear-gradient(150deg, #ffe08a, #ffc94d);
+  --t-ink: #2e2000;
+  --t-sub: rgba(46, 32, 0, 0.8);
+  --t-chip: rgba(255, 255, 255, 0.45);
+  --t-shadow: rgba(230, 170, 30, 0.6);
+}
+.tile-glass {
+  --t-bg: var(--bg-card-solid);
+  --t-ink: var(--text-primary);
+  --t-sub: var(--text-secondary);
+  --t-chip: rgba(255, 107, 53, 0.16);
+  --t-shadow: rgba(84, 66, 168, 0.45);
+  border: 1px solid var(--glass-line);
+}
+
+/* 차트 툴팁(Recharts 기본 툴팁 포함) */
+.recharts-default-tooltip {
+  border-radius: 14px !important;
+  border: 1px solid var(--glass-line) !important;
+  background: var(--tooltip-bg) !important;
+  color: var(--tooltip-text) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+/* 번호 타일 그리드(링크 칸): 붙어 있던 칸을 떼어 유리 카드로. 블러는 쓰지 않는다 */
+.gap-px.bg-border:has(> a) {
+  gap: 12px;
+  overflow: visible;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+.gap-px.bg-border > a {
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background: var(--bg-card);
+  box-shadow: var(--glass-shadow), var(--glass-sheen);
+}
+.gap-px.bg-border > a:hover {
+  background: var(--bg-card-solid);
+  transform: translateY(-2px);
 }

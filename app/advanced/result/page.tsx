@@ -49,10 +49,10 @@ export default function AdvancedResultPage() {
     return (
       <section className="mx-auto grid max-w-xl gap-5 py-16 text-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary ">
             시뮬레이션 중 문제가 발생했습니다
           </h1>
-          <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-sm leading-6 text-secondary ">
             {simulationError}
           </p>
         </div>
@@ -72,10 +72,10 @@ export default function AdvancedResultPage() {
     return (
       <section className="mx-auto grid max-w-xl gap-5 py-16 text-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary ">
             결과가 없습니다
           </h1>
-          <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-sm leading-6 text-secondary ">
             날짜와 종목을 선택한 뒤 고급 시뮬레이션을 실행해 주세요.
           </p>
         </div>
@@ -135,15 +135,15 @@ export default function AdvancedResultPage() {
       {futureProjection ? (
         <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
           <div className="text-sm">
-            <p className="font-semibold text-neutral-950 dark:text-neutral-50">
+            <p className="font-semibold text-primary ">
               미래 시점 예측 포함
             </p>
-            <p className="mt-2 leading-6 text-neutral-700 dark:text-neutral-300">
+            <p className="mt-2 leading-6 text-secondary ">
               {formatMonths(futureProjection.futureMonths)} 미래 구간은 과거 5년 평균 수익률
               (포트폴리오 연 {formatPercentValue(futureProjection.portfolioCAGR * 100, 2)})
               기반 단순 복리로 계산했습니다. 실제 시장은 변동이 크며 결과가 크게 다를 수 있습니다.
             </p>
-            <p className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 text-xs text-secondary ">
               오늘 시점 평가금액: {formatCompactKRW(futureProjection.realFinalValue)}
             </p>
           </div>

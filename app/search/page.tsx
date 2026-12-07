@@ -59,7 +59,7 @@ function QuoteValue({ quote, loading }: { quote?: Quote; loading: boolean }) {
   return (
     <div className="shrink-0 text-right">
       <p className="text-sm font-bold tabular-nums text-primary">{formatQuotePrice(quote)}</p>
-      <p className={`mt-0.5 text-xs font-bold tabular-nums ${isUp ? "text-[#F04452]" : "text-[#3182F6]"}`}>
+      <p className={`mt-0.5 text-xs font-bold tabular-nums ${isUp ? "text-up" : "text-down"}`}>
         {isUp ? "+" : ""}
         {quote.changePercent.toFixed(2)}%
       </p>

@@ -1,166 +1,168 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { StockLogo } from "@/components/asset/StockLogo";
-import { HeroStage } from "@/components/home/HeroStage";
 import { MarketPulseLine } from "@/components/market/MarketIndicesWidget";
-import { allTickers, getTicker, pct, shortName, type SeoTicker } from "@/lib/seo/data";
+import { allTickers, categoryLabel, getTicker, periodSeries, type SeoTicker } from "@/lib/seo/data";
+import { drop, koDate, pct, won } from "@/lib/seo/format";
 
 /**
- * 첫 화면. 검은 무대 가운데 한 문장, 그 둘레를 실제 백테스트 결과 카드가 천천히 떠다닌다.
- * 카드 숫자는 빌드 때 계산된 실제 10년(없으면 5년) 수익률이다.
+ * 첫 화면 (시안 A · 글래스모피즘). 왼쪽에 한 문장, 오른쪽에 실제 10년 결과 카드 3장이 겹쳐 떠 있다.
+ * 카드 숫자는 빌드 때 계산된 실제 10년 지표이고, 아래 "10년 전 1,000만 원" 블록과 같은 값이다.
+ * backdrop-filter 는 앞 두 장에만 쓴다(맨 뒤 카드는 그라데이션만).
  */
 
-type Placement = {
-  ticker: string;
-  /** 데스크톱 위치 (%) */
-  x: number;
-  y: number;
-  /** 모바일 위치 (%) — 없으면 모바일에서 숨김 */
-  mx?: number;
-  my?: number;
-  r: number;
-  depth: number;
-  dur: number;
-  delay: number;
-  kind: "card" | "bubble";
-};
+const YEARS = 10;
+const PRINCIPAL = 10_000_000;
 
-const PLACEMENTS: Placement[] = [
-  { ticker: "NVDA", x: 9, y: 13, mx: 3, my: 1, r: -7, depth: 0.9, dur: 9, delay: 0, kind: "card" },
-  { ticker: "QQQ", x: 69, y: 8, mx: 53, my: 3, r: 5, depth: 0.6, dur: 11, delay: 1.2, kind: "card" },
-  { ticker: "005930.KS", x: 2, y: 50, r: 6, depth: 0.5, dur: 10, delay: 0.6, kind: "card" },
-  { ticker: "SCHD", x: 77, y: 46, r: -5, depth: 0.8, dur: 12, delay: 2, kind: "card" },
-  { ticker: "BTC-USD", x: 17, y: 76, mx: 3, my: 81, r: 4, depth: 0.7, dur: 10.5, delay: 0.3, kind: "card" },
-  { ticker: "SPY", x: 63, y: 77, mx: 53, my: 83, r: -6, depth: 1, dur: 9.5, delay: 1.6, kind: "card" },
-  { ticker: "AAPL", x: 31, y: 9, r: 0, depth: 0.4, dur: 8, delay: 0.9, kind: "bubble" },
-  { ticker: "TSLA", x: 88, y: 64, r: 0, depth: 0.5, dur: 9, delay: 0.2, kind: "bubble" },
-  { ticker: "000660.KS", x: 44, y: 88, r: 0, depth: 0.6, dur: 7.5, delay: 1.4, kind: "bubble" },
-  { ticker: "MSFT", x: 90, y: 27, r: 0, depth: 0.3, dur: 10, delay: 0.5, kind: "bubble" },
-  { ticker: "GLD", x: 9, y: 37, r: 0, depth: 0.45, dur: 8.5, delay: 1.8, kind: "bubble" },
+const STACK: { ticker: string; label: string }[] = [
+  { ticker: "QQQ", label: "QQQ" },
+  { ticker: "005930.KS", label: "삼성전자" },
+  { ticker: "SCHD", label: "SCHD" },
 ];
 
-function bestPeriod(t: SeoTicker) {
-  for (const p of [10, 5] as const) if (t.periods[p]) return { p, m: t.periods[p]! };
-  return null;
+type Layer = "back" | "mid" | "front";
+
+function sparkLine(t: SeoTicker, w: number, h: number) {
+  const series = periodSeries(t, YEARS).map(([, v]) => v);
+  if (series.length < 2) return null;
+  const base = series[0];
+  const step = Math.max(1, Math.ceil(series.length / 48));
+  const s = series.filter((_, i) => i % step === 0 || i === series.length - 1).map((v) => v / base);
+  const lo = Math.min.apply(null, s.concat([1]));
+  const hi = Math.max.apply(null, s.concat([1]));
+  const y = (v: number) => 4 + (h - 8) * (1 - (v - lo) / (hi - lo || 1));
+  return {
+    line: s.map((v, i) => `${((i / (s.length - 1)) * w).toFixed(1)},${y(v).toFixed(1)}`).join(" "),
+    baseY: y(1),
+  };
 }
 
-function sparkPoints(t: SeoTicker, w: number, h: number) {
-  const vals = t.monthly.map(([, v]) => v);
-  const step = Math.max(1, Math.floor(vals.length / 36));
-  const s = vals.filter((_, i) => i % step === 0 || i === vals.length - 1);
-  const lo = Math.min(...s);
-  const hi = Math.max(...s);
-  return s.map((v, i) => `${((i / (s.length - 1)) * w).toFixed(1)},${(h - ((v - lo) / (hi - lo || 1)) * h).toFixed(1)}`).join(" ");
-}
-
-function ResultCard({ t }: { t: SeoTicker }) {
-  const b = bestPeriod(t);
-  if (!b) return null;
-  const up = b.m.total >= 0;
+function StackCard({ t, label, layer, style }: { t: SeoTicker; label: string; layer: Layer; style: CSSProperties }) {
+  const m = t.periods[YEARS];
+  if (!m) return null;
+  const tone = m.total >= 0 ? "text-up" : "text-down";
+  // 뒤에 깔린 카드는 위쪽 띠만 보인다. 반쯤 가려진 숫자가 생기지 않게 윗줄에 다 적는다.
+  if (layer !== "front") {
+    return (
+      <Link href={`/stocks/${t.slug}`} className={`hero-card hero-card-${layer}`} style={style}>
+        <div className="flex items-start justify-between gap-2">
+          <span className="flex min-w-0 items-center gap-2">
+            <StockLogo symbol={t.ticker} name={t.nameKo} size={26} />
+            <span className="min-w-0">
+              <span className="block truncate text-[13px] font-semibold leading-tight text-primary sm:text-[15px]">{label}</span>
+              <span className="block text-[10px] leading-tight text-secondary sm:text-[11px]">
+                {YEARS}년 · 낙폭 -{drop(m.mdd)}
+              </span>
+            </span>
+          </span>
+          <span className={`shrink-0 text-[16px] font-bold leading-tight tabular-nums sm:text-[22px] ${tone}`}>{pct(m.total, 0)}</span>
+        </div>
+      </Link>
+    );
+  }
+  const g = sparkLine(t, 200, 56);
   return (
-    <Link
-      href={`/stocks/${t.slug}`}
-      className="block w-[150px] rounded-[20px] border border-white/[0.07] bg-[#0f0f13]/90 p-3.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-sm transition duration-300 hover:border-white/20 sm:w-[188px] sm:p-4 [html.light_&]:border-black/[0.06] [html.light_&]:bg-white/95 [html.light_&]:shadow-[0_24px_48px_-20px_rgba(15,23,42,0.25)]"
-    >
-      <div className="flex items-center gap-2">
-        <StockLogo symbol={t.ticker} name={t.nameKo} size={22} />
-        <span className="truncate text-[13px] font-medium text-primary">{shortName(t)}</span>
+    <Link href={`/stocks/${t.slug}`} className={`hero-card hero-card-${layer}`} style={style}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-2">
+          <StockLogo symbol={t.ticker} name={t.nameKo} size={26} />
+          <span className="truncate text-[13px] font-semibold text-primary sm:text-[15px]">{label}</span>
+        </span>
+        <span className="shrink-0 text-[10px] text-secondary sm:text-[11px]">{categoryLabel(t.category)}</span>
       </div>
-      <p className={`mt-2.5 text-[22px] font-semibold tabular-nums leading-none sm:text-[26px] ${up ? "text-up" : "text-down"}`}>{pct(b.m.total, 0)}</p>
-      <p className="mt-1 text-[11px] text-secondary">{b.p}년 전 샀다면</p>
-      <svg viewBox="0 0 150 36" className="mt-2.5 h-8 w-full" preserveAspectRatio="none" aria-hidden>
-        <polyline points={sparkPoints(t, 150, 36)} fill="none" stroke={up ? "#F04452" : "#3182F6"} strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-      </svg>
-    </Link>
-  );
-}
-
-function Bubble({ t }: { t: SeoTicker }) {
-  return (
-    <Link
-      href={`/stocks/${t.slug}`}
-      aria-label={`${t.nameKo} 수익률`}
-      className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-[#141418] shadow-[0_16px_32px_-12px_rgba(0,0,0,0.9)] transition hover:scale-110 sm:h-14 sm:w-14 [html.light_&]:border-black/5 [html.light_&]:bg-white"
-    >
-      <StockLogo symbol={t.ticker} name={t.nameKo} size={34} />
+      <div className="mt-auto flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[10px] text-secondary sm:text-[12px]">
+            {YEARS}년 전 {won(PRINCIPAL)}이 지금은
+          </p>
+          <p className="mt-0.5 whitespace-nowrap text-[20px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-primary sm:text-[28px]">
+            {won(PRINCIPAL * (1 + m.total))}
+          </p>
+          <p className={`mt-0.5 text-[12px] font-semibold tabular-nums sm:text-[14px] ${tone}`}>
+            {pct(m.total, 0)} <span className="font-normal text-secondary">· 낙폭 -{drop(m.mdd)}</span>
+          </p>
+        </div>
+        {g ? (
+          <svg viewBox="0 0 200 56" className="h-10 w-[34%] shrink-0 sm:h-14" preserveAspectRatio="none" aria-hidden>
+            <line x1="0" x2="200" y1={g.baseY} y2={g.baseY} stroke="var(--text-secondary)" strokeOpacity="0.5" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+            <polyline
+              points={g.line}
+              fill="none"
+              stroke={m.total >= 0 ? "var(--up)" : "var(--down)"}
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        ) : null}
+      </div>
     </Link>
   );
 }
 
 export function Hero() {
   const total = allTickers().length;
-  const items = PLACEMENTS.map((p) => ({ p, t: getTicker(p.ticker) })).filter((x): x is { p: Placement; t: SeoTicker } => Boolean(x.t));
+  const stack = STACK.map((s) => ({ s, t: getTicker(s.ticker) })).filter(
+    (x): x is { s: { ticker: string; label: string }; t: SeoTicker } => Boolean(x.t && x.t.periods[YEARS]),
+  );
 
   return (
-    <HeroStage className="relative -mt-6 mx-[calc(50%-50vw)] w-screen overflow-hidden">
-      <div className="relative mx-auto flex min-h-[800px] w-full max-w-6xl items-center justify-center px-4 py-24 sm:min-h-[780px] md:min-h-[calc(100vh-64px)]">
-        {/* 떠다니는 카드 */}
-        <div aria-hidden={false} className="pointer-events-none absolute inset-0">
-          {items.map(({ p, t }) => {
-            const style = {
-              "--x": `${p.x}%`,
-              "--y": `${p.y}%`,
-              "--mx": `${p.mx ?? p.x}%`,
-              "--my": `${p.my ?? p.y}%`,
-              "--r": `${p.r}deg`,
-              "--dur": `${p.dur}s`,
-              "--delay": `${-p.delay}s`,
-              "--dy": p.kind === "bubble" ? "-8px" : "-14px",
-              transform: `translate3d(calc(var(--px) * ${p.depth * -22}px), calc(var(--py) * ${p.depth * -16}px), 0)`,
-            } as CSSProperties;
-            const visibility = p.mx === undefined ? "hidden md:block" : "block";
-            return (
-              <div
-                key={p.ticker}
-                className={`pointer-events-auto absolute left-[var(--mx)] top-[var(--my)] md:left-[var(--x)] md:top-[var(--y)] ${visibility} ${p.kind === "card" && p.mx !== undefined ? "scale-[0.82] md:scale-100" : ""} origin-top-left`}
-                style={style}
+    <section className="relative mx-[calc(50%-50vw)] w-screen overflow-x-clip" aria-label="소개">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+        {/* 색 번짐은 오른쪽 카드 묶음 뒤에만 둔다. 왼쪽 글자 뒤에는 두지 않는다 */}
+        <div className="hero-blob hero-blob-peach right-[-30%] top-[50%] lg:right-[-6%] lg:top-[4%]" style={{ width: 560, height: 520 }} />
+        <div className="hero-blob hero-blob-violet right-[30%] top-[58%] lg:right-[22%] lg:top-[38%]" style={{ width: 460, height: 440 }} />
+        <div className="hero-blob hero-blob-sky right-[-40%] top-[68%] lg:right-[-10%] lg:top-[52%]" style={{ width: 420, height: 420 }} />
+
+        <div className="relative grid items-center gap-12 pb-8 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:pb-12 lg:pt-16">
+          <div className="min-w-0">
+            <p className="rise glass-chip inline-flex items-center gap-2 px-3 py-1.5 text-[12px] font-medium uppercase tracking-[0.2em]" style={{ ["--delay" as string]: "0.05s" }}>
+              <span className="glass-dot" aria-hidden />
+              Backtest · {total} assets
+            </p>
+            <h1
+              className="rise mt-6 text-[42px] font-bold leading-[1.1] tracking-[-0.045em] text-primary sm:text-[60px] lg:text-[68px]"
+              style={{ ["--delay" as string]: "0.15s" }}
+            >
+              <span className="text-ember">과거</span>로 검증하고,
+              <br />
+              미래를 설계하세요
+            </h1>
+            <p className="rise mt-6 max-w-[440px] text-[15px] leading-relaxed text-secondary sm:text-[17px]" style={{ ["--delay" as string]: "0.3s" }}>
+              실제 시장 데이터로 내 투자 계획을 돌려보세요.
+              <br className="hidden sm:block" /> 무료이고, 가입 없이 바로 됩니다.
+            </p>
+            <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--delay" as string]: "0.42s" }}>
+              <Link
+                href="/advanced/dates"
+                className="btn-ink inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-primary px-6 text-[15px] font-semibold text-page transition hover:-translate-y-px hover:opacity-90"
               >
-                <div className="rise" style={{ ["--delay" as string]: `${0.25 + p.delay * 0.15}s` }}>
-                  <div className="drift">{p.kind === "card" ? <ResultCard t={t} /> : <Bubble t={t} />}</div>
-                </div>
+                백테스트 시작하기
+              </Link>
+              <Link href="/stocks" className="glass-btn inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition">
+                10년 수익률 보기
+              </Link>
+            </div>
+            <div className="rise mt-8 flex" style={{ ["--delay" as string]: "0.55s" }}>
+              <MarketPulseLine />
+            </div>
+          </div>
+
+          {stack.length > 0 ? (
+            <div className="min-w-0">
+              <div className="hero-stack">
+                {stack[2] ? <StackCard t={stack[2].t} label={stack[2].s.label} layer="back" style={{ left: "18%", top: "0%", transform: "rotate(9deg)" }} /> : null}
+                {stack[1] ? <StackCard t={stack[1].t} label={stack[1].s.label} layer="mid" style={{ left: "0%", top: "19%", transform: "rotate(-8deg)" }} /> : null}
+                <StackCard t={stack[0].t} label={stack[0].s.label} layer="front" style={{ left: "16%", top: "43%", transform: "rotate(-1.5deg)" }} />
               </div>
-            );
-          })}
+              <p className="mx-auto mt-5 max-w-[460px] text-center text-[11px] leading-relaxed text-secondary sm:text-[12px]">
+                {koDate(stack[0].t.dataEnd)} 종가 기준 · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
+              </p>
+            </div>
+          ) : null}
         </div>
-
-        {/* 가운데 문장 */}
-        <div className="relative z-10 mx-auto max-w-[680px] text-center">
-          <p className="rise text-[12px] font-medium uppercase tracking-[0.28em] text-secondary" style={{ ["--delay" as string]: "0.05s" }}>
-            Backtest · {total} assets
-          </p>
-          <h1
-            className="rise mt-6 text-[40px] font-medium leading-[1.12] tracking-[-0.035em] text-primary sm:text-[56px] md:text-[68px]"
-            style={{ ["--delay" as string]: "0.15s" }}
-          >
-            <span className="text-ember">과거</span>로 검증하고,
-            <br />
-            미래를 설계하세요
-          </h1>
-          <p className="rise mx-auto mt-6 max-w-[440px] text-[15px] leading-relaxed text-secondary sm:text-[17px]" style={{ ["--delay" as string]: "0.3s" }}>
-            실제 시장 데이터로 내 투자 계획을 돌려보세요.
-            <br className="hidden sm:block" /> 무료이고, 가입 없이 바로 됩니다.
-          </p>
-          <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ ["--delay" as string]: "0.42s" }}>
-            <Link
-              href="/advanced/dates"
-              className="rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-page transition hover:opacity-85"
-            >
-              백테스트 시작하기
-            </Link>
-            <Link
-              href="/stocks"
-              className="rounded-full border border-border-strong px-6 py-3 text-[15px] font-medium text-primary transition hover:border-white/30 hover:bg-white/5 [html.light_&]:hover:border-black/30"
-            >
-              10년 수익률 보기
-            </Link>
-          </div>
-          <div className="rise mt-8 flex justify-center" style={{ ["--delay" as string]: "0.55s" }}>
-            <MarketPulseLine />
-          </div>
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b md:h-32 from-transparent to-page" />
       </div>
-    </HeroStage>
+    </section>
   );
 }
