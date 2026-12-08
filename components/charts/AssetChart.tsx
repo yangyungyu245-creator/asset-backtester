@@ -236,8 +236,8 @@ function PulseDot({ chartRef, seriesRef, containerRef, price, time }: PulseDotPr
       }}
     >
       <span className="relative flex h-3 w-3">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E06C3E] opacity-75" />
-        <span className="relative inline-flex h-3 w-3 rounded-full bg-[#E06C3E]" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B35] opacity-75" />
+        <span className="relative inline-flex h-3 w-3 rounded-full bg-[#FF6B35]" />
       </span>
     </div>
   );
@@ -299,8 +299,8 @@ export default function AssetChart({
 
     const isDark = document.documentElement.classList.contains("dark");
     // 캔버스 차트라 CSS 변수를 못 쓴다. globals.css 의 --up-rgb / --down-rgb 와 같은 값
-    const upHex = isDark ? "#F07A82" : "#CC3844";
-    const downHex = isDark ? "#7AA8EC" : "#2C62C2";
+    const upHex = isDark ? "#FF6B76" : "#D92C3B";
+    const downHex = isDark ? "#6AA6FF" : "#1B64DA";
     const chart = createChart(container, {
       autoSize: true,
       height: window.innerWidth < 640 ? 280 : 400,
@@ -360,11 +360,11 @@ export default function AssetChart({
       mainSeriesRef.current = candleSeries;
     } else {
       const lineSeries = chart.addSeries(LineSeries, {
-        color: "#E06C3E",
+        color: "#FF6B35",
         lineWidth: 2,
         crosshairMarkerVisible: true,
         crosshairMarkerRadius: 4,
-        crosshairMarkerBackgroundColor: "#E06C3E",
+        crosshairMarkerBackgroundColor: "#FF6B35",
       });
       const lineData = displayData.map((point) => ({
         time: normalizeTime(point.date),

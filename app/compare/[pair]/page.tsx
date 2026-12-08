@@ -166,7 +166,7 @@ export default function ComparePage({ params }: Props) {
           <GrowthChart
             title={`${na} vs ${nb} ${p}년 누적 수익`}
             series={[
-              { label: na, color: "#E06C3E", points: seriesA },
+              { label: na, color: "#FF6B35", points: seriesA },
               { label: nb, color: "#38bdf8", points: seriesB },
             ]}
           />

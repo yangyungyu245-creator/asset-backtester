@@ -62,8 +62,8 @@ export function AssetGrowthChart({ data }: AssetGrowthChartProps) {
         <AreaChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="assetValue" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="5%" stopColor="#E06C3E" stopOpacity={0.28} />
-              <stop offset="95%" stopColor="#E06C3E" stopOpacity={0} />
+              <stop offset="5%" stopColor="#FF6B35" stopOpacity={0.28} />
+              <stop offset="95%" stopColor="#FF6B35" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -85,7 +85,7 @@ export function AssetGrowthChart({ data }: AssetGrowthChartProps) {
           <Area
             type="monotone"
             dataKey="value"
-            stroke="#E06C3E"
+            stroke="#FF6B35"
             strokeWidth={2}
             fill="url(#assetValue)"
           />

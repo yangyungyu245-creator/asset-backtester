@@ -168,7 +168,7 @@ export default function StockPage({ params }: Props) {
           <GrowthChart
             title={`${short} ${lp}년 누적 수익`}
             series={[
-              { label: short, color: "#E06C3E", points: alignedOwn },
+              { label: short, color: "#FF6B35", points: alignedOwn },
               ...(bench && benchSeries.length > 1 ? [{ label: bench.ticker === "SPY" ? "S&P500" : "코스피200", color: "#8B95A1", points: benchSeries }] : []),
             ]}
           />

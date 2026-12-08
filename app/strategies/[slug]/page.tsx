@@ -140,7 +140,7 @@ export default function StrategyPage({ params }: Props) {
           title={`${s.title} 10년 누적 수익`}
           note="10년 전 월말=0%, 월말 수정주가 기준"
           series={[
-            { label: s.title, color: "#E06C3E", points },
+            { label: s.title, color: "#FF6B35", points },
             ...(r.spy && !isSpy ? [{ label: "S&P500", color: "#8B95A1", points: spyPoints }] : []),
           ]}
         />

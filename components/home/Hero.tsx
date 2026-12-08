@@ -99,6 +99,12 @@ export function Hero() {
   return (
     <HeroStage className="relative mt-1 md:-mt-6 mx-[calc(50%-50vw)] w-screen overflow-hidden">
       <div className="relative mx-auto flex min-h-[800px] w-full max-w-6xl items-center justify-center px-4 py-24 sm:min-h-[780px] md:min-h-[calc(100vh-64px)]">
+        {/* 색 번짐은 카드가 떠 있는 가장자리 뒤에만 둔다(가운데 글자 뒤에는 없다). filter 없이 그라데이션만 */}
+        <div className="hero-blob hero-blob-peach left-[-18%] top-[2%] h-[300px] w-[300px] md:left-[2%] md:top-[4%] md:h-[420px] md:w-[440px]" aria-hidden />
+        <div className="hero-blob hero-blob-violet right-[-20%] top-[0%] h-[280px] w-[280px] md:right-[0%] md:top-[30%] md:h-[430px] md:w-[430px]" aria-hidden />
+        <div className="hero-blob hero-blob-sky bottom-[1%] left-[-10%] h-[260px] w-[300px] md:bottom-[2%] md:left-[10%] md:h-[380px] md:w-[420px]" aria-hidden />
+        <div className="hero-blob hero-blob-peach bottom-[0%] right-[-16%] h-[250px] w-[280px] md:bottom-[1%] md:right-[12%] md:h-[340px] md:w-[400px]" aria-hidden />
+
         {/* 떠다니는 카드 */}
         <div aria-hidden={false} className="pointer-events-none absolute inset-0">
           {items.map(({ p, t }) => {
