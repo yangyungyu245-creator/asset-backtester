@@ -151,7 +151,7 @@ function Sparkline({ path }: { path: number[] }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-16 w-full" preserveAspectRatio="none" aria-hidden>
       <line x1="0" x2={w} y1={y(1)} y2={y(1)} stroke="var(--chart-grid)" strokeDasharray="4 4" />
-      <polyline points={path.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="#FF6B35" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      <polyline points={path.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="#E06C3E" strokeWidth="2" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

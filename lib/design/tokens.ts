@@ -1,9 +1,9 @@
 export const colors = {
   brand: {
-    DEFAULT: "#FF6B35",
-    light: "#FF8C5A",
-    dark: "#E5571E",
-    bg: "rgba(255, 107, 53, 0.1)",
+    DEFAULT: "#E06C3E",
+    light: "#E89373",
+    dark: "#C9582F",
+    bg: "rgba(224, 108, 62, 0.1)",
   },
   // 시안 A: 밝은 유리 위에서 읽히도록 조금 짙게. 값은 globals.css 의 --up-rgb / --down-rgb
   up: {
@@ -54,5 +54,5 @@ export const shadow = {
   subtle: "var(--glass-shadow), var(--glass-sheen)",
   medium: "var(--glass-shadow-lg), var(--glass-sheen)",
   strong: "var(--glass-shadow-lg), var(--glass-sheen)",
-  glow: "0 0 0 1px rgba(255, 107, 53, 0.35), 0 12px 40px -12px rgba(255, 107, 53, 0.45)",
+  glow: "0 0 0 1px rgba(224, 108, 62, 0.3), 0 12px 40px -14px rgba(160, 100, 76, 0.4)",
 };
