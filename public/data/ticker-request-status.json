@@ -1,19 +1,7 @@
 {
-  "last_updated": "2026-12-07T00:00:29+00:00",
-  "added": [
-    "SGOV"
-  ],
-  "rejected": [
-    {
-      "ticker": "MONEY",
-      "reason": "KR ticker must look like 005930.KS or 035720.KQ."
-    }
-  ],
+  "last_updated": "2026-12-14T07:32:30+00:00",
+  "added": [],
+  "rejected": [],
   "pending": [],
-  "invalid": [
-    {
-      "ticker": "MONEY",
-      "reason": "KR ticker must look like 005930.KS or 035720.KQ."
-    }
-  ]
+  "invalid": []
 }
