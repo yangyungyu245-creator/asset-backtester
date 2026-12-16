@@ -394,7 +394,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const top = ranked[0];
     const foreign = !/^[0-9]/.test(top.symbol);
     // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
-    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외) · " : ""}세금·수수료 제외`;
+    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외)" : "원화 기준"} · 세금·수수료 제외`;
     // 같은 한글 이름(반도체 ETF 등)이 겹쳐도 구분되도록 해외 종목은 티커를 앞에 쓴다.
     const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) || x.name === x.symbol ? x.name : `${x.symbol}(${x.name})`);
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
