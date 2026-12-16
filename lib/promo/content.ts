@@ -396,7 +396,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
     const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외) · " : ""}세금·수수료 제외`;
     // 같은 한글 이름(반도체 ETF 등)이 겹쳐도 구분되도록 해외 종목은 티커를 앞에 쓴다.
-    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) ? x.name : `${x.symbol}(${x.name})`);
+    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) || x.name === x.symbol ? x.name : `${x.symbol}(${x.name})`);
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
     const cards = numbered([
       {
@@ -439,11 +439,11 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       asOf: top.dataEnd,
       rank: { market: group.market, listed: listed.length, withTenYears: eligible.length, ranked: n },
       cards,
-      hook: `${scope} 중 10년 연평균 수익률 1위는 ${top.name}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
+      hook: `${scope} 중 10년 연평균 수익률 1위는 ${tag(top)}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
       points: [
         `대상: ${scope}`,
-        ...ranked.map((s, index) => `${index + 1}위 ${s.name}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
-        `Top 5 중 가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})입니다`,
+        ...ranked.map((s, index) => `${index + 1}위 ${tag(s)}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
+        `Top 5 중 가장 덜 빠진 종목은 ${tag(calmest)} ${pct(calmest.mdd)}입니다`,
         "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다(생존 편향)",
       ],
       link: `${SITE}/markets/${group.market}`,

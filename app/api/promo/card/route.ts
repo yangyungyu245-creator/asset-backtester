@@ -33,6 +33,6 @@ export async function GET(request: Request) {
   if (url.searchParams.get("f") === "png") {
     return new Response(new Uint8Array(png), { headers: { ...headers, "Content-Type": "image/png" } });
   }
-  const jpeg = await sharp(png).flatten({ background: "#000000" }).jpeg({ quality: 92, mozjpeg: true }).toBuffer();
+  const jpeg = await sharp(png).flatten({ background: "#F3F2FA" }).jpeg({ quality: 92, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpeg), { headers: { ...headers, "Content-Type": "image/jpeg" } });
 }
