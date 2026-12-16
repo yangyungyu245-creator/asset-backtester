@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* 시안 A(글래스모피즘) 전체 적용본 — 밝은 유리가 기본, html.dark 가 어두운 유리 */
+  /* 글래스모피즘 — 밝은 유리가 기본, html.dark 가 어두운 유리 */
   color-scheme: light;
   --bg-page: #f3f4f9;
   --bg-card: rgba(255, 255, 255, 0.8);
@@ -68,7 +68,7 @@ h3 {
   letter-spacing: -0.025em;
 }
 
-/* 시안 A: 제목은 굵게(700). 화면마다 font-medium 으로 적혀 있어 뿌리에서 덮는다 */
+/* 제목은 굵게(700). 화면마다 font-medium 으로 적혀 있어 뿌리에서 덮는다 */
 h1,
 h2 {
   font-weight: 700 !important;
@@ -290,7 +290,7 @@ html.dark .text-ember {
 }
 
 /* =====================================================================
-   시안 A — 글래스모피즘 (사이트 전체)
+   글래스모피즘 (사이트 전체)
    - 색 번짐은 화면 가장자리에 고정된 한 장(.glass-backdrop)뿐이고 filter 를 쓰지 않는다.
    - backdrop-filter 를 쓰는 곳: 헤더 알약(.glass-nav), .glass-blur 를 붙인 큰 카드,
      홈 히어로의 떠다니는 카드 중 2장. 그 밖의 카드(.bg-card)는 반투명 채움 + 흰 테두리 + 색 그림자만.
@@ -546,4 +546,10 @@ html.dark .tile-ink {
 .gap-px.bg-border > a:hover {
   background: var(--bg-card-solid);
   transform: translateY(-2px);
+}
+
+/* 밝은 바탕에서 브랜드 주황 글씨는 대비가 2.5~2.8 이라 작은 글씨가 흐리다. 글씨만 짙은 주황으로 (흰 바탕 대비 약 4.9) */
+html:not(.dark) .text-brand,
+html:not(.dark) .hover\:text-brand:hover {
+  color: #c8451a;
 }

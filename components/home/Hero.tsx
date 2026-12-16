@@ -95,6 +95,11 @@ function Bubble({ t }: { t: SeoTicker }) {
 export function Hero() {
   const total = allTickers().length;
   const items = PLACEMENTS.map((p) => ({ p, t: getTicker(p.ticker) })).filter((x): x is { p: Placement; t: SeoTicker } => Boolean(x.t));
+  // 미국·한국·코인은 마지막 종가 날짜가 다를 수 있다. 다르면 범위로 적는다
+  const ends = items.filter(({ p }) => p.kind === "card").map(({ t }) => t.dataEnd).sort();
+  const first = ends[0];
+  const last = ends[ends.length - 1];
+  const asOf = first === last ? koDate(first) : `종목별 ${koDate(first)}~${koDate(last)}`;
 
   return (
     <HeroStage className="relative mt-1 md:-mt-6 mx-[calc(50%-50vw)] w-screen overflow-hidden">
@@ -170,9 +175,9 @@ export function Hero() {
           </div>
         </div>
       </div>
-      {items[0] ? (
+      {ends.length ? (
         <p className="relative mx-auto max-w-[560px] px-4 pb-6 pt-4 text-center text-[11px] leading-relaxed text-secondary sm:text-[12px]">
-          {koDate(items[0].t.dataEnd)} 종가 기준 · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
+          {asOf} 종가 기준 · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
         </p>
       ) : null}
     </HeroStage>

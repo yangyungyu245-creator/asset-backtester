@@ -5,7 +5,7 @@ export const colors = {
     dark: "#E5571E",
     bg: "rgba(255, 107, 53, 0.1)",
   },
-  // 시안 A: 밝은 유리 위에서 읽히도록 조금 짙게. 값은 globals.css 의 --up-rgb / --down-rgb
+  // 밝은 유리 위에서 읽히도록 조금 짙게. 값은 globals.css 의 --up-rgb / --down-rgb
   up: {
     DEFAULT: "rgb(var(--up-rgb) / <alpha-value>)",
     bg: "rgb(var(--up-rgb) / 0.1)",
