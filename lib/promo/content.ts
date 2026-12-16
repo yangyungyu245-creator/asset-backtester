@@ -245,7 +245,7 @@ function currencyBasis(post: PromoPost): string {
 
 /** 기준일 · 통화 기준 · 세금·수수료 제외. 면책 문구 바로 앞 줄에 둔다. */
 function basisLine(post: PromoPost): string {
-  return `${post.asOf} 데이터 기준 · ${currencyBasis(post)} · 세금·수수료 제외`;
+  return `${post.asOf} 데이터 기준 · ${currencyBasis(post)} · 배당 재투자 · 세금·수수료 제외`;
 }
 
 function pick<T>(list: T[], index: number): T {
@@ -410,7 +410,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
           cells: [pct(s.cagr, 1), pct(s.mdd)],
           tones: [tone(s.cagr), "down"],
         })),
-        note: `파이어족 수록 종목 기준${excluded ? " · 레버리지·인버스 제외" : ""} · ${foreign ? "현지 통화 기준" : "원화 기준"} · 배당 재투자`,
+        note: `파이어족 수록 종목 기준${excluded ? " · 레버리지·인버스 제외" : ""} · 배당 재투자`,
       },
       {
         kind: "bars",
@@ -444,7 +444,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `대상: ${scope}`,
         ...ranked.map((s, index) => `${index + 1}위 ${tag(s)}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
         `Top 5 중 가장 덜 빠진 종목은 ${tag(calmest)} ${pct(calmest.mdd)}입니다`,
-        "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다(생존 편향)",
+        "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다",
       ],
       link: `${SITE}/markets/${group.market}`,
       hashtags: ["백테스트", "수익률순위", "장기투자", "MDD", "최대낙폭", "재테크공부", group.label.replace(/\s/g, "")],
@@ -542,7 +542,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `거치식: ${won(LUMP)} → ${won(lumpValue)} (${pct(s.total)})`,
         `적립식: 매달 ${won(MONTHLY)}, 원금 ${won(principal)} → ${won(dcaValue)} (${pct(s.dca)})`,
         "수익률 차이의 대부분은 '돈이 시장에 머문 시간' 차이입니다. 적립식의 돈은 평균 5년쯤만 투자됐습니다",
-        `대신 거치식은 넣자마자 최대 낙폭 ${pct(s.mdd)}를 통째로 맞을 수 있었습니다`,
+        `대신 한 번에 넣은 날이 하필 고점이었다면 최대 낙폭 ${pct(s.mdd)}를 통째로 맞았습니다`,
         "그래서 두 방식은 수익률 한 줄로 비교할 수 없고, 낙폭과 투자 기간을 같이 봐야 합니다",
       ],
       link: `${SITE}/stocks/${slug(s.symbol)}`,
@@ -553,13 +553,13 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `거치식 ${pct(s.total)} / 적립식 ${pct(s.dca)}`,
         "적립식 망한 거 아니냐고? 아님",
         "적립식은 늦게 넣은 돈일수록 굴린 기간이 짧음. 평균 5년쯤 굴린 셈",
-        `대신 거치식은 넣자마자 ${pct(s.mdd)} 맞을 수도 있었음 🫠`,
+        `대신 한 번에 넣은 날이 하필 고점이었으면 ${pct(s.mdd)} 그대로 맞음 🫠`,
         "수익률만 놓고 비교하면 안 되는 이유",
       ],
       story: [
         `"목돈 한 번에 넣을까, 매달 나눠 넣을까?" 💸 투자 시작할 때 제일 많이 하는 고민이죠. 말로만 하면 끝이 없어서 ${s.name} 10년치로 직접 돌려봤습니다.`,
         `결과는 거치식 ${pct(s.total)}, 적립식 ${pct(s.dca)}. 숫자만 보면 적립식이 한참 진 것 같지만, 여기엔 함정이 있어요. 적립식은 늦게 넣은 돈일수록 투자된 기간이 짧거든요. 돈이 시장에 머문 시간이 평균 5년쯤이라 수익률이 낮게 나오는 게 당연합니다.`,
-        `반대로 거치식은 넣자마자 최대 ${pct(s.mdd)}를 통째로 맞을 수 있었고요 😅 그래서 둘은 수익률 한 줄로 비교할 문제가 아닙니다.`,
+        `반대로 한 번에 넣은 날이 하필 고점이었다면 최대 낙폭 ${pct(s.mdd)}를 통째로 맞았고요 😅 그래서 둘은 수익률 한 줄로 비교할 문제가 아닙니다.`,
       ],
     };
   }
