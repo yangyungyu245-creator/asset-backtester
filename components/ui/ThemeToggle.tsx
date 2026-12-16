@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("theme");
-    const nextTheme = savedTheme === "light" ? "light" : "dark";
+    const nextTheme = savedTheme === "dark" ? "dark" : "light";
     setTheme(nextTheme);
     document.documentElement.classList.toggle("light", nextTheme === "light");
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
@@ -26,7 +26,7 @@ export function ThemeToggle() {
       type="button"
       aria-label="테마 전환"
       onClick={toggleTheme}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-secondary transition hover:bg-white/5 hover:text-primary [html.light_&]:hover:bg-black/5"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-secondary transition hover:bg-card-subtle hover:text-primary"
       title={theme === "dark" ? "라이트 모드" : "다크 모드"}
     >
       {theme === "dark" ? (

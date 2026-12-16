@@ -24,7 +24,7 @@ const statusConfig: Record<
   duplicate: {
     label: "중복",
     className:
-      "border-neutral-300 bg-neutral-100 text-neutral-600 dark:border-white/10 dark:bg-white/10 dark:text-neutral-300",
+      "border-border-strong bg-card-subtle text-secondary   ",
   },
 };
 

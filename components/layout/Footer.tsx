@@ -42,8 +42,9 @@ const columns: { title: string; links: [string, string][] }[] = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-16 sm:px-6">
+    <footer className="mt-24">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
+      <div className="glass-plain rounded-[32px] p-6 sm:p-10">
         <div className="grid gap-12 md:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div className="grid content-start gap-4">
             <Wordmark />
@@ -65,7 +66,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-[12px] leading-relaxed text-secondary md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-[12px] leading-relaxed text-secondary md:flex-row md:items-center md:justify-between">
           <p>데이터 Yahoo Finance · 매주 월요일 03:00(KST) 자동 갱신 · 과거 데이터 기반 추정이며 실제 투자 결과를 보장하지 않습니다.</p>
           <p className="shrink-0">
             <Link href="/about" className="transition hover:text-primary">
@@ -86,6 +87,7 @@ export function Footer() {
             <span className="mx-2">·</span>made by ANIMA
           </p>
         </div>
+      </div>
       </div>
     </footer>
   );

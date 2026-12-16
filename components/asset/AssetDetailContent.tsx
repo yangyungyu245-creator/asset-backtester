@@ -125,8 +125,8 @@ function getTrendClassName(value: number | null | undefined) {
 
 function getTrendHex(value: number | null | undefined) {
   const direction = getDirection(value);
-  if (direction === "up") return "#F04452";
-  if (direction === "down") return "#3182F6";
+  if (direction === "up") return "var(--up)";
+  if (direction === "down") return "var(--down)";
   return "#8B95A1";
 }
 
@@ -419,7 +419,7 @@ function AssetChartSvg({
         data.map((point, index) => {
           const cx = candleX(index);
           const isUp = point.close >= point.open;
-          const color = isUp ? "#F04452" : "#3182F6";
+          const color = isUp ? "var(--up)" : "var(--down)";
           const top = y(Math.max(point.open, point.close));
           const bottom = y(Math.min(point.open, point.close));
           return (
@@ -1132,7 +1132,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
         />
       ) : null}
 
-      <div className="sticky top-16 z-20 -mx-4 border-b border-border bg-page/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="glass-nav sticky top-[78px] z-20 !rounded-[20px] px-4 sm:px-6">
         <nav className="mx-auto flex max-w-5xl gap-6" aria-label="자산 상세 탭">
           {tabs.map((item) => (
             <button
@@ -1249,7 +1249,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
 
       {tab === "simulate" ? <SimulationPanel symbol={symbol} displayName={displayName} /> : null}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-page/95 p-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-page p-3 md:hidden">
         <div className="mx-auto flex max-w-5xl gap-2">
           <WatchlistButton
             symbol={symbol}

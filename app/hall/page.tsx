@@ -92,7 +92,7 @@ function Spark({ path, up, className }: { path: number[]; up: boolean; className
   const pts = path.map((v, i) => `${((i / (path.length - 1)) * 100).toFixed(1)},${(40 - (v / 100) * 40).toFixed(1)}`).join(" ");
   return (
     <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={className} aria-hidden>
-      <polyline points={pts} fill="none" stroke={up ? "#F04452" : "#3182F6"} strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <polyline points={pts} fill="none" stroke={up ? "var(--up)" : "var(--down)"} strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </svg>
   );
 }
