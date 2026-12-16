@@ -553,3 +553,11 @@ html:not(.dark) .text-brand,
 html:not(.dark) .hover\:text-brand:hover {
   color: #c8451a;
 }
+
+/* 빌드가 -webkit- 접두사를 지워 iOS 17 이하에서는 블러가 없다. 뒤 글자가 비치지 않게 채움을 불투명에 가깝게 */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav,
+  .glass-blur {
+    background: var(--bg-card-solid);
+  }
+}
