@@ -177,7 +177,7 @@ export function Hero() {
       </div>
       {ends.length ? (
         <p className="relative mx-auto max-w-[560px] px-4 pb-6 pt-4 text-center text-[11px] leading-relaxed text-secondary sm:text-[12px]">
-          {asOf} 종가 기준 · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
+          {asOf} 종가 기준(비트코인은 데이터 수집 시점 가격) · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자, 세금·수수료 미반영. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
         </p>
       ) : null}
     </HeroStage>
