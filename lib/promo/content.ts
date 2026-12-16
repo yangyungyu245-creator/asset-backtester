@@ -254,7 +254,7 @@ function pick<T>(list: T[], index: number): T {
 
 /** 카드 바닥글. 카드는 글 없이 한 장씩 저장·공유되므로 기준일과 통화 기준을 모든 장에 적는다. */
 function cardFooter(dataEnd: string, dollar: boolean): string {
-  return dollar ? `${dataEnd} 기준 · 달러 기준(환율 변동 제외) · 세금·수수료 제외` : `${dataEnd} 데이터 기준 · 세금·수수료 제외`;
+  return dollar ? `${dataEnd} 기준 · 달러 기준(환율 변동 제외) · 세금·수수료 제외` : `${dataEnd} 기준 · 원화 기준 · 세금·수수료 제외`;
 }
 
 function cta(footer: string, count: number, sub: string): Omit<CardPayload, "step"> {
@@ -337,7 +337,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "big",
         footer,
         title: ["견딘 낙폭 대비", "누가 더 벌었나"],
-        sub: "연평균 수익률 ÷ 최대 낙폭. 높을수록 같은 낙폭을 견디고 더 벌었다는 뜻",
+        sub: "연평균 수익률 ÷ 최대 낙폭. 높을수록 낙폭에 비해 많이 벌었다는 뜻",
         big: `${perRisk(a).toFixed(2)} vs ${perRisk(b).toFixed(2)}`,
         bigTone: "plain",
         lines: [`${short(a)} ${perRisk(a).toFixed(2)} · ${short(b)} ${perRisk(b).toFixed(2)}`, `낙폭 대비 수익은 ${efficient.name} 쪽이 높았습니다`, "수익률 한 줄만 보면 놓치는 숫자입니다"],
