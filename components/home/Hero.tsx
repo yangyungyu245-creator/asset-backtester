@@ -4,10 +4,13 @@ import { StockLogo } from "@/components/asset/StockLogo";
 import { HeroStage } from "@/components/home/HeroStage";
 import { MarketPulseLine } from "@/components/market/MarketIndicesWidget";
 import { allTickers, getTicker, pct, shortName, type SeoTicker } from "@/lib/seo/data";
+import { koDate } from "@/lib/seo/format";
 
 /**
- * 첫 화면. 검은 무대 가운데 한 문장, 그 둘레를 실제 백테스트 결과 카드가 천천히 떠다닌다.
+ * 첫 화면. 가운데 한 문장, 그 둘레를 실제 백테스트 결과 카드가 천천히 떠다닌다(운영 버전과 같은 배치).
  * 카드 숫자는 빌드 때 계산된 실제 10년(없으면 5년) 수익률이다.
+ * 카드 겉모습만 글래스모피즘: 반투명 채움 + 흰 1px 테두리 + 부드러운 그림자.
+ * backdrop-filter 는 BLUR_CARDS 의 두 장에만 쓴다(나머지 카드·버블은 블러 없음).
  */
 
 type Placement = {
@@ -39,6 +42,8 @@ const PLACEMENTS: Placement[] = [
   { ticker: "GLD", x: 9, y: 37, r: 0, depth: 0.45, dur: 8.5, delay: 1.8, kind: "bubble" },
 ];
 
+const BLUR_CARDS = ["NVDA", "SPY"];
+
 function bestPeriod(t: SeoTicker) {
   for (const p of [10, 5] as const) if (t.periods[p]) return { p, m: t.periods[p]! };
   return null;
@@ -60,7 +65,7 @@ function ResultCard({ t }: { t: SeoTicker }) {
   return (
     <Link
       href={`/stocks/${t.slug}`}
-      className="block w-[150px] rounded-[20px] border border-white/[0.07] bg-[#0f0f13]/90 p-3.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-sm transition duration-300 hover:border-white/20 sm:w-[188px] sm:p-4 [html.light_&]:border-black/[0.06] [html.light_&]:bg-white/95 [html.light_&]:shadow-[0_24px_48px_-20px_rgba(15,23,42,0.25)]"
+      className={`hero-float block w-[150px] rounded-[24px] p-3.5 transition duration-300 sm:w-[188px] sm:p-4 ${BLUR_CARDS.indexOf(t.ticker) >= 0 ? "hero-float-blur" : ""}`}
     >
       <div className="flex items-center gap-2">
         <StockLogo symbol={t.ticker} name={t.nameKo} size={22} />
@@ -69,7 +74,7 @@ function ResultCard({ t }: { t: SeoTicker }) {
       <p className={`mt-2.5 text-[22px] font-semibold tabular-nums leading-none sm:text-[26px] ${up ? "text-up" : "text-down"}`}>{pct(b.m.total, 0)}</p>
       <p className="mt-1 text-[11px] text-secondary">{b.p}년 전 샀다면</p>
       <svg viewBox="0 0 150 36" className="mt-2.5 h-8 w-full" preserveAspectRatio="none" aria-hidden>
-        <polyline points={sparkPoints(t, 150, 36)} fill="none" stroke={up ? "#F04452" : "#3182F6"} strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <polyline points={sparkPoints(t, 150, 36)} fill="none" stroke={up ? "var(--up)" : "var(--down)"} strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       </svg>
     </Link>
   );
@@ -80,7 +85,7 @@ function Bubble({ t }: { t: SeoTicker }) {
     <Link
       href={`/stocks/${t.slug}`}
       aria-label={`${t.nameKo} 수익률`}
-      className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-[#141418] shadow-[0_16px_32px_-12px_rgba(0,0,0,0.9)] transition hover:scale-110 sm:h-14 sm:w-14 [html.light_&]:border-black/5 [html.light_&]:bg-white"
+      className="hero-float grid h-12 w-12 place-items-center rounded-full transition hover:scale-110 sm:h-14 sm:w-14"
     >
       <StockLogo symbol={t.ticker} name={t.nameKo} size={34} />
     </Link>
@@ -90,10 +95,21 @@ function Bubble({ t }: { t: SeoTicker }) {
 export function Hero() {
   const total = allTickers().length;
   const items = PLACEMENTS.map((p) => ({ p, t: getTicker(p.ticker) })).filter((x): x is { p: Placement; t: SeoTicker } => Boolean(x.t));
+  // 미국·한국·코인은 마지막 종가 날짜가 다를 수 있다. 다르면 범위로 적는다
+  const ends = items.filter(({ p }) => p.kind === "card").map(({ t }) => t.dataEnd).sort();
+  const first = ends[0];
+  const last = ends[ends.length - 1];
+  const asOf = first === last ? koDate(first) : `종목별 ${koDate(first)}~${koDate(last)}`;
 
   return (
-    <HeroStage className="relative -mt-6 mx-[calc(50%-50vw)] w-screen overflow-hidden">
+    <HeroStage className="relative mt-1 md:-mt-6 mx-[calc(50%-50vw)] w-screen overflow-hidden">
       <div className="relative mx-auto flex min-h-[800px] w-full max-w-6xl items-center justify-center px-4 py-24 sm:min-h-[780px] md:min-h-[calc(100vh-64px)]">
+        {/* 색 번짐은 카드가 떠 있는 가장자리 뒤에만 둔다(가운데 글자 뒤에는 없다). filter 없이 그라데이션만 */}
+        <div className="hero-blob hero-blob-peach left-[-18%] top-[2%] h-[300px] w-[300px] md:left-[2%] md:top-[4%] md:h-[420px] md:w-[440px]" aria-hidden />
+        <div className="hero-blob hero-blob-violet right-[-20%] top-[0%] h-[280px] w-[280px] md:right-[0%] md:top-[30%] md:h-[430px] md:w-[430px]" aria-hidden />
+        <div className="hero-blob hero-blob-sky bottom-[1%] left-[-10%] h-[260px] w-[300px] md:bottom-[2%] md:left-[10%] md:h-[380px] md:w-[420px]" aria-hidden />
+        <div className="hero-blob hero-blob-peach bottom-[0%] right-[-16%] h-[250px] w-[280px] md:bottom-[1%] md:right-[12%] md:h-[340px] md:w-[400px]" aria-hidden />
+
         {/* 떠다니는 카드 */}
         <div aria-hidden={false} className="pointer-events-none absolute inset-0">
           {items.map(({ p, t }) => {
@@ -143,13 +159,13 @@ export function Hero() {
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ ["--delay" as string]: "0.42s" }}>
             <Link
               href="/advanced/dates"
-              className="rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-page transition hover:opacity-85"
+              className="btn-ink rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-page transition hover:opacity-85"
             >
               백테스트 시작하기
             </Link>
             <Link
               href="/stocks"
-              className="rounded-full border border-border-strong px-6 py-3 text-[15px] font-medium text-primary transition hover:border-white/30 hover:bg-white/5 [html.light_&]:hover:border-black/30"
+              className="glass-btn rounded-full px-6 py-3 text-[15px] font-semibold transition"
             >
               10년 수익률 보기
             </Link>
@@ -158,9 +174,12 @@ export function Hero() {
             <MarketPulseLine />
           </div>
         </div>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b md:h-32 from-transparent to-page" />
       </div>
+      {ends.length ? (
+        <p className="relative mx-auto max-w-[560px] px-4 pb-6 pt-4 text-center text-[11px] leading-relaxed text-secondary sm:text-[12px]">
+          {asOf} 종가 기준(비트코인은 데이터 수집 시점 가격) · 각 종목의 거래 통화 기준(환율 변동 미반영) · 배당 재투자, 세금·수수료 미반영. 과거 수익률이 미래를 보장하지 않으며 투자 권유가 아닙니다.
+        </p>
+      ) : null}
     </HeroStage>
   );
 }

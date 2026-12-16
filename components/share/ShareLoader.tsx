@@ -49,10 +49,10 @@ function ShareLoaderContent() {
       {error ? (
         <>
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
+            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-primary ">
               공유 URL을 열 수 없습니다
             </h1>
-            <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+            <p className="mt-3 text-sm leading-6 text-secondary ">
               {error}
             </p>
           </div>
@@ -61,7 +61,7 @@ function ShareLoaderContent() {
           </Button>
         </>
       ) : (
-        <div className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a] dark:text-neutral-400">
+        <div className="rounded-lg border border-border bg-card p-5 text-sm text-secondary ">
           공유 시나리오를 불러오는 중입니다.
         </div>
       )}
@@ -74,7 +74,7 @@ export function ShareLoader() {
     <Suspense
       fallback={
         <section className="mx-auto grid max-w-xl gap-5 py-16 text-center">
-          <div className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a] dark:text-neutral-400">
+          <div className="rounded-lg border border-border bg-card p-5 text-sm text-secondary ">
             공유 시나리오를 불러오는 중입니다.
           </div>
         </section>

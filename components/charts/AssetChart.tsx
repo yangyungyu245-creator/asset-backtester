@@ -298,12 +298,15 @@ export default function AssetChart({
     latestLineTimeRef.current = null;
 
     const isDark = document.documentElement.classList.contains("dark");
+    // 캔버스 차트라 CSS 변수를 못 쓴다. globals.css 의 --up-rgb / --down-rgb 와 같은 값
+    const upHex = isDark ? "#FF6B76" : "#D92C3B";
+    const downHex = isDark ? "#6AA6FF" : "#1B64DA";
     const chart = createChart(container, {
       autoSize: true,
       height: window.innerWidth < 640 ? 280 : 400,
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
-        textColor: isDark ? "#B0B8C1" : "#6B7684",
+        textColor: isDark ? "#A6A9B6" : "#535C6B",
         fontFamily: "inherit",
       },
       grid: {
@@ -338,12 +341,12 @@ export default function AssetChart({
 
     if (mode === "candle") {
       const candleSeries = chart.addSeries(CandlestickSeries, {
-        upColor: "#F04452",
-        downColor: "#3182F6",
-        borderUpColor: "#F04452",
-        borderDownColor: "#3182F6",
-        wickUpColor: "#F04452",
-        wickDownColor: "#3182F6",
+        upColor: upHex,
+        downColor: downHex,
+        borderUpColor: upHex,
+        borderDownColor: downHex,
+        wickUpColor: upHex,
+        wickDownColor: downHex,
       });
       const candleData: CandlestickData[] = displayData.map((point) => ({
         time: normalizeTime(point.date),
@@ -549,7 +552,7 @@ export default function AssetChart({
 
       <div className="relative mt-3">
         {hoverData ? (
-          <div className="pointer-events-none absolute left-2 top-2 z-20 w-[230px] rounded-lg border border-border bg-card/95 px-3 py-2 text-xs shadow-medium backdrop-blur-sm">
+          <div className="pointer-events-none absolute left-2 top-2 z-20 w-[230px] rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-medium">
             <div className="mb-1.5 font-semibold text-secondary">{hoverData.date}</div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1">
               <TooltipRow label="시가" value={formatTooltipNumber(hoverData.open, priceLabel)} />

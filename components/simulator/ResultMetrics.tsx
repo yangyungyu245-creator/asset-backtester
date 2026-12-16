@@ -33,9 +33,9 @@ export function ResultMetrics({
       {cards.map((card) => (
         <div
           key={card.label}
-          className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a]"
+          className="rounded-lg border border-border bg-card p-4 "
         >
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="text-xs text-secondary ">
             {card.label}
           </p>
           <p
@@ -44,7 +44,7 @@ export function ResultMetrics({
                 ? "text-positive"
                 : card.tone === "negative"
                   ? "text-negative"
-                  : "text-neutral-950 dark:text-neutral-50"
+                  : "text-primary "
             }`}
           >
             {card.value}

@@ -205,7 +205,7 @@ export default function SimplePage() {
                     <th className="px-4 py-3 text-right font-medium">누적 수익률</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100 dark:divide-white/10">
+                <tbody className="divide-y divide-border">
                   {result.yearlyBreakdown.map((row) => (
                     <tr key={row.year}>
                       <td className="px-4 py-3 text-secondary">

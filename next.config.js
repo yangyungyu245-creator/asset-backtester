@@ -12,6 +12,8 @@ const LEGACY_HOST = "firelife.vercel.app";
 const RENAMED_TICKERS = [["BK", "BNY"]];
 
 const nextConfig = {
+  // 같은 폴더에서 dev 서버를 둘 띄울 때 .next 를 서로 덮어쓰지 않게 한다(기본값은 그대로 .next)
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
     return [
       ...RENAMED_TICKERS.flatMap(([from, to]) => [

@@ -91,9 +91,9 @@ function formatPercent(value: number | null, digits = 2) {
 
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-neutral-50 p-4 dark:bg-white/[0.04]">
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">{label}</p>
-      <p className="mt-2 text-sm font-semibold text-neutral-950 dark:text-neutral-50">
+    <div className="rounded-lg bg-card-subtle p-4 ">
+      <p className="text-xs text-secondary ">{label}</p>
+      <p className="mt-2 text-sm font-semibold text-primary ">
         {value}
       </p>
     </div>
@@ -160,19 +160,19 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
       return "text-blue-500";
     }
 
-    return "text-neutral-500 dark:text-neutral-400";
+    return "text-secondary ";
   }, [asset?.changePercent]);
 
   return (
     <section className="grid gap-6 py-4 sm:py-8">
-      <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a]">
+      <div className="rounded-lg border border-border bg-card p-5 ">
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
           <div>
             <p className="text-sm text-info">{asset?.assetType ?? "자산 상세"}</p>
-            <h1 className="mt-2 break-words text-3xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-neutral-50">
+            <h1 className="mt-2 break-words text-3xl font-semibold tracking-[-0.03em] text-primary ">
               {asset?.nameKo || asset?.name || symbol}
             </h1>
-            <p className="mt-2 font-mono text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 font-mono text-sm text-secondary ">
               {symbol}
             </p>
             <div className="mt-4">
@@ -180,7 +180,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
             </div>
           </div>
           <div className="text-left sm:text-right">
-            <p className="text-2xl font-semibold text-neutral-950 dark:text-neutral-50">
+            <p className="text-2xl font-semibold text-primary ">
               {formatNumber(asset?.latestPrice ?? null, asset?.currency)}
             </p>
             <p className={`mt-1 text-sm font-medium ${changeClassName}`}>
@@ -191,13 +191,13 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
         </div>
       </div>
 
-      <section className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a]">
+      <section className="rounded-lg border border-border bg-card p-5 ">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-50">
+            <h2 className="text-lg font-semibold text-primary ">
               가격 차트
             </h2>
-            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="mt-1 text-sm text-secondary ">
               {asset?.chartSource === "local"
                 ? "파이어족 보유 가격 데이터를 사용합니다."
                 : asset?.chartSource === "yahoo"
@@ -214,7 +214,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
                 className={`h-9 rounded-md border px-3 text-xs font-medium transition ${
                   period === item.value
                     ? "border-info bg-info text-white"
-                    : "border-neutral-300 text-neutral-700 hover:bg-neutral-100 dark:border-white/10 dark:text-neutral-200 dark:hover:bg-white/5"
+                    : "border-border-strong text-secondary hover:bg-card-subtle   "
                 }`}
               >
                 {item.label}
@@ -225,7 +225,7 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
 
         <div className="mt-5 h-80">
           {isLoading ? (
-            <div className="h-full animate-pulse rounded-lg bg-neutral-100 dark:bg-white/5" />
+            <div className="h-full animate-pulse rounded-lg bg-card-subtle " />
           ) : asset && asset.chart.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={asset.chart} margin={{ left: 0, right: 8, top: 8 }}>
@@ -265,15 +265,15 @@ export function AssetDetailView({ symbol }: AssetDetailViewProps) {
               </AreaChart>
             </ResponsiveContainer>
           ) : (
-            <div className="grid h-full place-items-center rounded-lg bg-neutral-50 text-sm text-neutral-500 dark:bg-white/[0.04] dark:text-neutral-400">
+            <div className="grid h-full place-items-center rounded-lg bg-card-subtle text-sm text-secondary ">
               차트 데이터 준비 중
             </div>
           )}
         </div>
       </section>
 
-      <section className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1a1a1a]">
-        <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-50">
+      <section className="rounded-lg border border-border bg-card p-5 ">
+        <h2 className="text-lg font-semibold text-primary ">
           기본 정보
         </h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

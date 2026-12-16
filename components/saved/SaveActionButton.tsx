@@ -19,7 +19,7 @@ export function SaveActionButton({
       onClick={() => alert(authUnavailableMessage)}
       className={
         className ??
-        "inline-flex h-10 items-center justify-center rounded-md border border-neutral-300 px-3 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-info dark:border-white/10 dark:text-neutral-100 dark:hover:bg-white/5"
+        "inline-flex h-10 items-center justify-center rounded-md border border-border-strong px-3 text-sm font-medium text-primary transition hover:bg-card-subtle focus:outline-none focus:ring-2 focus:ring-info   "
       }
       aria-label={disabledLabel ?? label}
     >

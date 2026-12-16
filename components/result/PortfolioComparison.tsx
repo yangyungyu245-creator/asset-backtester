@@ -12,16 +12,16 @@ type PortfolioComparisonProps = {
 };
 
 const COLORS = [
-  "#2563eb",
+  "#6a4cf0",
   "#10b981",
   "#f59e0b",
-  "#ef4444",
+  "#ec4899",
   "#8b5cf6",
   "#06b6d4",
   "#84cc16",
   "#f97316",
   "#14b8a6",
-  "#ec4899",
+  "#64748b",
 ];
 
 function getColorMap(portfolios: PortfolioSnapshot[][]) {

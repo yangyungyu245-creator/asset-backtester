@@ -58,7 +58,7 @@ export function Section({ title, children, id, aside }: { title: string; childre
 
 export function Disclaimer({ dataEnd }: { dataEnd: string }) {
   return (
-    <p className="rounded-xl bg-card-subtle px-4 py-3 text-xs leading-relaxed text-secondary">
+    <p className="glass-plain rounded-2xl px-5 py-4 text-xs leading-relaxed text-secondary">
       과거 성과는 미래 수익을 보장하지 않으며, 이 페이지는 투자 권유가 아닌 정보 제공을 목적으로 합니다. 데이터 기준일{" "}
       {koDate(dataEnd)} · 출처 Yahoo Finance 수정주가(배당·분할 반영) · 세금, 수수료, 환전 비용은 반영하지 않았습니다. 매주 자동 갱신됩니다.
     </p>
@@ -97,7 +97,7 @@ export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
 
 export function Stat({ label, value, tone, sub }: { label: string; value: string; tone?: "up" | "down"; sub?: string }) {
   return (
-    <div className="rounded-xl bg-card-subtle px-4 py-3">
+    <div className="min-w-0 rounded-[20px] border border-border bg-card px-4 py-4">
       <p className="text-xs text-secondary">{label}</p>
       <p className={`mt-1 text-xl font-extrabold tabular-nums ${tone === "up" ? "text-up" : tone === "down" ? "text-down" : "text-primary"}`}>
         {value}
@@ -120,10 +120,10 @@ export function CtaBox({ symbol }: { symbol: string }) {
         <p className="mt-1 text-sm text-secondary">시작일, 적립 금액, 여러 종목 비중까지 바꿔서 백테스트할 수 있습니다. 무료.</p>
       </div>
       <div className="flex shrink-0 gap-2">
-        <Link href={`/asset/${encodeURIComponent(symbol)}`} className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-card-subtle">
+        <Link href={`/asset/${encodeURIComponent(symbol)}`} className="glass-btn rounded-full px-5 py-2.5 text-sm font-semibold transition">
           실시간 차트
         </Link>
-        <Link href="/advanced/dates" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85">
+        <Link href="/advanced/dates" className="btn-ink rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85">
           백테스트 하기 →
         </Link>
       </div>
