@@ -29,7 +29,7 @@ async function init(ep, series) {
   });
   let i = 0, t = 0;
   for (const s of ep.timeline) {
-    const dur = s.dur ?? s.hold ?? s.end, to = s.to ? iof(s.to) : i, peek = s.show ? iof(s.show) : to; // show: 그 날짜까지의 그래프를 미리 보여 주고 원래 자리로 돌아온다
+    const dur = s.dur ?? s.hold ?? s.end ?? s.cta, to = s.to ? iof(s.to) : i, peek = s.show ? iof(s.show) : to; // show: 그 날짜까지의 그래프를 미리 보여 주고 원래 자리로 돌아온다
     plan.push({ ...s, t0: t, t1: t + dur, i0: i, i1: peek }); i = to; t += dur;
   }
   total = t;
@@ -38,7 +38,7 @@ async function init(ep, series) {
   for (let n = 0; n < N; n++) { const x = at(n / 30).i; rm.push(Math.max(...S.map((s) => s.peak[Math.min(dates.length - 1, Math.ceil(x))]), ep.unit * 1.25)); }
   yMax = rm.map((_, n) => { let a = 0, c = 0; for (let k = -4; k <= 22; k++) { a += rm[clamp(n + k, 0, N - 1)]; c++; } return Math.max(a / c, rm[n]) * 1.12; });
   await document.fonts.load(F(800, 80), "가A1"); await document.fonts.ready;
-  return { total, marks: plan.map((p) => ({ t0: p.t0, t1: p.t1, kind: p.end ? "end" : p.hold ? "hold" : p.crash ? "crash" : "run", stamp: !!p.stamp })), notes: Array.from({ length: Math.ceil(total * 4) }, (_, n) => { const x = Math.round(at(n / 4).i); return S.map((s) => s.v[x] / ep.unit); }) };
+  return { total, marks: plan.map((p) => ({ t0: p.t0, t1: p.t1, kind: p.end || p.cta ? "end" : p.hold ? "hold" : p.crash ? "crash" : "run", stamp: !!p.stamp })), notes: Array.from({ length: Math.ceil(total * 4) }, (_, n) => { const x = Math.round(at(n / 4).i); return S.map((s) => s.v[x] / ep.unit); }) };
 }
 function at(t) {
   const s = plan.find((p) => t < p.t1) ?? plan.at(-1);
@@ -182,6 +182,30 @@ function endPanel(p, t) {
   if (cold) text("원금 100만원", 112, by - 18, F(700, 30), SUB);
   text(p.foot, 540, 1404, F(800, 44), INK, "center"); g.restore();
 }
+// 마지막 장면: 질문을 던져 댓글을 부르고 구독·팔로우를 청한다. { "cta": 초, "ask": [작은 줄, 큰 줄], "picks": [..], "follow": [..] }
+function ctaPanel(p, t) {
+  const u = t - p.t0, k = back(0.6 + u / 0.7);
+  g.save(); g.translate(540, 980); g.scale(k, k); g.translate(-540, -980);
+  glass(50, 490, 980, 954, 56, 0.7);
+  text(p.ask[0], 540, 596, F(700, 44), SUB, "center");
+  let fs = 88; while (wide(p.ask[1], F(900, fs), "-0.045em") > 900) fs -= 2;
+  text(p.ask[1], 540, 700, F(900, fs), INK, "center", "-0.045em");
+  const n = p.picks.length, w = (900 - (n - 1) * 24) / n;
+  p.picks.forEach((name, j) => {
+    const c = S[j]?.color ?? INK, z = back(0.5 + (u - 0.25 - j * 0.15) / 0.5), x = 90 + j * (w + 24), y = 762, h = 190;
+    g.save(); g.globalAlpha = out((u - 0.25 - j * 0.15) / 0.2); g.translate(x + w / 2, y + h / 2); g.scale(z, z); g.translate(-x - w / 2, -y - h / 2);
+    g.shadowColor = c + "55"; g.shadowBlur = 40; g.shadowOffsetY = 16; g.fillStyle = c; rr(x, y, w, h, 48); g.fill(); g.shadowColor = "transparent";
+    let q = 76; while (wide(name, F(900, q)) > w - 50) q -= 2;
+    text(name, x + w / 2, y + h / 2 + q * 0.35, F(900, q), "#fff", "center", "-0.04em"); g.restore();
+  });
+  text("댓글로 골라 주세요", 540, 1034, F(800, 50), INK, "center");
+  const o = out((u - 0.7) / 0.3), pu = 1 + 0.025 * Math.sin(u * 7);
+  g.save(); g.globalAlpha = o; g.translate(540, 1190); g.scale(pu, pu); g.translate(-540, -1190);
+  g.shadowColor = "#ff4d1c66"; g.shadowBlur = 44; g.shadowOffsetY = 16; g.fillStyle = "#ff4d1c"; rr(150, 1112, 780, 156, 78); g.fill(); g.shadowColor = "transparent";
+  text(p.follow[0], 540, 1212, F(900, 62), "#fff", "center", "-0.04em"); g.restore();
+  g.save(); g.globalAlpha = o; text(p.follow[1], 540, 1356, F(750, 44), INK, "center"); g.restore();
+  g.restore();
+}
 function footer() {
   text(`${E.basis ?? `${E.currency} · 배당 재투자 · 세금·수수료 제외`} · ${dates.at(-1).replaceAll("-", ".")} 종가까지`, 540, 424, F(600, 27), SUB, "center", "-0.01em");
   text("과거 기록이며 투자 권유가 아닙니다", 540, 462, F(650, 27), SUB, "center", "-0.01em");
@@ -193,7 +217,8 @@ function draw(t) {
   g.save();
   if (s.crash && s.to && t - s.t0 < 0.5) { const a = 14 * (1 - (t - s.t0) / 0.5); g.translate(Math.sin(t * 90) * a, Math.cos(t * 77) * a); }
   brand(); title(t);
-  if (s.end) endPanel(s, t);
+  if (s.cta) ctaPanel(s, t);
+  else if (s.end) endPanel(s, t);
   else {
     cards(i, t, crash); chart(i, t, !!s.crash);
     if (s.stamp) pop(s.stamp.map((x) => fill(x, i)), back(0.45 + (t - s.t0) / 0.45), out((t - s.t0) / 0.12) * (1 - out((t - s.t1 + 0.12) / 0.12)), s.tone);
