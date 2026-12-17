@@ -119,7 +119,8 @@ export function pct(value: number, digits = 0): string {
   while (places < 2 && size > 0 && Number(size.toFixed(places)) === 0) places += 1;
   if (Number(size.toFixed(places)) === 0) return "0%";
   const sign = value > 0 ? "+" : "−";
-  const body = size.toLocaleString("ko-KR", { maximumFractionDigits: places, minimumFractionDigits: places });
+  // 종목 페이지는 toFixed로 반올림한다. 같은 방식으로 먼저 반올림해야 19.15가 카드에서만 19.2로 갈리지 않는다.
+  const body = Number(size.toFixed(places)).toLocaleString("ko-KR", { maximumFractionDigits: places, minimumFractionDigits: places });
   return `${sign}${body}%`;
 }
 
@@ -244,7 +245,7 @@ function currencyBasis(post: PromoPost): string {
 
 /** 기준일 · 통화 기준 · 세금·수수료 제외. 면책 문구 바로 앞 줄에 둔다. */
 function basisLine(post: PromoPost): string {
-  return `${post.asOf} 데이터 기준 · ${currencyBasis(post)} · 세금·수수료 제외`;
+  return `${post.asOf} 데이터 기준 · ${currencyBasis(post)} · 배당 재투자 · 세금·수수료 제외`;
 }
 
 function pick<T>(list: T[], index: number): T {
@@ -253,7 +254,7 @@ function pick<T>(list: T[], index: number): T {
 
 /** 카드 바닥글. 카드는 글 없이 한 장씩 저장·공유되므로 기준일과 통화 기준을 모든 장에 적는다. */
 function cardFooter(dataEnd: string, dollar: boolean): string {
-  return dollar ? `${dataEnd} 기준 · 달러 기준(환율 변동 제외) · 세금·수수료 제외` : `${dataEnd} 데이터 기준 · 세금·수수료 제외`;
+  return dollar ? `${dataEnd} 기준 · 달러 기준(환율 변동 제외) · 세금·수수료 제외` : `${dataEnd} 기준 · 원화 기준 · 세금·수수료 제외`;
 }
 
 function cta(footer: string, count: number, sub: string): Omit<CardPayload, "step"> {
@@ -297,7 +298,10 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const [a, b] = pair;
     const winner = a.total >= b.total ? a : b;
     const loser = winner === a ? b : a;
+    // 낙폭 차이가 1%p도 안 되면 "더 빠졌다/덜 빠졌다"로 대비시키지 않는다(SCHD −33.4% vs SPY −33.7%).
+    const sameDepth = Math.abs(a.mdd - b.mdd) < 0.01;
     const deeper = winner.mdd <= loser.mdd;
+    const byDepth = (same: string, more: string, less: string) => (sameDepth ? same : deeper ? more : less);
     const footer = cardFooter(a.dataEnd, a.usesKrw || b.usesKrw);
     const perRisk = (s: Stat) => (s.mdd === 0 ? 0 : s.cagr / Math.abs(s.mdd));
     const efficient = perRisk(a) >= perRisk(b) ? a : b;
@@ -305,7 +309,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       {
         kind: "chart",
         footer,
-        title: [`${short(a)} vs ${short(b)}`, deeper ? "더 번 쪽이 더 빠졌다" : "더 벌고도 덜 빠졌다"],
+        title: [`${short(a)} vs ${short(b)}`, byDepth("최대 낙폭은 비슷했다", "더 번 쪽이 더 빠졌다", "더 벌고도 덜 빠졌다")],
         sub: "10년 전 같은 출발선(100)에 놓고 비교합니다",
         series: [
           { name: a.name, values: normalized(a) },
@@ -333,7 +337,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         kind: "big",
         footer,
         title: ["견딘 낙폭 대비", "누가 더 벌었나"],
-        sub: "연평균 수익률 ÷ 최대 낙폭. 높을수록 같은 낙폭을 견디고 더 벌었다는 뜻",
+        sub: "연평균 수익률 ÷ 최대 낙폭. 높을수록 낙폭에 비해 많이 벌었다는 뜻",
         big: `${perRisk(a).toFixed(2)} vs ${perRisk(b).toFixed(2)}`,
         bigTone: "plain",
         lines: [`${short(a)} ${perRisk(a).toFixed(2)} · ${short(b)} ${perRisk(b).toFixed(2)}`, `낙폭 대비 수익은 ${efficient.name} 쪽이 높았습니다`, "수익률 한 줄만 보면 놓치는 숫자입니다"],
@@ -347,7 +351,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       tickers: [a.symbol, b.symbol],
       asOf: a.dataEnd,
       cards,
-      hook: `${a.name} vs ${b.name}, 10년 성적표. ${deeper ? "더 번 쪽이 더 깊게 빠졌습니다." : "더 벌고도 덜 빠진 쪽이 있습니다."}`,
+      hook: `${a.name} vs ${b.name}, 10년 성적표. ${byDepth("최대 낙폭은 비슷했습니다.", "더 번 쪽이 더 깊게 빠졌습니다.", "더 벌고도 덜 빠진 쪽이 있습니다.")}`,
       points: [
         `10년 누적: ${short(a)} ${pct(a.total)} / ${short(b)} ${pct(b.total)}`,
         `연평균(CAGR): ${pct(a.cagr, 1)} / ${pct(b.cagr, 1)}`,
@@ -361,13 +365,13 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       casual: [
         `${short(a)} vs ${short(b)} 10년치 돌려봄`,
         `수익률은 ${pct(a.total)} vs ${pct(b.total)}`,
-        deeper ? `근데 더 번 쪽이 더 깊게 빠짐 (${pct(a.mdd)} vs ${pct(b.mdd)}) 🫠` : `신기한 건 더 번 쪽이 덜 빠짐 (${pct(a.mdd)} vs ${pct(b.mdd)}) 👀`,
-        `낙폭 대비 수익으로 보면 ${short(efficient)} 승`,
-        "수익률 한 줄만 보고 고르면 안 되는 이유..",
+        byDepth(`최대 낙폭은 비슷함 (${pct(a.mdd, 1)} vs ${pct(b.mdd, 1)})`, `근데 더 번 쪽이 더 깊게 빠짐 (${pct(a.mdd)} vs ${pct(b.mdd)}) 🫠`, `신기한 건 더 번 쪽이 덜 빠짐 (${pct(a.mdd)} vs ${pct(b.mdd)}) 👀`),
+        `낙폭 대비 수익은 ${short(efficient)} 쪽이 높았음`,
+        "수익률 한 줄에는 이런 게 안 보임",
       ],
       story: [
         `"${a.name}${josa(a.name, "이랑", "랑")} ${b.name}, 10년 전에 뭘 샀어야 했을까?" 🤔 한 번쯤 해본 생각이죠. 저도 궁금해서 10년치 데이터를 직접 돌려봤습니다.`,
-        `결론부터 말하면 누적 수익률은 ${winner.name} 쪽이 앞섭니다(${pct(winner.total)} vs ${pct(loser.total)}). 그런데 수익률만 보고 끝내면 절반만 본 거예요. ${deeper ? `더 많이 번 ${winner.name}${josa(winner.name, "이", "가")} 떨어질 때도 더 깊게 떨어졌거든요 😅` : `재미있게도 더 번 쪽이 낙폭은 오히려 작았습니다 👀`}`,
+        `결론부터 말하면 누적 수익률은 ${winner.name} 쪽이 앞섭니다(${pct(winner.total)} vs ${pct(loser.total)}). 그런데 수익률만 보고 끝내면 절반만 본 거예요. ${byDepth("최대 낙폭은 거의 같았지만 거기까지 가는 길은 달랐거든요 👀", `더 많이 번 ${winner.name}${josa(winner.name, "이", "가")} 떨어질 때도 더 깊게 떨어졌거든요 😅`, "재미있게도 더 번 쪽이 낙폭은 오히려 작았습니다 👀")}`,
         "그래서 이 글에서는 수익률 옆에 '그걸 얻으려고 얼마나 견뎌야 했는지'를 같이 놓고 봅니다.",
       ],
     };
@@ -390,9 +394,9 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
     const top = ranked[0];
     const foreign = !/^[0-9]/.test(top.symbol);
     // 카드는 글 없이 따로 저장·공유되므로 통화 기준을 카드에도 적는다.
-    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외) · " : ""}세금·수수료 제외`;
+    const footer = `${top.dataEnd} 기준 · ${foreign ? "달러 기준(환율 변동 제외)" : "원화 기준"} · 세금·수수료 제외`;
     // 같은 한글 이름(반도체 ETF 등)이 겹쳐도 구분되도록 해외 종목은 티커를 앞에 쓴다.
-    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) ? x.name : `${x.symbol}(${x.name})`);
+    const tag = (x: Stat) => (/^[0-9]/.test(x.symbol) || x.name === x.symbol ? x.name : `${x.symbol}(${x.name})`);
     const calmest = ranked.reduce((x, y) => (y.mdd > x.mdd ? y : x));
     const cards = numbered([
       {
@@ -406,7 +410,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
           cells: [pct(s.cagr, 1), pct(s.mdd)],
           tones: [tone(s.cagr), "down"],
         })),
-        note: `파이어족 수록 종목 기준${excluded ? " · 레버리지·인버스 제외" : ""} · ${foreign ? "현지 통화 기준" : "원화 기준"} · 배당 재투자`,
+        note: `파이어족 수록 종목 기준${excluded ? " · 레버리지·인버스 제외" : ""} · 배당 재투자`,
       },
       {
         kind: "bars",
@@ -435,12 +439,12 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
       asOf: top.dataEnd,
       rank: { market: group.market, listed: listed.length, withTenYears: eligible.length, ranked: n },
       cards,
-      hook: `${scope} 중 10년 연평균 수익률 1위는 ${top.name}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
+      hook: `${scope} 중 10년 연평균 수익률 1위는 ${tag(top)}, ${pct(top.cagr, 1)}. 그런데 그 과정에서 최대 ${pct(top.mdd)}까지 빠졌습니다.`,
       points: [
         `대상: ${scope}`,
-        ...ranked.map((s, index) => `${index + 1}위 ${s.name}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
-        `Top 5 중 가장 덜 빠진 종목은 ${calmest.name}(${pct(calmest.mdd)})입니다`,
-        "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다(생존 편향)",
+        ...ranked.map((s, index) => `${index + 1}위 ${tag(s)}: 연평균 ${pct(s.cagr, 1)} · 최대 낙폭 ${pct(s.mdd)}`),
+        `Top 5 중 가장 덜 빠진 종목은 ${tag(calmest)} ${pct(calmest.mdd)}입니다`,
+        "순위는 지나고 나서 매긴 것이라, 지금의 1위가 앞으로도 1위라는 뜻은 아닙니다",
       ],
       link: `${SITE}/markets/${group.market}`,
       hashtags: ["백테스트", "수익률순위", "장기투자", "MDD", "최대낙폭", "재테크공부", group.label.replace(/\s/g, "")],
@@ -520,7 +524,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         sub: "적립식 수익률이 낮은 것은 방식이 나빠서가 아닙니다",
         big: "10년 vs 평균 5년",
         bigTone: "plain",
-        lines: ["거치식은 전액이 10년 동안 투자됐고", "적립식은 마지막 달 돈이 한 달만 투자됐습니다", "수익률 한 줄로는 비교할 수 없는 이유입니다"],
+        lines: ["거치식은 전액이 10년 동안 투자됐고", "적립식은 늦게 넣은 돈일수록 짧게 투자됐습니다", "수익률 한 줄로는 비교할 수 없는 이유입니다"],
       },
       yearlyCard,
       riskCard,
@@ -538,7 +542,7 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `거치식: ${won(LUMP)} → ${won(lumpValue)} (${pct(s.total)})`,
         `적립식: 매달 ${won(MONTHLY)}, 원금 ${won(principal)} → ${won(dcaValue)} (${pct(s.dca)})`,
         "수익률 차이의 대부분은 '돈이 시장에 머문 시간' 차이입니다. 적립식의 돈은 평균 5년쯤만 투자됐습니다",
-        `대신 거치식은 넣자마자 최대 낙폭 ${pct(s.mdd)}를 통째로 맞을 수 있었습니다`,
+        `대신 한 번에 넣은 날이 하필 고점이었다면 최대 낙폭 ${pct(s.mdd)}를 통째로 맞았습니다`,
         "그래서 두 방식은 수익률 한 줄로 비교할 수 없고, 낙폭과 투자 기간을 같이 봐야 합니다",
       ],
       link: `${SITE}/stocks/${slug(s.symbol)}`,
@@ -548,14 +552,14 @@ export function buildPost(seo: SeoData, date: string): PromoPost | null {
         `${short(s)} 10년, 한 번에 넣기 vs 매달 나눠 넣기 돌려봄`,
         `거치식 ${pct(s.total)} / 적립식 ${pct(s.dca)}`,
         "적립식 망한 거 아니냐고? 아님",
-        "적립식은 마지막 달에 넣은 돈이 한 달밖에 안 굴렀음. 평균 5년쯤 굴린 셈",
-        `대신 거치식은 넣자마자 ${pct(s.mdd)} 맞을 수도 있었음 🫠`,
+        "적립식은 늦게 넣은 돈일수록 굴린 기간이 짧음. 평균 5년쯤 굴린 셈",
+        `대신 한 번에 넣은 날이 하필 고점이었으면 ${pct(s.mdd)} 그대로 맞음 🫠`,
         "수익률만 놓고 비교하면 안 되는 이유",
       ],
       story: [
         `"목돈 한 번에 넣을까, 매달 나눠 넣을까?" 💸 투자 시작할 때 제일 많이 하는 고민이죠. 말로만 하면 끝이 없어서 ${s.name} 10년치로 직접 돌려봤습니다.`,
-        `결과는 거치식 ${pct(s.total)}, 적립식 ${pct(s.dca)}. 숫자만 보면 적립식이 한참 진 것 같지만, 여기엔 함정이 있어요. 적립식은 마지막 달에 넣은 돈이 딱 한 달만 투자됐거든요. 돈이 시장에 머문 시간이 평균 5년쯤이라 수익률이 낮게 나오는 게 당연합니다.`,
-        `반대로 거치식은 넣자마자 최대 ${pct(s.mdd)}를 통째로 맞을 수 있었고요 😅 그래서 둘은 수익률 한 줄로 비교할 문제가 아닙니다.`,
+        `결과는 거치식 ${pct(s.total)}, 적립식 ${pct(s.dca)}. 숫자만 보면 적립식이 한참 진 것 같지만, 여기엔 함정이 있어요. 적립식은 늦게 넣은 돈일수록 투자된 기간이 짧거든요. 돈이 시장에 머문 시간이 평균 5년쯤이라 수익률이 낮게 나오는 게 당연합니다.`,
+        `반대로 한 번에 넣은 날이 하필 고점이었다면 최대 낙폭 ${pct(s.mdd)}를 통째로 맞았고요 😅 그래서 둘은 수익률 한 줄로 비교할 문제가 아닙니다.`,
       ],
     };
   }

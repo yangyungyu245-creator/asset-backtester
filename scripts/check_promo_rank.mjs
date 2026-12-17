@@ -64,7 +64,7 @@ for (const date of ["2026-12-05", "2026-12-12", "2026-12-19"]) {
   const threads = content.threadsText(post);
   check(`스레드 첫 줄에 "${post.rank.ranked}개"`, threads.split("\n")[0].includes(`10년 데이터 있는 ${post.rank.ranked}개`), true);
   check('스레드 첫 줄의 "레버리지·인버스 제외" 표기', threads.split("\n")[0].includes("레버리지·인버스 제외"), leveraged.length > 0);
-  check("국내 순위 카드는 원화 기준, 해외는 현지 통화 기준", post.cards[0].note.includes(slug === "kr-stocks" ? "원화 기준" : "현지 통화 기준"), true);
+  check("순위 카드 바닥글: 국내는 원화 기준, 해외는 달러 기준", post.cards[0].footer.includes(slug === "kr-stocks" ? "원화 기준" : "달러 기준"), true);
 
   if (live) {
     try {

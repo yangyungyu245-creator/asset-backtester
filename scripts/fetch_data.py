@@ -6,7 +6,7 @@ import argparse
 import json
 import math
 import time
-from datetime import datetime, timezone
+from datetime import datetime, time as clock, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -304,6 +304,44 @@ def history_prices(history: pd.DataFrame, currency: str = "USD") -> list[list[An
     return rows
 
 
+# 거래소 시간대별 정규장 마감 시각(현지). 여기 없는 시간대(암호화폐 UTC, 환율 Europe/London)는 하루가 다 지나야 끝난 것으로 본다.
+MARKET_CLOSE = {
+    "America/New_York": clock(16, 0),
+    "Asia/Seoul": clock(15, 30),
+    "Asia/Tokyo": clock(15, 30),
+}
+# 마감 동시호가와 야후의 시세 지연(약 20분)이 지나야 종가로 믿는다.
+CLOSE_BUFFER = timedelta(minutes=30)
+
+
+def drop_unfinished_bar(symbol: str, history: pd.DataFrame, now: datetime | None = None) -> pd.DataFrame:
+    """아직 끝나지 않은 날의 봉을 뺀다.
+
+    야후는 장중에도 그날 봉을 "지금 가격"으로 채워 준다. 이 작업은 예약 시각보다 몇 시간씩 늦게 돌기도 해서
+    그대로 저장하면 종가가 아닌 값이 종가로 남는다(2026-12-14: 암호화폐 5종과 환율).
+    """
+    if history.empty:
+        return history
+    now = now or datetime.now(timezone.utc)
+    index = pd.DatetimeIndex(history.index)
+    if index.tz is None:
+        index = index.tz_localize("UTC")
+    close = MARKET_CLOSE.get(str(index.tz))
+
+    def finished(stamp: pd.Timestamp) -> bool:
+        day = stamp.date() if close else stamp.date() + timedelta(days=1)
+        end = pd.Timestamp(datetime.combine(day, close or clock(0, 0))).tz_localize(index.tz)
+        return now >= end + CLOSE_BUFFER
+
+    keep = len(index)
+    while keep > 0 and not finished(index[keep - 1]):
+        keep -= 1
+    if keep < len(index):
+        dropped = ", ".join(stamp.date().isoformat() for stamp in index[keep:])
+        print(f"[clean] {symbol}: 끝나지 않은 날 제외 {dropped}")
+    return history.iloc[:keep]
+
+
 def dividend_rows(dividends: pd.Series) -> list[list[Any]]:
     rows: list[list[Any]] = []
     if dividends.empty:
@@ -375,6 +413,7 @@ def fetch_ticker(item: dict[str, str]) -> dict[str, Any]:
         f"{symbol} history",
         lambda: ticker.history(period="max", auto_adjust=False, actions=True),
     )
+    history = drop_unfinished_bar(symbol, history)
     prices, quality_notes = clean_prices(symbol, history_prices(history, currency))
     dropped_dividends: set[str] = set()
     rules = load_corrections().get(symbol, [])
@@ -428,6 +467,7 @@ def fetch_fx_series(series_key: str, config: dict[str, Any]) -> dict[str, Any]:
                 f"{symbol} FX history",
                 lambda: ticker.history(period="max", auto_adjust=False, actions=False),
             )
+            history = drop_unfinished_bar(symbol, history)
             rates = history_prices(history, "USD")
             if rates and (not best_rates or rates[0][0] < best_rates[0][0]):
                 best_symbol = symbol
