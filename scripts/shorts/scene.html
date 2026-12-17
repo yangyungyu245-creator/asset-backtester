@@ -102,7 +102,7 @@ function cards(i, t, crash) {
     text(s.name, x + 72, y + 66, F(750, 40), INK);
     let fs = S.length === 1 ? 104 : 84; while (wide(man(v), F(850, fs), "-0.05em") > w - 60) fs -= 2;
     text(man(v), x + 32, y + 160, F(850, fs), INK, "left", "-0.05em");
-    const dt = dd < -0.004 ? `고점 대비 ${pct(dd)}` : "최고가", f2 = F(700, S.length === 1 ? 34 : 29), bw = wide(dt, f2) + 32, hot = dd < -0.3;
+    const dt = dd < -0.004 ? `고점 대비 ${pct(dd)}` : i < 0.5 ? "시작" : "기간 내 최고", f2 = F(700, S.length === 1 ? 34 : 29), bw = wide(dt, f2) + 32, hot = dd < -0.3;
     let ps = 44; while (34 + wide(pct(r), F(800, ps)) + 14 > w - 28 - bw) ps -= 1;
     text(pct(r), x + 34, y + 224, F(800, ps), r >= 0 ? UP : DOWN);
     g.fillStyle = hot ? DOWN : "rgba(20,25,45,.07)"; rr(x + w - 28 - bw, y + 186, bw, 48, 24); g.fill();
@@ -197,7 +197,7 @@ function draw(t) {
   else {
     cards(i, t, crash); chart(i, t, !!s.crash);
     if (s.stamp) pop(s.stamp.map((x) => fill(x, i)), back(0.45 + (t - s.t0) / 0.45), out((t - s.t0) / 0.12) * (1 - out((t - s.t1 + 0.12) / 0.12)), s.tone);
-    if (s.note) { const o = out((t - s.t0 - 0.5) / 0.3) * (1 - out((t - s.t1 + 0.3) / 0.3)); g.save(); g.globalAlpha = o; text(s.note[0], 200, 920 - 10 * o, F(700, 42), SUB); text(fill(s.note[1], s.i1), 200, 987 - 10 * o, F(900, 62), INK, "left", "-0.04em"); g.restore(); }
+    if (s.note) { const o = out((t - s.t0 - (s.noteDelay ?? 0.5)) / 0.3) * (1 - out((t - s.t1 + 0.3) / 0.3)); g.save(); g.globalAlpha = o; text(s.note[0], 200, 920 - 10 * o, F(700, 42), SUB); text(fill(s.note[1], s.i1), 200, 987 - 10 * o, F(900, 62), INK, "left", "-0.04em"); g.restore(); }
   }
   footer(); g.restore();
 }
