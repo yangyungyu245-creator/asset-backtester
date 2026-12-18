@@ -35,6 +35,7 @@ import {
   summarize,
   withMonths,
 } from "./strategy";
+import { josa } from "@/lib/text/josa";
 import type { AlignedData, BacktestResult, Metrics, StrategySpec, Summary } from "./strategy";
 
 /* ───────────────────────── 정규분포 ───────────────────────── */
@@ -415,7 +416,7 @@ export function buildWarnings(input: WarningInput): Warning[] {
         id: "oos-vanished",
         level: "warn",
         title: "표본 외에서 성과가 사라졌습니다",
-        body: `앞 구간(~${rep.splitDate})에서 가장 좋았던 N=${o.chosenMonths}개월은 그 구간에서 매수 후 보유보다 ${what}가 ${fmt(inEdge)} 높았지만, 고를 때 보지 않은 뒤 구간에서는 ${fmt(outEdge)}였습니다. 과거에 맞춘 값이 다음 기간에는 통하지 않은 사례입니다.`,
+        body: `앞 구간(~${rep.splitDate})에서 가장 좋았던 N=${o.chosenMonths}개월은 그 구간에서 매수 후 보유보다 ${josa(what, "이", "가")} ${fmt(inEdge)} 높았지만, 고를 때 보지 않은 뒤 구간에서는 ${fmt(outEdge)}였습니다. 과거에 맞춘 값이 다음 기간에는 통하지 않은 사례입니다.`,
       });
     } else if (inEdge <= 0) {
       out.push({
@@ -429,7 +430,7 @@ export function buildWarnings(input: WarningInput): Warning[] {
         id: "oos-halved",
         level: "warn",
         title: "표본 외 샤프가 절반 아래로 줄었습니다",
-        body: `N=${o.chosenMonths}개월의 샤프는 앞 구간 ${o.inSample.sharpe.toFixed(2)}에서 뒤 구간 ${o.outSample.sharpe.toFixed(2)}로 내려갔습니다. 기준선도 같이 내려갔는지 표에서 함께 확인하세요.`,
+        body: `N=${o.chosenMonths}개월의 샤프는 앞 구간 ${o.inSample.sharpe.toFixed(2)}에서 뒤 구간 ${josa(o.outSample.sharpe.toFixed(2), "으로", "로")} 내려갔습니다. 기준선도 같이 내려갔는지 표에서 함께 확인하세요.`,
       });
     }
 
@@ -474,7 +475,7 @@ export function buildWarnings(input: WarningInput): Warning[] {
         id: "luck-edge",
         level: "warn",
         title: "매수 후 보유 대비 개선폭이 우연 범위 안입니다",
-        body: `가장 좋았던 값의 샤프는 ${l.bestSharpe.toFixed(2)}, 매수 후 보유는 ${l.benchmarkSharpe.toFixed(2)}로 차이는 ${edge >= 0 ? "+" : "−"}${Math.abs(edge).toFixed(2)}입니다. ${l.trials}번 시도해 최고를 고르면 우연만으로도 샤프 ${l.nullHurdle.toFixed(2)} 정도의 차이는 기대됩니다. 시장이 오른 덕과 규칙의 덕을 구분할 근거가 부족합니다.`,
+        body: `가장 좋았던 값의 샤프는 ${l.bestSharpe.toFixed(2)}, 매수 후 보유는 ${josa(l.benchmarkSharpe.toFixed(2), "으로", "로")} 차이는 ${edge >= 0 ? "+" : "−"}${Math.abs(edge).toFixed(2)}입니다. ${l.trials}번 시도해 최고를 고르면 우연만으로도 샤프 ${l.nullHurdle.toFixed(2)} 정도의 차이는 기대됩니다. 시장이 오른 덕과 규칙의 덕을 구분할 근거가 부족합니다.`,
       });
     }
   }

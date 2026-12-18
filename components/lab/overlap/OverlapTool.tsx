@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { josa } from "@/lib/text/josa";
 import { lookThrough, overlapMatrix, SHARE_CLASS_ALIASES } from "@/lib/lab/overlap";
 import { ExposureBars, MatrixCard, SectorCard, SourcesCard } from "./OverlapResults";
 import { buildStockNames, etfLabel, FUND_COLORS, fmtPct, resolveRow, type HoldingsFile, type Resolved, type Row } from "./holdingsData";
@@ -325,7 +326,7 @@ export function OverlapTool() {
 
             {lower ? (
               <p className="mt-4 rounded-xl border border-brand/40 px-3 py-2.5 text-[12px] leading-5 text-secondary">
-                <span className="font-medium text-brand">하한값입니다.</span> {lt.partialTickers.join(", ")}은(는) 상위 10개 종목만 알려져 있습니다. 나머지{" "}
+                <span className="font-medium text-brand">하한값입니다.</span> {josa(lt.partialTickers.join(", "), "은", "는")} 상위 10개 종목만 알려져 있습니다. 나머지{" "}
                 {fmtPct(lt.unknownPct)}에 무엇이 들었는지 모르므로, 종목별 노출과 겹침은 실제보다 작게 나옵니다.
               </p>
             ) : (

@@ -9,6 +9,7 @@
  */
 
 import { MARKET_HUBS, NAME_OVERRIDES } from "../seo/catalog";
+import { particle } from "../text/josa";
 
 export type SeoPeriod = {
   start: string;
@@ -226,14 +227,8 @@ function tone(value: number): "up" | "down" {
   return value >= 0 ? "up" : "down";
 }
 
-/** 받침 유무에 맞는 조사를 고른다. 한글이 아닌 끝 글자(영문 약어, 숫자)는 읽는 소리로 판단한다. */
-function josa(word: string, withFinal: string, withoutFinal: string): string {
-  const last = word.trim().slice(-1);
-  const code = last.charCodeAt(0);
-  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0 ? withFinal : withoutFinal;
-  if (/[0-9]/.test(last)) return "013678".includes(last) ? withFinal : withoutFinal;
-  return /[lmnr]/i.test(last) ? withFinal : withoutFinal;
-}
+/** 받침 유무에 맞는 조사만 돌려준다. 영문·숫자는 읽는 소리로 판단한다(규칙은 lib/text/josa.ts). */
+const josa = particle;
 
 /** 글에 붙이는 통화 기준. 해외 종목은 달러 가격 기준이고 환율 변동이 빠져 있다는 점을 밝힌다. */
 function currencyBasis(post: PromoPost): string {

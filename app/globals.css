@@ -51,8 +51,11 @@ body {
   /* 바탕색은 html 과 .glass-backdrop 이 칠한다. body 를 칠하면 색 번짐 층(z-index:-1)이 가려진다 */
   background: transparent;
   color: var(--text-primary);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 첫 방문 화면은 시스템 글꼴로 그린다. Pretendard는 늦게 도착해 글자 폭이 바뀌면서 문단 줄 수가 달라지고,
+     그 아래 카드가 통째로 밀렸다(느린 4G 모바일 CLS 0.25~0.28). 글꼴은 첫 화면이 다 뜬 뒤 받아 두고,
+     받아 둔 뒤부터(html.pf) Pretendard로 그린다. components/layout/FontLoader.tsx 참고 */
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
   font-feature-settings: "ss05", "tnum" 0;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
@@ -60,6 +63,11 @@ body {
   text-rendering: optimizeLegibility;
   word-break: keep-all;
   overflow-x: clip;
+}
+
+html.pf body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 h1,

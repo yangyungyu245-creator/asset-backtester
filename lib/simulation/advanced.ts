@@ -1,3 +1,4 @@
+import { josa } from "@/lib/text/josa";
 import { loadFxData, type FxData } from "@/lib/data/fxLoader";
 import { findNextTradingDay, lookupValue } from "@/lib/data/lookup";
 import { loadMultipleTickers } from "@/lib/data/priceLoader";
@@ -950,7 +951,7 @@ export async function simulateAdvancedWithFuture(
 
     if (years > 0 && years < 4.75) {
       futureWarnings.push(
-        `${item.ticker}은 상장 이후 약 ${years.toFixed(1)}년 데이터로 미래 수익률을 계산했습니다.`,
+        `${josa(item.ticker, "은", "는")} 상장 이후 약 ${years.toFixed(1)}년 데이터로 미래 수익률을 계산했습니다.`,
       );
     }
   }

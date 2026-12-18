@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { FontLoader } from "@/components/layout/FontLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -72,11 +73,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {/* 저장된 테마를 첫 그림 전에 적용한다. 기본은 밝은 유리 */}
+        {/* 저장된 테마를 첫 그림 전에 적용한다. 기본은 밝은 유리.
+            Pretendard를 이미 받아 둔 브라우저면 첫 그림부터 Pretendard(html.pf). components/layout/FontLoader.tsx */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.remove('light');document.documentElement.classList.add('dark')}}catch(e){}",
+              "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.remove('light');document.documentElement.classList.add('dark')}}catch(e){}try{if(localStorage.getItem('pf')==='1')document.documentElement.classList.add('pf')}catch(e){}",
           }}
         />
         {/* 화면 가장자리에 고정된 색 번짐 한 장. 본문 카드 뒤가 아니라 가장자리에 둔다 */}
@@ -88,6 +90,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        <FontLoader />
         <Analytics />
         <SpeedInsights />
         {ADSENSE_CLIENT ? (
