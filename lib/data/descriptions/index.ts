@@ -3,6 +3,7 @@
  * 사람이 읽고 고칠 수 있게 묶음별 JSON으로 둔다(티커 → 문장). 새 종목을 추가하면 여기에도 한 줄 넣는다.
  * 목록에 없는 종목은 getFallbackDescription()이 업종 정보로 한 문장을 만든다.
  */
+import { josa } from "@/lib/text/josa";
 import etc from "./etc.json";
 import kr from "./kr.json";
 import us1 from "./us1.json";
@@ -38,7 +39,7 @@ export function getFallbackDescription(input: {
 }): string | null {
   if (input.kind === "etf") {
     if (!input.issuer && !input.category) return null;
-    const issuer = input.issuer ? `${input.issuer}가 운용하는 ETF입니다.` : "상장지수펀드(ETF)입니다.";
+    const issuer = input.issuer ? `${josa(input.issuer, "이", "가")} 운용하는 ETF입니다.` : "상장지수펀드(ETF)입니다.";
     return input.category ? `${issuer} 분류: ${input.category}.` : issuer;
   }
   if (input.kind === "stock" && input.sector) {

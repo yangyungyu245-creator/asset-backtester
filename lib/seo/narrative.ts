@@ -39,7 +39,7 @@ export function headlineFacts(t: SeoTicker): string[] {
   if (bench && bm) {
     const diff = m.cagr - bm.cagr;
     if (Math.abs(diff) < 0.005) {
-      out.push(`같은 기간 ${benchmarkLabel(bench)}와 연평균 수익률이 거의 같았습니다(${pct(bm.cagr)}).`);
+      out.push(`같은 기간 ${josa(benchmarkLabel(bench), "과", "와")} 연평균 수익률이 거의 같았습니다(${pct(bm.cagr)}).`);
     } else if (diff > 0) {
       out.push(`같은 기간 ${benchmarkLabel(bench)}보다 연 ${pp(diff)} 앞섰습니다(시장 ${pct(bm.cagr)}).`);
     } else {
@@ -174,7 +174,7 @@ export function compareFacts(a: SeoTicker, b: SeoTicker, p: Period, corr: number
   }
   if (corr != null) {
     const desc = corr > 0.8 ? "거의 같은 방향으로 움직입니다. 둘을 같이 담아도 분산 효과는 작습니다" : corr > 0.5 ? "대체로 같은 방향으로 움직입니다" : corr > 0.2 ? "같이 움직이는 정도가 약합니다. 함께 담으면 분산 효과가 있습니다" : "거의 따로 움직입니다. 분산 효과가 큰 조합입니다";
-    out.push(`월간 수익률 상관계수는 ${corr.toFixed(2)}로, ${desc}.`);
+    out.push(`월간 수익률 상관계수는 ${josa(corr.toFixed(2), "으로", "로")}, ${desc}.`);
   }
   if (aWin != null) {
     out.push(`아무 달에나 사서 1년 들고 있었을 때 ${josa(na, "이", "가")} 이긴 비율은 ${Math.round(aWin * 100)}%, ${josa(nb, "이", "가")} 이긴 비율은 ${Math.round((1 - aWin) * 100)}%입니다.`);

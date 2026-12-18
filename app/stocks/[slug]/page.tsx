@@ -164,7 +164,7 @@ export default function StockPage({ params }: Props) {
       </header>
 
       {lp ? (
-        <Section title={`${lp}년 누적 수익 추이${bench ? ` · ${benchmarkLabel(bench)}와 비교` : ""}`}>
+        <Section title={`${lp}년 누적 수익 추이${bench ? ` · ${josa(benchmarkLabel(bench), "과", "와")} 비교` : ""}`}>
           <GrowthChart
             title={`${short} ${lp}년 누적 수익`}
             series={[

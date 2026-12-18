@@ -70,7 +70,7 @@ export function hubSummary(tickers: SeoTicker[], spyCagr10: number | null) {
       out.push(`S&P500(연 ${pct(spyCagr10)})보다 높았던 종목은 ${beat}개입니다.`);
     }
     const deepest = [...ten].sort((a, b) => a.periods[10]!.mdd - b.periods[10]!.mdd)[0];
-    out.push(`같은 10년 동안 가장 깊게 빠진 종목은 ${shortName(deepest)}로, 고점 대비 ${drop(deepest.periods[10]!.mdd)}까지 내려간 적이 있습니다.`);
+    out.push(`같은 10년 동안 가장 깊게 빠진 종목은 ${josa(shortName(deepest), "으로", "로")}, 고점 대비 ${drop(deepest.periods[10]!.mdd)}까지 내려간 적이 있습니다.`);
   }
   const one = tickers.filter((t) => t.periods[1]);
   if (one.length >= 2) {

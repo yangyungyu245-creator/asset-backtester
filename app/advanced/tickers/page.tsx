@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { josa } from "@/lib/text/josa";
 import { AdvancedStepper } from "@/components/simulator/AdvancedStepper";
 import { TickerSearch } from "@/components/simulator/TickerSearch";
 import { Button } from "@/components/ui/Button";
@@ -75,7 +76,7 @@ export default function AdvancedTickersPage() {
           </p>
           {assetSymbol ? (
             <p className="mt-2 text-sm font-bold text-brand">
-              {assetSymbol}이 자동으로 추가되었습니다.
+              {josa(assetSymbol, "이", "가")} 자동으로 추가되었습니다.
             </p>
           ) : null}
         </div>

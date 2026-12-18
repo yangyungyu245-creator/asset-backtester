@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { josa } from "@/lib/text/josa";
 import type { LookThrough, OverlapMatrix } from "@/lib/lab/overlap";
 import { FUND_COLORS, fmtPct, type Resolved } from "./holdingsData";
 
@@ -106,7 +107,7 @@ export function MatrixCard({ matrix, resolved }: { matrix: OverlapMatrix; resolv
                         type="button"
                         onClick={() => setSel([r, k])}
                         aria-pressed={r === i && k === j}
-                        aria-label={`${matrix.tickers[r]}와 ${matrix.tickers[k]}의 겹침 ${c.overlap.toFixed(1)}%`}
+                        aria-label={`${josa(matrix.tickers[r], "과", "와")} ${matrix.tickers[k]}의 겹침 ${c.overlap.toFixed(1)}%`}
                         className={`relative h-11 w-full overflow-hidden rounded-lg border text-[13px] font-medium text-primary transition ${
                           (r === i && k === j) || (r === j && k === i) ? "border-primary" : "border-transparent hover:border-border-strong"
                         }`}

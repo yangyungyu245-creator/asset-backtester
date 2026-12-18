@@ -286,20 +286,8 @@ export function basisLabel(t: SeoTicker) {
   return t.currency === "USD" ? "달러 기준" : t.currency === "JPY" ? "엔화 기준" : "원화 기준";
 }
 
-/** 한국어 조사: 받침 유무로 은/는, 이/가 */
-export function josa(word: string, withBatchim: string, without: string) {
-  // "엔비디아(NVDA)"처럼 괄호로 끝나면 괄호 앞 단어로 판단
-  const base = word.trim().replace(/\([^)]*\)$/, "").trim() || word.trim();
-  const ch = base.slice(-1);
-  const code = ch.charCodeAt(0);
-  if (code >= 0xac00 && code <= 0xd7a3) {
-    return word + ((code - 0xac00) % 28 ? withBatchim : without);
-  }
-  // 영문·숫자: 끝 글자 발음 대략
-  const lower = ch.toLowerCase();
-  const batchimLike = "lmnr013678".includes(lower);
-  return word + (batchimLike ? withBatchim : without);
-}
+/** 한국어 조사(은/는, 이/가, 과/와, 으로/로). 판정 규칙은 lib/text/josa.ts */
+export { josa } from "@/lib/text/josa";
 
 /** 공유 카드 URL. 경로는 0~100으로 정규화해 60점으로 줄인다. */
 export function ogImageUrl(opts: { title: string; big?: string; bigLabel?: string; sub?: string; up?: boolean; monthly?: [string, number][] }) {
