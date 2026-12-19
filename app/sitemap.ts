@@ -14,7 +14,7 @@ const baseUrl = SITE_URL;
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(`${dataEnd}T00:00:00Z`);
   const now = new Date();
-  const staticRoutes = ["", "/simple", "/advanced/dates", "/fire", "/lab", "/lab/after-tax", "/lab/rolling", "/lab/retire", "/lab/overlap", "/lab/factors", "/lab/strategy", "/tools/youth-leap", "/tools/tax-accounts", "/tools/bond", "/tools/real-estate", "/methodology", "/request", "/about", "/terms", "/privacy"].map((route) => ({
+  const staticRoutes = ["", "/simple", "/advanced/dates", "/fire", "/fire/guide", "/lab", "/lab/after-tax", "/lab/rolling", "/lab/retire", "/lab/overlap", "/lab/factors", "/lab/strategy", "/tools/youth-leap", "/tools/tax-accounts", "/tools/bond", "/tools/real-estate", "/methodology", "/request", "/about", "/terms", "/privacy"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

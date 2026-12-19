@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "소개 — 숫자로 자유를 계산하는 곳",
-  description: `${SITE_NAME}는 실제 시장 데이터로 투자 계획을 검증하는 무료 백테스트 서비스이자, 데이터로 이야기하는 파이어족 커뮤니티입니다.`,
+  description: `${SITE_NAME}은 실제 시장 데이터로 투자 계획을 검증하는 무료 백테스트 서비스이자, 데이터로 이야기하는 파이어족 커뮤니티입니다.`,
   alternates: { canonical: "/about" },
 };
 
