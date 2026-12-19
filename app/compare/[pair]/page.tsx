@@ -91,9 +91,10 @@ export default function ComparePage({ params }: Props) {
   const na = shortName(a);
   const nb = shortName(b);
   const p = commonPeriod(a, b);
+  // pairStats는 이미 표시 순서(ordered)로 바꾼 a, b를 받으므로 aWinRate가 곧 화면 앞 종목(na)의 승률이다.
+  // 여기서 URL 순서로 다시 뒤집으면 벤치마크가 뒤로 가는 페이지에서 승률이 거꾸로 나온다.
   const stats = pairStats(a, b);
-  const aFirst = a.ticker === parsed.a.ticker;
-  const aWin = stats.aWinRate == null ? null : aFirst ? stats.aWinRate : 1 - stats.aWinRate;
+  const aWin = stats.aWinRate;
   const facts = p ? compareFacts(a, b, p, stats.correlation, aWin) : [];
 
   // 차트는 본문 숫자와 같은 기준(실제 시작일 가격 → 월말 종가)으로 그린다
