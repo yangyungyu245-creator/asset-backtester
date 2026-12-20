@@ -9,6 +9,7 @@ const columns: { title: string; links: [string, string][] }[] = [
       ["/advanced/dates", "고급 백테스트"],
       ["/lab", "실험실 (분석 도구)"],
       ["/fire", "파이어족 계산기"],
+      ["/fire/guide", "파이어족이란 · 4% 룰"],
       ["/tools/tax-accounts", "절세 계좌 비교"],
       ["/search", "종목 검색"],
       ["/board", "커뮤니티"],
