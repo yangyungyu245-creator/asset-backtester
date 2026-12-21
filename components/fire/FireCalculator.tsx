@@ -1,26 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { DEFAULTS, KEY, MAX_YEARS, localToday, simulate, type Inputs } from "@/lib/fire/simulate";
 
 /**
  * FIRE 계산기: 얼마를 모으면 일을 그만둘 수 있고, 지금 속도로 몇 년 걸리는지.
  * 모든 금액은 "오늘 돈 가치"로 계산한다 — 수익률에서 물가상승률을 뺀 실질 수익률을 쓴다.
  * 입력값은 이 기기(localStorage)에만 저장되어 다음에 왔을 때 이어서 볼 수 있다.
  */
-type Inputs = {
-  age: number;
-  assets: number; // 만원
-  saving: number; // 월, 만원
-  spending: number; // 은퇴 후 월 생활비, 만원
-  returnPct: number;
-  inflationPct: number;
-  withdrawPct: number;
-};
-
-const DEFAULTS: Inputs = { age: 30, assets: 5000, saving: 150, spending: 250, returnPct: 7, inflationPct: 2.5, withdrawPct: 4 };
-const KEY = "firezok.fire.v1";
-const MAX_YEARS = 70;
-
 function won(man: number) {
   const v = Math.round(man);
   const sign = v < 0 ? "-" : "";
@@ -31,23 +18,6 @@ function won(man: number) {
     return `${sign}${eok.toLocaleString("ko-KR")}억${rest ? ` ${rest.toLocaleString("ko-KR")}만` : ""}원`;
   }
   return `${sign}${a.toLocaleString("ko-KR")}만원`;
-}
-
-/** 목표 자산에 닿기까지 걸리는 달 수와 자산 경로(연 단위). 못 닿으면 months = null */
-function simulate(i: Inputs, saving = i.saving) {
-  const target = (i.spending * 12) / (i.withdrawPct / 100);
-  const real = (1 + i.returnPct / 100) / (1 + i.inflationPct / 100) - 1;
-  const monthly = (1 + real) ** (1 / 12) - 1;
-  let assets = i.assets;
-  let months: number | null = assets >= target ? 0 : null;
-  const path = [assets];
-  for (let m = 1; m <= MAX_YEARS * 12; m += 1) {
-    assets = assets * (1 + monthly) + saving;
-    if (months === null && assets >= target) months = m;
-    if (m % 12 === 0) path.push(assets);
-    if (months !== null && m >= months + 60 && m % 12 === 0) break;
-  }
-  return { target, real, months, path };
 }
 
 function Field({ label, value, onChange, suffix, step = 1, min = 0, max, hint }: { label: string; value: number; onChange: (v: number) => void; suffix: string; step?: number; min?: number; max?: number; hint?: string }) {
@@ -78,6 +48,7 @@ function Field({ label, value, onChange, suffix, step = 1, min = 0, max, hint }:
 export function FireCalculator() {
   const [i, setI] = useState<Inputs>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
+  const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
     try {
@@ -90,10 +61,14 @@ export function FireCalculator() {
   }, []);
 
   useEffect(() => {
-    if (loaded) window.localStorage.setItem(KEY, JSON.stringify(i));
-  }, [i, loaded]);
+    // 값을 직접 바꿨을 때만 저장한다. savedAt: 홈의 D-일수가 이 날을 기준으로 센다
+    if (loaded && dirty) window.localStorage.setItem(KEY, JSON.stringify({ ...i, savedAt: localToday() }));
+  }, [i, loaded, dirty]);
 
-  const set = (k: keyof Inputs) => (v: number) => setI((prev) => ({ ...prev, [k]: v }));
+  const set = (k: Exclude<keyof Inputs, "savedAt">) => (v: number) => {
+    setDirty(true);
+    setI((prev) => ({ ...prev, [k]: v }));
+  };
   const r = useMemo(() => simulate(i), [i]);
   const more = useMemo(() => simulate(i, i.saving + 50), [i]);
   const less = useMemo(() => simulate({ ...i, spending: Math.max(50, i.spending - 50) }), [i]);

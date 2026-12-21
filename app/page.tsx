@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { QuickResult } from "@/components/home/QuickResult";
 import { MarketIndicesWidget } from "@/components/market/MarketIndicesWidget";
 import NewsFeed from "@/components/news/NewsFeed";
+import { HomeBundle } from "@/components/catalyst/HomeBundle";
 import PortfolioDashboard from "@/components/portfolio/PortfolioDashboard";
 import { FEATURED_PAIRS, HUBS } from "@/lib/seo/catalog";
 import { allTickers, getTicker, hubHref, pairSlug, pct, shortName } from "@/lib/seo/data";
@@ -192,6 +193,10 @@ export default function HomePage() {
       <PortfolioDashboard />
       <Services />
       <PopularReturns />
+      <section aria-label="내 종목 소식">
+        <SectionHead eyebrow="My stocks" title="내 종목에 무슨 일이 있었나" />
+        <HomeBundle />
+      </section>
       <section aria-label="시장">
         <SectionHead eyebrow="Market today" title="오늘의 시장과 뉴스" />
         <div className="grid gap-5">
