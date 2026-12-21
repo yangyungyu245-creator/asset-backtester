@@ -18,6 +18,10 @@ export type CatalystCard = {
   beta: number | null;
   excess: number | null;
   ze: number | null;
+  /** 화면에 찍는 숫자 글자. 파이프라인이 원값에서 한 번만 반올림해 만든다 */
+  text: { r: string; z: string; excess: string | null; sigma: string; bench: string | null };
+  /** 딱지 칸: 딱지 / 판단 보류 / 정기 공시 / 공시 없음(찾아봤는데 없음) / 공시 미연결(찾아보지 않은 시장) */
+  status: "labeled" | "hold" | "routine" | "none" | "unlinked";
   label: Label | null;
   hold: boolean;
   confidence: "high" | "mid" | "low" | null;
@@ -32,7 +36,7 @@ export type CatalystCard = {
   caveat: string;
   marketDay: string | null;
   sources: CatalystSource[];
-  coMovers: { ticker: string; name: string; r: number }[];
+  coMovers: { ticker: string; name: string; r: number; text: string }[];
   links: { naver: string; google: string };
   dartGap?: boolean;
 };
@@ -54,8 +58,9 @@ export type MoversIndex = { updatedAt: string; dates: ({ date: string } & Partia
 export type EarningsInfo = { next: string; basis: "yoy364" | "q91"; from: string; last: string; reactions: { date: string; day: string; r: number }[] };
 export type TickerEvents = { ticker: string; name: string; market: Market; updatedAt: string; asOf: string; cards: CatalystCard[]; earnings: EarningsInfo | null };
 
+export type EstimateBasis = "yoy364" | "q91";
 export type MacroEvent = { date: string; kind: string; title: string; note: string | null; time: string | null; source: string; url: string; checkedAt: string; provisional: boolean };
-export type CalendarData = { updatedAt: string; from: string; macro: MacroEvent[]; earnings: { ticker: string; name: string; date: string; basis: string; reactions: { date: string; day: string; r: number }[] }[] };
+export type CalendarData = { updatedAt: string; from: string; macro: MacroEvent[]; earnings: { ticker: string; name: string; date: string; basis: EstimateBasis; reactions: { date: string; day: string; r: number }[] }[] };
 
 export type CatalystMeta = {
   updatedAt: string;

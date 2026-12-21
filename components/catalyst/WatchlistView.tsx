@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { CatalystCard as Card, CatalystStatus, TickerEvents } from "@/lib/catalyst/types";
+import { ESTIMATE_NOTE, ESTIMATE_TEXT, SHORT_NOTICE } from "@/lib/catalyst/wording";
 import { markSeen, NOTIFY_KEY, onWatchChange, readSeen, readWatch, toggleWatch, WATCH_MAX, writeWatch } from "@/lib/catalyst/watch";
 import { CatalystCard, koDay, stockHref } from "./CatalystCard";
 import { StatusLine } from "./FinalCall";
@@ -62,7 +63,7 @@ export function WatchlistView() {
     const fresh = cards.filter((c) => !seen.has(c.id));
     if (!fresh.length) return;
     if (seen.size && window.localStorage.getItem(NOTIFY_KEY) === "1" && "Notification" in window && Notification.permission === "granted") {
-      new Notification("파이어족 관심 종목", { body: `새 소식 ${fresh.length}건: ${fresh.slice(0, 3).map((c) => c.name).join(", ")}. 참고 정보이며 투자 권유가 아닙니다.` });
+      new Notification("파이어족 관심 종목", { body: `새 소식 ${fresh.length}건: ${fresh.slice(0, 3).map((c) => c.name).join(", ")}. ${SHORT_NOTICE}` });
     }
     markSeen(fresh.map((c) => c.id));
   }, [cards]);
@@ -162,11 +163,13 @@ export function WatchlistView() {
                 <Link href={stockHref(t)} className="font-medium text-primary hover:underline">
                   {nameOf(t)}
                 </Link>
-                <span className="tabular-nums text-secondary">{e ? koDay(e.next) : ""} 추정</span>
+                <span className="tabular-nums text-secondary">
+                  {e ? `${koDay(e.next)} · ${ESTIMATE_TEXT[e.basis]}` : ""}
+                </span>
               </li>
             ))}
           </ul>
-          <p className="text-[12px] leading-5 text-secondary">지난해 같은 분기 발표일로 추정한 날짜이며 회사가 확정한 날짜가 아닙니다.</p>
+          <p className="text-[12px] leading-5 text-secondary">종목마다 적힌 방식으로 추정한 날짜입니다. {ESTIMATE_NOTE}</p>
         </section>
       ) : null}
     </div>

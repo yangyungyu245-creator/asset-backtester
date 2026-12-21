@@ -17,14 +17,14 @@ import { RULES, dailyReturns, moveStats, excessStats, isMover, isWatch, marketDa
 import { secStats, loadCikMap, fetchFilings, fetchFilingText, filingUrl, tradingDayOf } from "./lib/sec.mjs";
 import { classifyFiling, scoreEvent } from "./lib/classify.mjs";
 import { clusterItems } from "./lib/cluster.mjs";
-import { titleLine, numbersLine, filingLine, reactionLine, caveatLine, searchLinks, forbiddenIn } from "./lib/copy.mjs";
+import { titleLine, numbersLine, filingLine, reactionLine, caveatLine, searchLinks, forbiddenIn, displayNumbers, pctText } from "./lib/copy.mjs";
 import { earningsReleases, estimateNext, pastReactions, macroEvents, addDays } from "./lib/calendar.mjs";
 import { marketOf, benchOf, BENCH_NAME, loadUniverse, buildRelated, relatedSet } from "./lib/related.mjs";
 import { dartEnabled, fetchDartRss, buildNameMap, matchCorp, findGap } from "./lib/dart.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
-export const ENGINE_VERSION = "2026-12-22.1";
+export const ENGINE_VERSION = "2026-12-22.2";
 const KEEP_DATES = 60;
 const EVENT_DAYS = 30;
 const CARDS_PER_TICKER = 8;
@@ -124,6 +124,7 @@ async function runClose() {
   const filingsBy = {}; // ticker → [filing + tradingDay]
   const earningsBy = {};
   let secOk = true;
+  const searched = new Set(); // SEC 제출 목록을 실제로 받아 본 종목
   let textFetched = 0;
   let filingCount = 0;
   const noCik = [];
@@ -139,6 +140,7 @@ async function runClose() {
       }
       const res = await fetchFilings(cik, { since, maxExtra: 3 });
       if (!res) continue;
+      searched.add(t);
       const rows = res.rows.filter((r) => !SKIP_FORMS.test(r.form) && r.acceptedAt);
       // 실적 발표 기록(2.02)
       const rel = rows
@@ -165,8 +167,8 @@ async function runClose() {
             text = await fetchFilingText(cik, r);
             textFetched += 1;
           }
-          const c = classifyFiling({ source: "SEC", form: r.form, items: r.items, title: text.title, head: text.head });
-          result = { type: c.type, typeKo: c.typeKo, short: c.short, score: c.score, dir: c.dir, k: c.k, typed: c.typed, hold: c.hold, skip: c.skip, reason: c.reason, numbers: c.numbers ? { rev: c.numbers.rev && { up: c.numbers.rev.up, pct: c.numbers.rev.pct }, profit: c.numbers.profit && { up: c.numbers.profit.up, pct: c.numbers.profit.pct } } : null, lead: c.parts?.slice().sort((a, b) => b.k - a.k)[0]?.item ?? r.form, textFrom: text.from };
+          const c = classifyFiling({ source: "SEC", form: r.form, items: r.items, title: text.title, head: text.head, aliases: [res.name, t].filter(Boolean) });
+          result = { type: c.type, typeKo: c.typeKo, short: c.short, score: c.score, dir: c.dir, k: c.k, typed: c.typed, hold: c.hold, skip: c.skip, reason: c.reason, routine: Boolean(c.routine), numbers: c.numbers && (c.numbers.rev || c.numbers.profit) ? { rev: c.numbers.rev && { up: c.numbers.rev.up, pct: c.numbers.rev.pct }, profit: c.numbers.profit && { up: c.numbers.profit.up, pct: c.numbers.profit.pct, kind: c.numbers.profit.kind } } : null, lead: c.item ?? r.form, textFrom: text.from };
           classified[r.accession] = result;
         }
         if (result.skip) continue;
@@ -209,20 +211,29 @@ async function runClose() {
   const copyProblems = [];
   function buildCard(t, date) {
     const m = marketOf(t);
-    const s = statsBy[t][date];
-    if (!s) return null;
+    const raw = statsBy[t][date];
+    if (!raw) return null;
+    // 저장하는 값(소수 6자리)으로 글자도 만든다 — 저장값에서 다시 만들어도 같은 글자가 나온다
+    const s = { ...raw, r: round(raw.r, 6), sigma: round(raw.sigma, 6), z: round(raw.z, 4), excess: round(raw.excess, 6), ze: round(raw.ze, 4), benchR: round(raw.benchR, 6) };
     const filings = (filingsBy[t] ?? []).filter((f) => f.tradingDay === date);
     const tier = isMover(s) ? "mover" : isWatch(s) ? "watch" : filings.length ? "filing" : null;
     if (!tier) return null;
     // 같은 날 반영되는 공시는 한 사건으로 묶는다. 제목이 비슷한 것(정정 공시 등)은 한 건으로 센다.
     const groups = clusterItems(filings.map((f) => ({ id: f.accession, key: t, title: f.dart ? f.title : `${f.form} ${f.items.join(" ")}`, at: Date.parse(f.acceptedAt), f })));
     const reps = groups.map((g) => g[g.length - 1].f);
-    const ev = reps.length ? scoreEvent(reps.map((f) => ({ result: f.result, weight: 1, at: Date.parse(f.acceptedAt) }))) : null;
-    const leadFiling = ev ? reps.find((f) => f.result === ev.lead) ?? reps[0] : null;
+    // 정기 공시(자사주 집행 내역·주총 결과 등)는 점수에 넣지 않는다
+    const scored = reps.filter((f) => !f.result.routine);
+    const routineOnly = reps.length > 0 && scored.length === 0;
+    const ev = scored.length ? scoreEvent(scored.map((f) => ({ result: f.result, weight: 1, at: Date.parse(f.acceptedAt) }))) : null;
+    const leadResult = ev ? ev.lead : routineOnly ? reps[reps.length - 1].result : null;
+    const leadFiling = leadResult ? reps.find((f) => f.result === leadResult) ?? reps[0] : null;
     const md = marketDayOf(m, date);
     const name = nameOf(t);
     const label = ev ? ev.label : null;
     const hold = ev ? ev.hold : false;
+    // 딱지 칸에 무엇을 보일지: 딱지 / 판단 보류 / 정기 공시 / 공시 없음(미국, 찾아봤는데 없음) / 공시 미연결(국내·일본, 찾아보지 않음)
+    const linked = m === "us" ? secOk && searched.has(t) : m === "kr" ? dartOn : false;
+    const status = ev ? (hold ? "hold" : "labeled") : routineOnly ? "routine" : linked ? "none" : "unlinked";
     const react = reactionLine({ r: s.r, excess: s.excess, ze: s.ze, label, hold });
     let co = [];
     if (tier === "mover") {
@@ -230,10 +241,10 @@ async function runClose() {
         .filter((x) => marketOf(x) === m && statsBy[x]?.[date] && Math.sign(statsBy[x][date].r) === Math.sign(s.r) && Math.abs(statsBy[x][date].z) >= 1.5)
         .sort((a, b) => Math.abs(statsBy[b][date].z) - Math.abs(statsBy[a][date].z))
         .slice(0, 5)
-        .map((x) => ({ ticker: x, name: nameOf(x), r: round(statsBy[x][date].r) }));
+        .map((x) => ({ ticker: x, name: nameOf(x), r: round(statsBy[x][date].r, 6), text: pctText(round(statsBy[x][date].r, 6)) }));
     }
     const filingView = leadFiling
-      ? { source: leadFiling.dart ? "DART" : "SEC", short: leadFiling.result.short, typeKo: leadFiling.result.typeKo, formText: leadFiling.dart ? "공시" : /^8-K/.test(leadFiling.form) ? `8-K ${leadFiling.result.lead}` : leadFiling.form, session: leadFiling.session, localDate: leadFiling.localDate, count: reps.length, numbers: leadFiling.result.numbers }
+      ? { source: leadFiling.dart ? "DART" : "SEC", short: leadFiling.result.short, typeKo: leadFiling.result.typeKo, formText: leadFiling.dart ? "공시" : /^8-K/.test(leadFiling.form) ? `8-K ${leadFiling.result.lead}` : leadFiling.form, session: leadFiling.session, localDate: leadFiling.localDate, count: reps.length, numbers: leadFiling.result.numbers, routine: Boolean(leadFiling.result.routine) }
       : null;
     const dilutive = reps.some((f) => ["unregistered_sale", "shelf", "offering"].includes(f.result.type) && f.result.dir < 0);
     const card = {
@@ -244,25 +255,28 @@ async function runClose() {
       currency: info[t]?.currency ?? null,
       date,
       tier,
-      r: round(s.r),
-      sigma: round(s.sigma),
-      z: round(s.z, 2),
-      bench: s.bench && s.benchR != null ? { ticker: s.bench, name: BENCH_NAME[s.bench], r: round(s.benchR) } : null,
+      // 원값(계산용)과 화면 글자(text)를 따로 둔다. 화면은 text 만 쓴다 — 반올림은 한 번뿐이다.
+      r: round(s.r, 6),
+      sigma: round(s.sigma, 6),
+      z: round(s.z, 4),
+      bench: s.bench && s.benchR != null ? { ticker: s.bench, name: BENCH_NAME[s.bench], r: round(s.benchR, 6) } : null,
       beta: round(s.beta, 2),
-      excess: round(s.excess),
-      ze: round(s.ze, 2),
+      excess: round(s.excess, 6),
+      ze: round(s.ze, 4),
+      text: displayNumbers({ r: s.r, z: s.z, excess: s.excess, sigma: s.sigma, benchR: s.bench ? s.benchR : null }),
+      status,
       label,
       hold,
       confidence: ev ? ev.confidence : null,
       score: ev ? ev.score : null,
-      eventType: ev ? ev.lead.type : null,
-      eventLabel: ev ? ev.lead.typeKo : null,
-      reason: ev ? ev.lead.reason : null,
-      title: tier === "filing" ? `${name} ${filingView.short} ${filingView.session === "after" || filingView.session === "closed" ? "다음 날" : "당일"} ${react.text.includes("▲") ? "+" : "−"}${Math.abs(s.r * 100).toFixed(1)}%` : titleLine({ name, r: s.r, z: s.z, filing: filingView }),
+      eventType: leadResult ? leadResult.type : null,
+      eventLabel: leadResult ? leadResult.typeKo : null,
+      reason: leadResult ? leadResult.reason : null,
+      title: titleLine({ name, r: s.r, z: s.z, filing: filingView }),
       lines: [numbersLine({ sigma: s.sigma, z: s.z, benchName: s.bench ? BENCH_NAME[s.bench] : null, benchR: s.benchR }), filingLine({ filing: filingView, market: m, dartEnabled: dartOn })],
       reaction: react.text,
       contrary: react.contrary,
-      caveat: caveatLine({ label, hold, contrary: react.contrary, marketDay: md?.dir ?? null, coMovers: co, filing: filingView, dilutive }),
+      caveat: caveatLine({ label, hold, contrary: react.contrary, marketDay: md ? md.dir ?? "mixed" : null, coMovers: co, filing: filingView, dilutive, market: m, dartEnabled: dartOn, routine: routineOnly }),
       marketDay: md?.dir ?? (md ? "mixed" : null),
       sources: reps.map((f) => ({ src: f.dart ? "DART" : "SEC", form: f.form, items: f.items, url: f.dart ? f.url : filingUrl(f.cik, f.accession), acceptedAt: f.acceptedAt, session: f.session })),
       coMovers: co,
@@ -349,9 +363,11 @@ async function runClose() {
   if (!existsSync(join(out, "dart", "recent.json"))) writeJson(join(out, "dart", "recent.json"), { items: [], gaps: [] });
 
   // 요약
-  const allCards = tickers.flatMap((t) => cardsBy[t]);
-  const dist = { good: 0, bad: 0, neutral: 0, hold: 0, none: 0 };
-  for (const c of allCards) dist[c.label == null ? "none" : c.hold ? "hold" : c.label] += 1;
+  // 요약 숫자는 실제로 내보낸 카드(종목당 최근 8장) 기준이다. 자르기 전 수는 따로 적는다.
+  const everyCard = tickers.flatMap((t) => cardsBy[t]);
+  const allCards = tickers.flatMap((t) => cardsBy[t].slice(0, CARDS_PER_TICKER));
+  const dist = { good: 0, bad: 0, neutral: 0, hold: 0, routine: 0, none: 0, unlinked: 0 };
+  for (const c of allCards) dist[c.status === "labeled" ? c.label : c.status] += 1;
   const accuracy = readJson(join(HERE, "accuracy.json"), null);
   const markets = {};
   for (const m of ["us", "kr", "jp"]) {
@@ -367,7 +383,7 @@ async function runClose() {
     accuracy: accuracy ? { pass: accuracy.pass, accuracy: accuracy.all.accuracy, measuredAt: accuracy.measuredAt, n: accuracy.all.n } : null,
     markets,
     steps: { ...steps, dart: { enabled: dartOn, items: (dartRecent.items ?? []).length, gaps: dartRecent.gaps ?? [] } },
-    counts: { tickers: tickers.length, cards: allCards.length, movers30d: allCards.filter((c) => c.tier === "mover").length, withFiling: allCards.filter((c) => c.sources.length).length, labels: dist },
+    counts: { tickers: tickers.length, cards: allCards.length, cardsBeforeCap: everyCard.length, perTickerCap: CARDS_PER_TICKER, movers30d: allCards.filter((c) => c.tier === "mover").length, withFiling: allCards.filter((c) => c.sources.length).length, labels: dist },
     seconds: Math.round((Date.now() - started) / 1000),
   };
   writeJson(join(out, "meta.json"), meta);
@@ -379,7 +395,7 @@ async function runClose() {
       console.log(`  ${MARKET_KO[m]} ${d}: 감지 ${b.detected}건, 공시 연결 ${b.explained}건${b.marketDay ? " · 시장 전체 날" : ""}`);
     }
   }
-  console.log(`[catalyst] 30일 카드 ${meta.counts.cards}장(큰 움직임 ${meta.counts.movers30d}, 공시 연결 ${meta.counts.withFiling}) · 딱지 호재 ${dist.good} / 악재 ${dist.bad} / 중립 ${dist.neutral} / 판단 보류 ${dist.hold} / 공시 없음 ${dist.none}`);
+  console.log(`[catalyst] 내보낸 카드 ${meta.counts.cards}장(종목당 최근 ${CARDS_PER_TICKER}장, 자르기 전 ${everyCard.length}장 · 큰 움직임 ${meta.counts.movers30d}, 공시 연결 ${meta.counts.withFiling}) · 호재 ${dist.good} / 악재 ${dist.bad} / 중립 ${dist.neutral} / 판단 보류 ${dist.hold} / 정기 공시 ${dist.routine} / 공시 없음 ${dist.none} / 공시 미연결 ${dist.unlinked}`);
   console.log(`[catalyst] SEC 요청 ${secStats.requests}회(실패 ${secStats.failures}), 원문 읽은 공시 ${textFetched}건, SEC 단계 ${steps.sec.seconds}초 · 전체 ${meta.seconds}초 · 실적 추정 ${earningsRows.length}종목`);
 }
 

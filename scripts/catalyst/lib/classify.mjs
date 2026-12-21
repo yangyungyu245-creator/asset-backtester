@@ -102,7 +102,8 @@ export function lexScoreKo(raw) {
     hits.push({ term: h.term, base: h.w, w: clamp(w), notes });
   }
   void pivotLen;
-  return { score: combine(hits.map((h) => h.w)), hits };
+  const uniq = dedupeHits(hits);
+  return { score: combine(uniq.map((h) => h.w)), hits: uniq, dropped: [] };
 }
 
 /* ───────────── 영어 사전 ───────────── */
@@ -126,9 +127,45 @@ function matchAt(tokens, i, toks) {
   return true;
 }
 
-export function lexScoreEn(raw) {
+/** 같은 낱말이 여러 번 나와도 한 번만 센다(가장 센 것) */
+export function dedupeHits(hits) {
+  const by = new Map();
+  for (const h of hits) {
+    const cur = by.get(h.term);
+    if (!cur || Math.abs(h.w) > Math.abs(cur.w)) by.set(h.term, h);
+  }
+  return Array.from(by.values());
+}
+
+/**
+ * 회사 상태를 가리키는 센 낱말(|가중| ≥ 0.6: 상장폐지·파산·조사·승인 등)은 주어가 공시 회사임이 보일 때만 센다.
+ * - 같은 문장에 we/our/the company/the registrant/회사 이름이 있어야 한다
+ * - 낱말 바로 뒤가 "of <남>" 이면(예: delisting of CECONOMY) 남의 일이다
+ * - 악재 쪽 낱말은 글 전체가 다른 회사를 사들이는 공개매수·인수 맥락이면 세지 않는다
+ */
+const SUBJECT_MIN = 0.6;
+const OWN_ONE = new Set(["we", "our", "ours", "us", "registrant", "registrant's", "issuer", "issuer's"]);
+const OWN_AFTER_OF = new Set(["our", "its", "the", "company", "company's", "registrant", "registrant's", "such", "certain", "any", "a", "an", "all", "this", "these", "that", "those"]);
+const RE_TAKEOVER = /(tender offer|takeover offer|public takeover|exchange offer|offer document|to acquire|acquisition of|target company|squeeze-?out)/;
+
+function ownSubject(tokens, i, len, nameToks) {
+  const after = tokens.slice(i + len, i + len + 3);
+  if (after[0] === "of" && after[1] && !OWN_AFTER_OF.has(after[1]) && !nameToks.includes(after[1])) return false;
+  if (after[0] === "of" && after[1] === "the" && after[2] && !["company", "company's", "registrant", "registrant's", "issuer"].includes(after[2]) && !nameToks.includes(after[2])) return false;
+  for (let k = 0; k < tokens.length; k += 1) {
+    const t = tokens[k];
+    if (OWN_ONE.has(t) || nameToks.includes(t)) return true;
+    if ((t === "company" || t === "company's") && tokens[k - 1] === "the") return true;
+  }
+  return false;
+}
+
+export function lexScoreEn(raw, opts = {}) {
   const all = tokenizeEn(raw);
-  if (!all.length) return { score: 0, hits: [] };
+  if (!all.length) return { score: 0, hits: [], dropped: [] };
+  const nameToks = (opts.aliases ?? []).flatMap((a) => tokenizeEn(a)).filter((t) => t.length >= 3 && !["inc", "corp", "corporation", "company", "the", "ltd", "plc", "holdings", "group", "limited", "and"].includes(t));
+  const takeover = RE_TAKEOVER.test(all.join(" "));
+  const dropped = [];
   // 문장 단위로 나눈다
   const sentences = [];
   let cur = [];
@@ -162,6 +199,10 @@ export function lexScoreEn(raw) {
         if (!free) continue;
         for (let k = 0; k < toks.length; k += 1) used[i + k] = true;
         if (base === 0) continue; // 중립 구는 안쪽 낱말이 잡히지 않게 자리만 차지한다
+        if (Math.abs(base) + EPS >= SUBJECT_MIN && ((base < 0 && takeover) || !ownSubject(tokens, i, toks.length, nameToks))) {
+          dropped.push(term);
+          continue;
+        }
         let w = base;
         const notes = [];
         // 부정어: 앞 3토큰 안에서 끝나는 것
@@ -191,7 +232,8 @@ export function lexScoreEn(raw) {
       }
     }
   }
-  return { score: combine(hits.map((h) => h.w)), hits };
+  const uniq = dedupeHits(hits);
+  return { score: combine(uniq.map((h) => h.w)), hits: uniq, dropped: Array.from(new Set(dropped)) };
 }
 
 /** 주어 확인(§3-3 (2)): 제목에 그 종목의 이름·티커·별칭이 있는가. 공시는 항상 통과, 언론 제목에서만 쓴다. */
@@ -208,61 +250,101 @@ export function mentionsSubject(title, aliases) {
 
 /* ───────────── 실적 숫자 추출 (8-K 2.02 보도자료 앞부분) ───────────── */
 
-const RE_REV = /\b(?:total |net )?(?:revenues?|net sales|sales)\b/g;
-const RE_PROFIT = /\b(?:net income|net earnings|net profit|operating income|operating profit|income from operations|earnings per share|earnings per diluted share|diluted eps|eps)\b/g;
+/*
+ * 원칙: 회사 전체의 총매출, 순이익(또는 희석 주당순이익)이 전년 대비 몇 % 달라졌는지가 한 문장 안에서 분명할 때만 숫자를 쓴다.
+ * 사업부·제품별 매출(예: 구독 매출, 데이터센터 매출), 조정·비GAAP 이익, 환율 조정 증감률, 직전 분기 대비, 전망 문장은 쓰지 않는다.
+ * 분명하지 않으면 숫자를 내지 않는다(틀린 숫자보다 빈 칸이 낫다).
+ */
+const RE_REV = /\b(total net revenues?|total revenues?|total net sales|net revenues?|net sales|revenues?|sales)\b/g;
+const RE_NI = /\b(net income|net earnings|net profit)\b/g;
+const RE_EPS = /\b(diluted earnings per (?:common )?share|earnings per diluted (?:common )?share|diluted net income per (?:common )?share|net income per diluted share|diluted eps|earnings per share|eps)\b/g;
+// 지표 이름 바로 앞에 와도 되는 말(회사 전체를 가리키는 말). 그 밖의 낱말이 앞에 붙으면 사업부·제품 매출로 본다.
+const REV_BEFORE_OK = /(?:^|[.:;•·▪■(\-–—]\s*|\b(?:total|quarterly|quarter|annual|full[- ]year|fiscal|consolidated|record|reported|gaap|company|companywide|(?:first|second|third|fourth)[- ]quarter|q[1-4]|year|our|its|\d{4})\s+)$/;
+const PROFIT_BEFORE_BAD = /\b(adjusted|non-gaap|non gaap|core|comparable|operating|underlying|normalized|segment|pro forma|ex-items)\W+(?:[\w-]+\W+){0,2}$/;
+const AFTER_BAD = /^\s*(?:guidance|outlook|per\b|from\b|retention|backlog|expectations?|forecast|range|less\b|excluding|ex-|mix\b|recognition|by segment|\(non-gaap\))/;
+const RE_OTHER_METRIC = /\b(revenues?|sales|income|earnings|margins?|eps|cash flow|bookings|billings|arr|ebitda|profit|volume|deliveries|subscribers|users|backlog|orders)\b/;
 const RE_MOVE = /\b(up|increased?|increase of|grew|growth of|rose|higher|down|decreased?|decrease of|declined?|decline of|fell|lower)\b(?: by| of| approximately)?\s{0,2}(\d+(?:\.\d+)?)\s?(%|percent)/g;
-const RE_MOVE_REV = /(\d+(?:\.\d+)?)\s?(%|percent)\s(increase|decrease|growth|decline|improvement)/g;
-const RE_YOY = /year ago|year-over-year|year over year|prior[- ]year|previous year|last year|yoy|y\/y|same (?:quarter|period)|compared (?:to|with) (?:the )?(?:first|second|third|fourth) quarter of (?:fiscal )?\d{4}/;
-const RE_SEQ = /sequential|quarter-over-quarter|quarter over quarter|from (?:q[1-4]\b|the (?:prior|previous|preceding) quarter)|compared (?:to|with) the (?:prior|previous|preceding) quarter/;
+const RE_MOVE_REV = /(\d+(?:\.\d+)?)\s?(%|percent)\s(increase|decrease|growth|decline)/g;
+const RE_YOY = /year ago|year-ago|year-over-year|year over year|prior[- ]year|previous year|last year|\byoy\b|y\/y|same (?:quarter|period)|compared (?:to|with) (?:the )?(?:first|second|third|fourth) quarter of (?:fiscal )?\d{4}|from (?:the )?(?:first|second|third|fourth) quarter of (?:fiscal )?\d{4}|versus (?:the )?(?:first|second|third|fourth) quarter of (?:fiscal )?\d{4}/;
+const RE_SEQ = /sequential|quarter-over-quarter|quarter over quarter|\bqoq\b|q\/q|from (?:q[1-4]\b|the (?:prior|previous|preceding) quarter)|compared (?:to|with) the (?:prior|previous|preceding) quarter/;
+const RE_ADJUSTED_PCT = /^[^.;,]{0,30}\b(constant currency|constant-currency|currency[- ]neutral|organic|comparable|adjusted|non-gaap|excluding|ex-|\bcc\b)/;
+const RE_FORWARD = /\b(guidance|outlook|expects?|expected|forecast|anticipat\w+|will be|projected|targets?|is expected|estimat\w+)\b/;
+const RE_FULL_YEAR = /\b(full[- ]year|fiscal year|twelve months|year ended|for the year|annual)\b/;
 const UP_WORDS = /^(up|increase|increased|increase of|grew|growth of|rose|higher)$/;
 
-function metricMove(sentence, re) {
+/** 한 문장에서 지표(re) 바로 뒤에 붙은 전년 대비 증감률 하나. 분명하지 않으면 null */
+function metricMove(sentence, re, kind) {
+  if (RE_FORWARD.test(sentence)) return null; // 전망 문장
+  if (RE_FULL_YEAR.test(sentence) && !/quarter|three months|q[1-4]\b/.test(sentence)) return null; // 연간 숫자만 있는 문장
+  if (!RE_YOY.test(sentence)) return null; // 전년 대비라고 적힌 문장만
   re.lastIndex = 0;
   let m;
   while ((m = re.exec(sentence))) {
-    const window = sentence.slice(m.index, m.index + 170);
+    const before = sentence.slice(Math.max(0, m.index - 40), m.index);
+    const after = sentence.slice(m.index + m[0].length);
+    if (kind === "rev") {
+      if (m[1] === "revenue" || m[1] === "revenues" || m[1] === "sales") {
+        if (!REV_BEFORE_OK.test(before)) continue; // 예: subscription and support revenue, data center revenue, cost of revenue
+      } else if (/\b(segment|product|services?|subscription|\w+ and)\s+$/.test(before) && !REV_BEFORE_OK.test(before)) continue;
+    } else if (PROFIT_BEFORE_BAD.test(before)) continue;
+    if (AFTER_BAD.test(after)) continue;
+    const window = after.slice(0, 120);
     const picks = [];
-    RE_MOVE.lastIndex = 0;
-    let mv;
-    while ((mv = RE_MOVE.exec(window))) {
-      const tail = window.slice(mv.index, mv.index + mv[0].length + 45);
-      picks.push({ up: UP_WORDS.test(mv[1]), pct: Number(mv[2]), yoy: RE_YOY.test(tail), seq: RE_SEQ.test(tail) });
+    for (const [rx, rev] of [[RE_MOVE, false], [RE_MOVE_REV, true]]) {
+      rx.lastIndex = 0;
+      let mv;
+      while ((mv = rx.exec(window))) {
+        picks.push({ at: mv.index, len: mv[0].length, up: rev ? /increase|growth/.test(mv[3]) : UP_WORDS.test(mv[1]), pct: Number(rev ? mv[1] : mv[2]) });
+      }
     }
-    RE_MOVE_REV.lastIndex = 0;
-    while ((mv = RE_MOVE_REV.exec(window))) {
-      const tail = window.slice(mv.index, mv.index + mv[0].length + 45);
-      picks.push({ up: /increase|growth|improvement/.test(mv[3]), pct: Number(mv[1]), yoy: RE_YOY.test(tail), seq: RE_SEQ.test(tail), at: mv.index });
+    picks.sort((x, y) => x.at - y.at);
+    const seqInSentence = RE_SEQ.test(sentence);
+    for (const pick of picks) {
+      // 지표와 숫자 사이에 다른 지표가 끼어 있으면 그 숫자는 다른 지표의 것이다
+      if (RE_OTHER_METRIC.test(window.slice(0, pick.at))) break;
+      const tail = window.slice(pick.at + pick.len, pick.at + pick.len + 60);
+      if (RE_ADJUSTED_PCT.test(tail)) continue; // 환율 조정·조정 기준 증감률
+      const near = tail.split(/,| and (?=up|down|an? )/)[0].slice(0, 45);
+      if (RE_SEQ.test(near)) continue; // 직전 분기 대비
+      // 한 문장에 직전 분기 대비가 섞여 있으면, 이 숫자 바로 뒤에 전년 대비라고 적힌 경우만 쓴다
+      if (seqInSentence && !RE_YOY.test(near)) continue;
+      return { up: pick.up, pct: pick.pct };
     }
-    const usable = picks.filter((p) => !p.seq);
-    const best = usable.find((p) => p.yoy) ?? usable[0];
-    if (best) return best;
   }
   return null;
 }
 
 /**
- * 반환: { rev, profit, guidance, basis } — rev/profit 은 { up, pct } 또는 null, guidance 는 1/−1/0.
- * 실적 보도자료의 증감률은 달리 적지 않으면 전년 같은 분기 대비가 관행이라, 직전 분기 대비라고 적힌 숫자만 버린다.
+ * 반환: { rev, profit, guidance } — rev 는 { up, pct }, profit 은 { up, pct, kind: "ni"|"eps" } 또는 null, guidance 는 1/−1/0.
  * 시장 예상 대비(상회/하회)는 다루지 않는다.
  */
 export function extractEarnings(raw) {
-  const text = String(raw ?? "").toLowerCase().replace(/\*+/g, "").replace(/\s+/g, " ");
-  const sentences = text.split(/(?<=[.!?])\s+|\s[•·▪■]\s|\n/);
+  const text = String(raw ?? "").toLowerCase().replace(/\*+/g, "").replace(/[’‘]/g, "'").replace(/[ \t]+/g, " ");
+  const sentences = text.split(/(?<=[.!?])\s+|\s[•·▪■]\s|\n|;\s/).map((x) => x.trim()).filter(Boolean);
   let rev = null;
   let profit = null;
   for (const s of sentences) {
-    if (!rev) rev = metricMove(s, RE_REV);
-    if (!profit) profit = metricMove(s, RE_PROFIT);
+    if (!rev) rev = metricMove(s, RE_REV, "rev");
+    if (!profit) {
+      const ni = metricMove(s, RE_NI, "ni");
+      if (ni) profit = { ...ni, kind: "ni" };
+      else {
+        const eps = metricMove(s, RE_EPS, "eps");
+        if (eps) profit = { ...eps, kind: "eps" };
+      }
+    }
   }
+  const flat = text.replace(/\s+/g, " ");
   let guidance = 0;
   const g = /(guidance|outlook|forecast)/;
-  if (g.test(text)) {
-    if (/\b(rais\w+|increas\w+|lift\w+|boost\w+)\b[^.]{0,60}\b(guidance|outlook|forecast)|\b(guidance|outlook|forecast)\b[^.]{0,30}\b(raised|increased|lifted)\b/.test(text)) guidance = 1;
-    if (/\b(lower\w*|cut\w*|reduc\w+|withdr\w+|suspend\w*)\b[^.]{0,60}\b(guidance|outlook|forecast)|\b(guidance|outlook|forecast)\b[^.]{0,30}\b(lowered|reduced|cut|withdrawn|suspended)\b/.test(text)) guidance = guidance === 1 ? 0 : -1;
+  if (g.test(flat)) {
+    if (/\b(rais\w+|increas\w+|lift\w+|boost\w+)\b[^.]{0,60}\b(guidance|outlook|forecast)|\b(guidance|outlook|forecast)\b[^.]{0,30}\b(raised|increased|lifted)\b/.test(flat)) guidance = 1;
+    if (/\b(lower\w*|cut\w*|reduc\w+|withdr\w+|suspend\w*)\b[^.]{0,60}\b(guidance|outlook|forecast)|\b(guidance|outlook|forecast)\b[^.]{0,30}\b(lowered|reduced|cut|withdrawn|suspended)\b/.test(flat)) guidance = guidance === 1 ? 0 : -1;
   }
   return { rev, profit, guidance };
 }
 
+export const PROFIT_KO = { ni: "순이익", eps: "주당순이익" };
 const signed = (p) => `${p.up ? "+" : "−"}${p.pct}%`;
 
 const EARN_SIGNALS = [
@@ -284,7 +366,7 @@ function earningsSignals(text) {
 function earningsPart(text) {
   if (!text) return { dir: 0, k: 0, hold: true, reason: "실적 공시 자체는 방향이 없습니다. 보도자료를 읽지 못해 숫자를 확인하지 못했습니다." };
   const e = extractEarnings(text);
-  const nums = [e.rev ? `매출 ${signed(e.rev)}` : null, e.profit ? `이익 ${signed(e.profit)}` : null].filter(Boolean).join(", ");
+  const nums = [e.rev ? `총매출 ${signed(e.rev)}` : null, e.profit ? `${PROFIT_KO[e.profit.kind]} ${signed(e.profit)}` : null].filter(Boolean).join(", ");
   const basis = "(회사 보도자료의 전년 대비 숫자 기준, 시장 예상 대비 아님)";
   if (e.guidance !== 0) {
     return { dir: e.guidance, k: 0.8, numbers: e, reason: `보도자료에 실적 전망을 ${e.guidance > 0 ? "올렸다" : "낮췄다"}는 문장이 있습니다${nums ? `. ${nums}` : ""} ${basis}.` };
@@ -302,9 +384,9 @@ function earningsPart(text) {
     if (one && one.up !== dir > 0) return { dir: 0, k: 0, numbers: e, reason: `${nums}인데 보도자료에는 ${sig.why}이 있어 방향이 엇갈립니다 ${basis}.` };
     return { dir, k: Math.min(0.5, Math.abs(sig.score)), numbers: e, reason: `보도자료 앞부분에 ${sig.why}이 있습니다${nums ? `. ${nums}` : ""} ${basis}.` };
   }
-  if (e.profit) return { dir: e.profit.up ? 1 : -1, k: 0.3, numbers: e, reason: `${nums}. 매출 증감은 찾지 못했습니다 ${basis}.` };
-  if (e.rev) return { dir: 0, k: 0, hold: true, numbers: e, reason: `${nums}만 찾았고 이익 증감은 찾지 못했습니다 ${basis}.` };
-  return { dir: 0, k: 0, hold: true, numbers: e, reason: "실적 공시 자체는 방향이 없습니다. 보도자료 앞부분에서 전년 대비 숫자를 찾지 못했습니다." };
+  if (e.profit) return { dir: e.profit.up ? 1 : -1, k: 0.3, numbers: e, reason: `${nums}. 총매출의 전년 대비 증감은 분명한 문장을 찾지 못했습니다 ${basis}.` };
+  if (e.rev) return { dir: 0, k: 0, hold: true, numbers: e, reason: `${nums}만 찾았고 순이익의 전년 대비 증감은 분명한 문장을 찾지 못했습니다 ${basis}.` };
+  return { dir: 0, k: 0, hold: true, numbers: e, reason: "실적 공시 자체는 방향이 없습니다. 보도자료 앞부분에서 총매출·순이익의 전년 대비 증감이 분명한 문장을 찾지 못했습니다." };
 }
 
 function hitText(hits) {
@@ -316,26 +398,67 @@ function hitText(hits) {
     .join(", ");
 }
 
-function textPart(title, head, lang, what) {
-  const score = lang === "ko" ? lexScoreKo : lexScoreEn;
+function textPart(title, head, lang, what, aliases) {
+  const score = lang === "ko" ? lexScoreKo : (x) => lexScoreEn(x, { aliases });
   const t = score(title);
-  const h = head ? score(String(head).slice(0, 600)) : { score: 0, hits: [] };
+  const h0 = head ? score(String(head).slice(0, 600)) : { score: 0, hits: [], dropped: [] };
+  // 제목은 대개 첫 문단의 첫 줄이다 — 제목에서 센 낱말은 첫 문단에서 다시 세지 않는다
+  const seen = new Set(t.hits.map((x) => x.term));
+  const hHits = h0.hits.filter((x) => !seen.has(x.term));
+  const h = { score: combine(hHits.map((x) => x.w)), hits: hHits };
   if (!title && !head) return { dir: 0, k: 0, hold: true, reason: `${what}은 유형만으로 방향을 알 수 없습니다. 원문 제목을 읽지 못했습니다.` };
   const L = clamp(t.score + 0.6 * h.score);
   const hits = t.hits.concat(h.hits);
+  const dropped = Array.from(new Set((t.dropped ?? []).concat(h0.dropped ?? [])));
+  const dropNote = dropped.length ? ` 주어가 이 회사인지 확인하지 못한 표현(${dropped.slice(0, 2).map((x) => `'${x}'`).join(", ")})은 세지 않았습니다.` : "";
   if (Math.abs(L) + EPS < THRESHOLD.label) {
-    return { dir: 0, k: 0, hold: true, lex: L, reason: hits.length ? `${what}의 제목·첫 문단에서 찾은 표현(${hitText(hits)})이 약하거나 엇갈립니다.` : `${what}의 제목·첫 문단에서 방향을 가리키는 표현을 찾지 못했습니다.` };
+    return { dir: 0, k: 0, hold: true, lex: L, reason: (hits.length ? `${what}의 제목·첫 문단에서 찾은 표현(${hitText(hits)})이 약하거나 엇갈립니다.` : `${what}의 제목·첫 문단에서 방향을 가리키는 표현을 찾지 못했습니다.`) + dropNote };
   }
-  return { dir: L > 0 ? 1 : -1, k: Math.abs(L), lex: L, reason: `${what}의 제목·첫 문단에서 ${hitText(hits)} 표현을 찾았습니다.` };
+  return { dir: L > 0 ? 1 : -1, k: Math.abs(L), lex: L, reason: `${what}의 제목·첫 문단에서 ${hitText(hits)} 표현을 찾았습니다.${dropNote}` };
 }
 
-const RE_TOP = /(chief executive officer|\bceo\b|chief financial officer|\bcfo\b)/;
-const RE_LEAVE = /(resign|step(?:s|ped|ping)? down|terminat|depart|removed|separation from)/;
+/* ───────────── 정기 공시(딱지 대상 아님) ───────────── */
+
+const RE_ROUTINE = [
+  [/(transactions? in (?:own|connection with)[^.]{0,60}(?:share|buy-?back|repurchase)|(?:share|stock) (?:buy-?back|repurchase) program(?:me)?[^.]{0,80}(?:transactions|weekly|status|update|week \d|during the (?:period|week))|transactions? (?:under|in connection with|related to) (?:the |its |our )?(?:share|stock) (?:buy-?back|repurchase)|purchase of own shares|(?:share|stock) (?:buy-?back|repurchase) program(?:me)?[\s\S]{0,900}following transactions (?:have been|were) (?:made|executed|carried out)|repurchased? [\d,.]+ (?:b |a |ordinary |common )?shares[^.]{0,80}(?:during the (?:period|week)|since the (?:announcement|launch|initiation)))/, "자사주 매입 집행 내역 보고"],
+  [/(total (?:number of )?voting rights|trading in [^.]{0,60}shares by (?:board members|executives|management|persons)|persons? discharging managerial responsibilit|director\/pdmr|managers'? transactions|holding\(s\) in company|major shareholder announcement|notification of (?:major )?(?:holdings|interests))/, "지분·내부자 거래 신고"],
+  [/((?:results|resolutions|outcome|minutes) of (?:the )?(?:annual|extraordinary|ordinary) general (?:meeting|shareholders)|annual general meeting[^.]{0,80}(?:resolutions|results|approved|adopted|was held|held on)|notice (?:of|to convene) (?:the )?(?:annual|extraordinary) general meeting|voting results)/, "주주총회 결과·소집 보고"],
+];
+
+/** 매주 내는 자사주 매입 집행 보고, 주총 결과 같은 일상 보고인지 본다. 맞으면 그 이름, 아니면 null */
+export function routineKind(text) {
+  const t = String(text ?? "").toLowerCase().replace(/\s+/g, " ").slice(0, 1500);
+  for (const [re, ko] of RE_ROUTINE) if (re.test(t)) return ko;
+  return null;
+}
+
+const TOP_TITLE = "(?:chief executive officer|chief financial officer|ceo|cfo)";
+const RE_TOP = new RegExp(`\\b${TOP_TITLE}\\b`);
+const RE_LEAVE_WORD = /\b(resign\w*|retir\w*|step(?:s|ped|ping)? down|depart\w*|terminat\w*|removed|separat\w*)\b/;
+// 회사 전체의 CEO·CFO 가 물러난다는 문장만 잡는다: "<떠남> … as/from … (the Company's) Chief Executive Officer" 뒤에 지역·사업부 한정어가 없을 것
+const RE_TOP_LEAVES = new RegExp(`\\b(?:resign\\w*|retir\\w*|step(?:s|ped|ping)? down|depart\\w*|removed|terminat\\w*)\\b[^.;]{0,90}?\\b(?:as|from (?:his|her|their|the) (?:position|role|positions|roles) (?:as|of))\\s(?:the |our |its |the company's |the registrant's )?(?:president and |chairman and |chair and )?(${TOP_TITLE})\\b(.{0,40})`);
+const RE_SCOPE = /^\s*(?:[,–—-]\s*|of\s+(?!the company|the registrant|the corporation)|for\s+)|\b(americas?|emea|apac|asia|europe|international|north america|latin america|region\w*|division|segment|business unit|subsidiar\w+|bank|unit)\b/;
+const RE_SCOPE_BEFORE = /\b(americas?|emea|apac|asia|europe\w*|international|regional|division\w*|segment|business|subsidiar\w+|group|unit|interim|acting|deputy|former|co-)\W+(?:\w+\W+){0,2}$/;
 
 function officerPart(text) {
-  const sentences = String(text ?? "").toLowerCase().split(/(?<=[.!?])\s+/);
-  const left = sentences.some((s) => RE_TOP.test(s) && RE_LEAVE.test(s));
-  if (left) return { dir: -1, k: 0.3, typed: true, reason: "임원 변동 공시(8-K 5.02)에 최고경영자 또는 최고재무책임자의 사임·퇴임 문장이 있습니다." };
+  const plain = "임원 변동 공시(8-K 5.02)입니다.";
+  const sentences = String(text ?? "").toLowerCase().replace(/\s+/g, " ").split(/(?<=[.!?])\s+/);
+  let sure = false;
+  let maybe = false;
+  for (const sen of sentences) {
+    const m = RE_TOP_LEAVES.exec(sen);
+    if (m) {
+      const before = sen.slice(0, m.index + m[0].length - m[2].length - m[1].length);
+      const scoped = RE_SCOPE.test(m[2]) || RE_SCOPE_BEFORE.test(before);
+      const comp = /(compensation|severance plan|change in control|in the event of|if (?:his|her|the executive's) employment|bonus|salary|award)/.test(sen);
+      // 은퇴·후임 지명이 같이 나온 예정된 승계는 악재로 단정하지 않는다
+      const planned = /\bretir\w*/.test(m[0]) || /(succe\w+|has (?:elected|appointed|named)|will be succeeded|transition)/.test(sen);
+      if (!scoped && !comp && !planned) sure = true;
+      else maybe = true;
+    } else if (RE_TOP.test(sen) && RE_LEAVE_WORD.test(sen)) maybe = true;
+  }
+  if (sure) return { dir: -1, k: 0.3, typed: true, reason: "임원 변동 공시(8-K 5.02)에 회사의 최고경영자 또는 최고재무책임자가 사임·해임으로 물러난다는 문장이 있습니다(후임·은퇴 언급 없음)." };
+  if (maybe) return { dir: 0, k: 0, typed: false, hold: true, reason: `${plain} 누가 어떤 사유로 바뀌는지 규칙으로 가리지 못해 방향을 정하지 않았습니다.` };
   return { dir: 0, k: 0, typed: true, reason: "임원 선임·사임 공시(8-K 5.02) 항목은 유형 자체가 중립입니다." };
 }
 
@@ -385,7 +508,11 @@ export function classifyFiling(input) {
   if (input.source === "PRESS") return classifyPress(input);
   const form = String(input.form ?? "");
   const text = [input.title, input.head].filter(Boolean).join(". ");
+  const aliases = input.aliases ?? [];
   const parts = [];
+  // 정기 보고(자사주 집행 내역·주총 결과 등)는 딱지 대상이 아니다. 실적(2.02)·상장(3.01) 항목이 있으면 그쪽이 먼저다.
+  const routine = /^(8-K|6-K)/.test(form) && !(input.items ?? []).some((i) => ["2.02", "3.01", "1.03", "4.02"].includes(String(i))) ? routineKind(text) : null;
+  if (routine) return { type: "routine", typeKo: routine, short: "정기 공시", item: form, score: 0, dir: 0, k: 0, typed: true, hold: false, skip: false, routine: true, reason: `${routine}입니다. 정기적으로 내는 공시라 호재·악재 딱지를 붙이지 않습니다.`, numbers: null, parts: [] };
   if (/^8-K/.test(form)) {
     const items = (input.items ?? []).map((x) => String(x).trim()).filter(Boolean);
     for (const item of items) {
@@ -396,7 +523,7 @@ export function classifyFiling(input) {
       else if (def.officer) parts.push({ ...base, ...officerPart(text) });
       else if (item === "1.02" && (items.includes("1.01") || items.includes("2.03"))) parts.push({ ...base, typed: true, dir: 0, k: 0, reason: "계약 해지(8-K 1.02) 항목이 새 계약 체결·차입 항목과 같이 나왔습니다. 기존 계약을 새 계약으로 바꾼 경우로 보고 중립으로 둡니다." });
       else if (item === "3.01") parts.push({ ...base, ...listingPart(text) });
-      else if (def.text) parts.push({ ...base, typed: false, ...(financingPart(text, `${def.ko}(8-K ${item})`) ?? textPart(input.title, input.head, "en", `${def.ko}(8-K ${item})`)) });
+      else if (def.text) parts.push({ ...base, typed: false, ...(financingPart(text, `${def.ko}(8-K ${item})`) ?? textPart(input.title, input.head, "en", `${def.ko}(8-K ${item})`, aliases)) });
       else if (def.dir !== 0) parts.push({ ...base, typed: true, dir: def.dir, k: def.k, reason: `${def.ko}(8-K ${item}) 항목은 유형 자체가 ${def.dir > 0 ? "호재" : "악재"} 쪽으로 분류됩니다.` });
       else parts.push({ ...base, typed: true, dir: 0, k: 0, reason: `${def.ko}(8-K ${item}) 항목은 유형 자체가 중립입니다.` });
     }
@@ -406,7 +533,7 @@ export function classifyFiling(input) {
     if (!def) return { type: "unknown", typeKo: form, short: form, score: 0, dir: 0, k: 0, typed: false, hold: true, skip: true, reason: "분류 대상이 아닌 양식입니다.", parts: [] };
     const base = { item: form, type: def.type, typeKo: def.ko, short: def.short, rank: 5 };
     if (def.type === "shelf" || def.type === "offering") parts.push({ ...base, ...offeringPart(form, input.head) });
-    else if (def.text) parts.push({ ...base, typed: false, ...textPart(input.title, input.head, "en", `${def.ko}(${form})`) });
+    else if (def.text) parts.push({ ...base, typed: false, ...textPart(input.title, input.head, "en", `${def.ko}(${form})`, aliases) });
     else if (def.dir !== 0) parts.push({ ...base, typed: true, dir: def.dir, k: def.k, reason: `${def.ko}(${form}) 항목은 유형 자체가 ${def.dir > 0 ? "호재" : "악재"} 쪽으로 분류됩니다.` });
     else parts.push({ ...base, typed: true, dir: 0, k: 0, reason: `${def.ko}(${form}) 항목은 유형 자체가 중립입니다.` });
   }
@@ -429,6 +556,7 @@ function mergeParts(parts) {
     type: lead.type,
     typeKo: lead.typeKo,
     short: lead.short,
+    item: lead.item,
     score,
     dir,
     k: Math.abs(score),

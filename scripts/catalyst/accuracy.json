@@ -5,26 +5,42 @@
     "opposite": 0.02,
     "hold": 0.4
   },
-  "pass": true,
-  "all": {
-    "n": 214,
-    "judged": 184,
-    "accuracy": 0.9728,
+  "oosCriteria": {
+    "accuracy": 0.85,
+    "opposite": 0
+  },
+  "pass": false,
+  "inSamplePass": true,
+  "oosPass": false,
+  "oos": {
+    "n": 47,
+    "judged": 26,
+    "accuracy": 0.6154,
     "opposite": 0,
     "oppositeRate": 0,
-    "holdRate": 0.1402,
+    "holdRate": 0.4468,
+    "directionalN": 11,
+    "directionalRecall": 0.2727
+  },
+  "all": {
+    "n": 214,
+    "judged": 182,
+    "accuracy": 0.9725,
+    "opposite": 0,
+    "oppositeRate": 0,
+    "holdRate": 0.1495,
     "directionalN": 58,
-    "directionalRecall": 0.8966
+    "directionalRecall": 0.8793
   },
   "sec": {
     "n": 60,
-    "judged": 47,
-    "accuracy": 0.8936,
+    "judged": 45,
+    "accuracy": 0.8889,
     "opposite": 0,
     "oppositeRate": 0,
-    "holdRate": 0.2167,
+    "holdRate": 0.25,
     "directionalN": 26,
-    "directionalRecall": 0.8846
+    "directionalRecall": 0.8462
   },
   "dart": {
     "n": 154,

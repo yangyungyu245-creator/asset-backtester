@@ -7,7 +7,7 @@ import type { CatalystCard as Card, CatalystStatus, MoversLatest, TickerEvents }
 import { onWatchChange, readWatch } from "@/lib/catalyst/watch";
 import { EMPTY_TEXT, FINAL_CALL_CARD } from "@/lib/catalyst/wording";
 import { CatalystCard, koDay } from "./CatalystCard";
-import { StatusLine } from "./FinalCall";
+import { SourceNote, StatusLine } from "./FinalCall";
 
 function won(man: number) {
   const a = Math.round(man);
@@ -137,6 +137,7 @@ export function HomeBundle() {
       ) : null}
       {status ? <StatusLine updatedAt={status.updatedAt} stale={status.stale} /> : null}
       <p className="text-[12px] text-secondary">{FINAL_CALL_CARD} 딱지는 공시 내용을 규칙으로 분류한 것이며 투자 권유가 아닙니다.</p>
+      <SourceNote />
     </div>
   );
 }

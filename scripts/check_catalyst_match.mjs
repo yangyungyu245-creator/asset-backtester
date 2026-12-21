@@ -11,6 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tradingDayOf } from "./catalyst/lib/sec.mjs";
 import { clusterItems, jaccard } from "./catalyst/lib/cluster.mjs";
+import { isStale, weekdayHoursBetween } from "../lib/catalyst/stale.ts";
 import { buildNameMap, matchCorp, findGap, parseDartRss } from "./catalyst/lib/dart.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,6 +67,14 @@ const items = parseDartRss(xml);
 check("DART RSS 파싱: 2건, 공시번호·회사·제목", items.map((x) => [x.id, x.corp, x.title]), [["20261218000124", "없는회사", "주요사항보고서(유상증자결정)"], ["20261218000123", "삼성전자", "현금ㆍ현물배당결정"]]);
 check("빠짐 감지: 지난번 최신보다 이번 가장 오래된 것이 늦으면 구간을 남긴다", findGap(Date.parse("2026-12-18T06:00:00Z"), items)?.from, "2026-12-18T06:00:00.000Z");
 check("빠짐 감지: 이어지면 null", findGap(Date.parse("2026-12-18T07:33:00Z"), items), null);
+
+// 갱신 지연: 평일 시간으로 36시간 초과
+const T = (iso) => Date.parse(iso);
+check("지연 아님: 금요일 밤 갱신 → 월요일 저녁(주말은 세지 않는다)", isStale(T("2026-12-18T22:40:00Z"), T("2026-12-21T20:00:00Z")), false);
+check("지연 아님: 화요일 아침 갱신 → 수요일 아침(한 번 빠짐)", isStale(T("2026-12-15T07:40:00Z"), T("2026-12-16T09:00:00Z")), false);
+check("지연: 월요일 밤 갱신 → 목요일 밤(평일 사흘)", isStale(T("2026-12-14T22:40:00Z"), T("2026-12-17T22:40:00Z")), true);
+check("지연: 화요일 아침 갱신 → 수요일 밤(평일 하루 반 넘김)", isStale(T("2026-12-15T07:40:00Z"), T("2026-12-16T20:00:00Z")), true);
+check("평일 시간 세기: 금 12시 → 월 12시 = 24시간", weekdayHoursBetween(T("2026-12-18T12:00:00Z"), T("2026-12-21T12:00:00Z")), 24);
 
 console.log(failed ? `\n실패 ${failed}건` : "\n전부 통과");
 process.exit(failed ? 1 : 0);

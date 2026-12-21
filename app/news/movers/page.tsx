@@ -9,8 +9,8 @@ import { EMPTY_TEXT, RULE_TEXT } from "@/lib/catalyst/wording";
 export const revalidate = 900;
 
 export const metadata: Metadata = {
-  title: "오늘 크게 움직인 종목 — 평소 변동의 몇 배였나",
-  description: "하루 변동이 그 종목의 평소 변동보다 2.5배 넘게 컸던 종목을 모으고, 같은 날 반영된 공시가 있으면 함께 보여 줍니다. 미국·한국·일본 약 300종목, 장 마감 뒤 갱신.",
+  title: "가장 최근 거래일에 크게 움직인 종목 — 평소 변동의 몇 배였나",
+  description: "가장 최근 거래일에 하루 변동이 그 종목의 평소 변동보다 2.5배 넘게 컸던 종목을 모으고, 같은 날 반영된 공시가 있으면 함께 보여 줍니다. 미국·한국·일본 약 300종목, 장 마감 뒤 갱신.",
   alternates: { canonical: "/news/movers", types: { "application/rss+xml": "/news/feed.xml" } },
 };
 

@@ -9,14 +9,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import accuracy from "@/scripts/catalyst/accuracy.json";
+import { isStale } from "./stale";
 import type { CalendarData, CatalystCard, CatalystMeta, CatalystStatus, MoversDay, MoversIndex, MoversLatest, TickerEvents } from "./types";
 
 const REPO_RAW = "https://raw.githubusercontent.com/yangyungyu245-creator/asset-backtester";
 const REMOTE_BASES = [process.env.CATALYST_DATA_BASE || `${REPO_RAW}/catalyst-data`, `${REPO_RAW}/main/scripts/catalyst/seed`];
 export const REVALIDATE = 900;
-/** 마지막 갱신이 이보다 오래되면 "갱신 지연"을 띄운다(주말·연휴를 넘길 만큼) */
-const STALE_HOURS = 100;
-
 function localDir() {
   if (process.env.CATALYST_LOCAL_DIR) return process.env.CATALYST_LOCAL_DIR;
   if (process.env.NODE_ENV !== "production") return join(process.cwd(), "scripts", "catalyst", "seed");
@@ -73,7 +71,7 @@ const strip = (cards: CatalystCard[]) => (labelsOn() ? cards : cards.map(hideLab
 export async function getStatus(): Promise<CatalystStatus> {
   const meta = await readData<CatalystMeta>("meta.json");
   const updatedAt = meta?.updatedAt ?? null;
-  const stale = updatedAt ? Date.now() - Date.parse(updatedAt) > STALE_HOURS * 3_600_000 : false;
+  const stale = updatedAt ? isStale(Date.parse(updatedAt), Date.now()) : false;
   return { updatedAt, stale, labelsOn: labelsOn(), secOk: meta?.steps?.sec?.ok ?? true, dartOn: meta?.steps?.dart?.enabled ?? false, phase2: phase2() };
 }
 

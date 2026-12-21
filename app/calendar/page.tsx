@@ -4,7 +4,7 @@ import { koDay, stockHref } from "@/components/catalyst/CatalystCard";
 import { FinalCall, StatusLine } from "@/components/catalyst/FinalCall";
 import { Breadcrumbs } from "@/components/seo/SeoBits";
 import { getCalendar, getStatus } from "@/lib/catalyst/source";
-import { EMPTY_TEXT } from "@/lib/catalyst/wording";
+import { EMPTY_TEXT, ESTIMATE_NOTE, ESTIMATE_TEXT } from "@/lib/catalyst/wording";
 
 export const revalidate = 900;
 
@@ -78,7 +78,7 @@ export default async function CalendarPage() {
         <section className="grid gap-3">
           <h2 className="border-t border-border-strong pt-4 text-[20px] font-semibold text-primary">미국 종목 실적 발표 추정일</h2>
           <p className="max-w-3xl text-[13px] leading-6 text-secondary">
-            지난해 같은 분기에 SEC에 실적 공시(8-K 2.02)를 낸 날에 364일을 더한 <strong className="text-primary">추정</strong> 날짜입니다. 회사가 확정한 날짜가 아니며 며칠씩 어긋날 수 있습니다. 오른쪽 숫자는 지난 네 번의 발표 뒤 첫 거래일 수익률(과거 기록)입니다.
+            SEC 실적 공시(8-K 2.02) 기록으로 만든 <strong className="text-primary">추정</strong> 날짜입니다. 대부분은 {ESTIMATE_TEXT.yoy364}이고, ‘+91일’ 표시가 붙은 종목은 {ESTIMATE_TEXT.q91}입니다. {ESTIMATE_NOTE} 오른쪽 숫자는 지난 네 번의 발표 뒤 첫 거래일 수익률(과거 기록)입니다.
           </p>
           <ul className="grid gap-2">
             {Array.from(byDate.entries()).map(([date, rows]) => (
@@ -91,6 +91,7 @@ export default async function CalendarPage() {
                     <li key={r.ticker} className="flex flex-wrap items-baseline justify-between gap-x-3 text-[13px]">
                       <Link href={stockHref(r.ticker)} className="font-medium text-primary hover:underline">
                         {r.name} <span className="text-secondary">{r.ticker}</span>
+                        {r.basis === "q91" ? <span className="ml-1.5 rounded-full border border-border px-1.5 py-0.5 text-[10px] text-secondary">+91일</span> : null}
                       </Link>
                       <span className="tabular-nums text-secondary">
                         {r.reactions.map((x, i) => (

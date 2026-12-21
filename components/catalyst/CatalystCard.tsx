@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { CatalystCard as Card } from "@/lib/catalyst/types";
-import { CONFIDENCE_TEXT, FINAL_CALL_CARD, HOLD_TEXT, LABEL_TEXT, NO_FILING_TEXT } from "@/lib/catalyst/wording";
-
-const signed = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(d)}%`;
+import { CONFIDENCE_TEXT, FINAL_CALL_CARD, HOLD_TEXT, LABEL_TEXT, NO_FILING_TEXT, ROUTINE_TEXT, UNLINKED_TEXT } from "@/lib/catalyst/wording";
 
 export function koDay(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -15,10 +13,13 @@ export function stockHref(ticker: string) {
 
 /** 딱지: 색만으로 구분하지 않게 글자를 같이 쓴다 */
 function Badge({ card, labelsOn }: { card: Card; labelsOn: boolean }) {
-  if (!labelsOn) return null;
   const base = "inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] font-semibold";
-  if (card.label == null) return <span className={`${base} border-border text-secondary`}>{NO_FILING_TEXT}</span>;
-  if (card.hold) return <span className={`${base} border-border text-secondary`}>{HOLD_TEXT}</span>;
+  if (card.status === "unlinked") return <span className={`${base} border-border text-secondary`}>{UNLINKED_TEXT[card.market]}</span>;
+  if (card.status === "none") return <span className={`${base} border-border text-secondary`}>{NO_FILING_TEXT}</span>;
+  if (card.status === "routine") return <span className={`${base} border-border text-secondary`}>{ROUTINE_TEXT}</span>;
+  // 공시가 있는지 없는지는 사실이라 딱지 표시를 꺼도 보여 준다. 호재·악재·보류 판정만 가린다.
+  if (!labelsOn) return null;
+  if (card.status === "hold" || card.label == null) return <span className={`${base} border-border text-secondary`}>{HOLD_TEXT}</span>;
   const tone = card.label === "good" ? "border-up text-up" : card.label === "bad" ? "border-down text-down" : "border-border-strong text-primary";
   return (
     <span className={`${base} ${tone}`}>
@@ -29,7 +30,9 @@ function Badge({ card, labelsOn }: { card: Card; labelsOn: boolean }) {
 }
 
 export function CatalystCard({ card, labelsOn, linkTicker = true, compact = false }: { card: Card; labelsOn: boolean; linkTicker?: boolean; compact?: boolean }) {
-  const up = card.r >= 0;
+  // 화살표와 색은 화면에 찍히는 글자의 부호를 따른다(반올림해 0.0%면 화살표 없음)
+  const up = card.text.r.startsWith("+");
+  const flat = !up && !card.text.r.startsWith("−");
   return (
     <article className="min-w-0 rounded-2xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -50,17 +53,18 @@ export function CatalystCard({ card, labelsOn, linkTicker = true, compact = fals
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-card-subtle px-2 py-2">
           <dt className="text-[10px] text-secondary">하루 변동</dt>
-          <dd className={`text-[15px] font-bold tabular-nums ${up ? "text-up" : "text-down"}`}>
-            {up ? "▲" : "▼"} {signed(card.r)}
+          <dd className={`text-[15px] font-bold tabular-nums ${flat ? "text-primary" : up ? "text-up" : "text-down"}`}>
+            {flat ? "" : up ? "▲ " : "▼ "}
+            {card.text.r}
           </dd>
         </div>
         <div className="rounded-xl bg-card-subtle px-2 py-2">
           <dt className="text-[10px] text-secondary">평소의 몇 배</dt>
-          <dd className="text-[15px] font-bold tabular-nums text-primary">{Math.abs(card.z).toFixed(1)}배</dd>
+          <dd className="text-[15px] font-bold tabular-nums text-primary">{card.text.z}</dd>
         </div>
         <div className="rounded-xl bg-card-subtle px-2 py-2">
-          <dt className="text-[10px] text-secondary">시장 대비</dt>
-          <dd className="text-[15px] font-bold tabular-nums text-primary">{card.excess == null ? "—" : `${signed(card.excess)}p`}</dd>
+          <dt className="text-[10px] text-secondary">시장 대비(베타 조정)</dt>
+          <dd className="text-[15px] font-bold tabular-nums text-primary">{card.text.excess ?? "—"}</dd>
         </div>
       </dl>
       <div className="mt-3 grid gap-1.5 text-[13px] leading-6 text-secondary">
@@ -69,7 +73,7 @@ export function CatalystCard({ card, labelsOn, linkTicker = true, compact = fals
         ))}
         {labelsOn && card.reason ? (
           <p>
-            <span className="font-semibold text-primary">딱지 근거</span> {card.reason}
+            <span className="font-semibold text-primary">{card.status === "labeled" ? "딱지 근거" : "분류 메모"}</span> {card.reason}
           </p>
         ) : null}
         <p>

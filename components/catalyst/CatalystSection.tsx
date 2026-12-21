@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalystStatus, TickerEvents } from "@/lib/catalyst/types";
-import { EMPTY_TEXT, FINAL_CALL_CARD } from "@/lib/catalyst/wording";
+import { EMPTY_TEXT, ESTIMATE_NOTE, ESTIMATE_TEXT, FINAL_CALL_CARD } from "@/lib/catalyst/wording";
 import { CatalystCard, koDay } from "./CatalystCard";
-import { StatusLine } from "./FinalCall";
+import { SourceNote, StatusLine } from "./FinalCall";
 import { WatchButton } from "./WatchButton";
 
 type Payload = { status: CatalystStatus; events: Record<string, TickerEvents> };
@@ -61,7 +61,7 @@ export function CatalystSection({ ticker, name }: { ticker: string; name: string
                 다음 실적 발표 추정일 {koDay(e.next)} <span className="font-normal text-secondary">(추정)</span>
               </p>
               <p>
-                {e.basis === "yoy364" ? `지난해 같은 분기 발표일(${koDay(e.from)})에 364일을 더한 날짜입니다.` : `직전 발표일(${koDay(e.from)})에 91일을 더한 날짜입니다.`} 회사가 확정한 날짜가 아닙니다.
+                {ESTIMATE_TEXT[e.basis]}입니다(기준이 된 발표일 {koDay(e.from)}). {ESTIMATE_NOTE}
               </p>
               {e.reactions.length ? (
                 <p className="mt-1">
@@ -79,7 +79,7 @@ export function CatalystSection({ ticker, name }: { ticker: string; name: string
           ) : null}
           <p className="text-[12px] text-secondary">
             <Link href="/news/movers" className="font-semibold text-brand">
-              오늘 크게 움직인 종목 →
+              가장 최근 거래일에 크게 움직인 종목 →
             </Link>
             <span className="mx-2">·</span>
             <Link href="/calendar" className="font-semibold text-brand">
@@ -88,6 +88,7 @@ export function CatalystSection({ ticker, name }: { ticker: string; name: string
             <span className="mx-2">·</span>
             {FINAL_CALL_CARD}
           </p>
+          <SourceNote />
         </div>
       ) : null}
     </section>
