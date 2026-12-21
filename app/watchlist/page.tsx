@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCall } from "@/components/catalyst/FinalCall";
 import { WatchlistView } from "@/components/catalyst/WatchlistView";
+import { getStatus } from "@/lib/catalyst/source";
 import { Breadcrumbs } from "@/components/seo/SeoBits";
 
 export const metadata: Metadata = {
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function WatchlistPage() {
+export const revalidate = 900;
+
+export default async function WatchlistPage() {
+  const status = await getStatus();
   return (
     <article className="grid grid-cols-1 gap-10 py-2 sm:py-6">
       <Breadcrumbs items={[{ name: "관심 종목", href: "/watchlist" }]} />
@@ -25,7 +29,7 @@ export default function WatchlistPage() {
         </p>
       </header>
       <WatchlistView />
-      <FinalCall />
+      <FinalCall labelsOn={status.labelsOn} />
     </article>
   );
 }

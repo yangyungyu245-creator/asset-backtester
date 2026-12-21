@@ -15,7 +15,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { RULES, dailyReturns, moveStats, excessStats, isMover, isWatch, marketDay } from "./lib/detect.mjs";
 import { secStats, loadCikMap, fetchFilings, fetchFilingText, filingUrl, tradingDayOf } from "./lib/sec.mjs";
-import { classifyFiling, scoreEvent } from "./lib/classify.mjs";
+import { classifyFiling, scoreEvent, revKo } from "./lib/classify.mjs";
 import { clusterItems } from "./lib/cluster.mjs";
 import { titleLine, numbersLine, filingLine, reactionLine, caveatLine, searchLinks, forbiddenIn, displayNumbers, pctText } from "./lib/copy.mjs";
 import { earningsReleases, estimateNext, pastReactions, macroEvents, addDays } from "./lib/calendar.mjs";
@@ -24,7 +24,7 @@ import { dartEnabled, fetchDartRss, buildNameMap, matchCorp, findGap } from "./l
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
-export const ENGINE_VERSION = "2026-12-22.2";
+export const ENGINE_VERSION = "2026-12-22.3";
 const KEEP_DATES = 60;
 const EVENT_DAYS = 30;
 const CARDS_PER_TICKER = 8;
@@ -168,7 +168,7 @@ async function runClose() {
             textFetched += 1;
           }
           const c = classifyFiling({ source: "SEC", form: r.form, items: r.items, title: text.title, head: text.head, aliases: [res.name, t].filter(Boolean) });
-          result = { type: c.type, typeKo: c.typeKo, short: c.short, score: c.score, dir: c.dir, k: c.k, typed: c.typed, hold: c.hold, skip: c.skip, reason: c.reason, routine: Boolean(c.routine), numbers: c.numbers && (c.numbers.rev || c.numbers.profit) ? { rev: c.numbers.rev && { up: c.numbers.rev.up, pct: c.numbers.rev.pct }, profit: c.numbers.profit && { up: c.numbers.profit.up, pct: c.numbers.profit.pct, kind: c.numbers.profit.kind } } : null, lead: c.item ?? r.form, textFrom: text.from };
+          result = { type: c.type, typeKo: c.typeKo, short: c.short, score: c.score, dir: c.dir, k: c.k, typed: c.typed, hold: c.hold, skip: c.skip, reason: c.reason, routine: Boolean(c.routine), numbers: c.numbers && (c.numbers.rev || c.numbers.profit) ? { rev: c.numbers.rev && { up: c.numbers.rev.up, pct: c.numbers.rev.pct, name: revKo(c.numbers.rev) }, profit: c.numbers.profit && { up: c.numbers.profit.up, pct: c.numbers.profit.pct, kind: c.numbers.profit.kind } } : null, lead: c.item ?? r.form, textFrom: text.from };
           classified[r.accession] = result;
         }
         if (result.skip) continue;
@@ -244,7 +244,7 @@ async function runClose() {
         .map((x) => ({ ticker: x, name: nameOf(x), r: round(statsBy[x][date].r, 6), text: pctText(round(statsBy[x][date].r, 6)) }));
     }
     const filingView = leadFiling
-      ? { source: leadFiling.dart ? "DART" : "SEC", short: leadFiling.result.short, typeKo: leadFiling.result.typeKo, formText: leadFiling.dart ? "공시" : /^8-K/.test(leadFiling.form) ? `8-K ${leadFiling.result.lead}` : leadFiling.form, session: leadFiling.session, localDate: leadFiling.localDate, count: reps.length, numbers: leadFiling.result.numbers, routine: Boolean(leadFiling.result.routine) }
+      ? { source: leadFiling.dart ? "DART" : "SEC", short: leadFiling.result.short, typeKo: leadFiling.result.typeKo, formText: leadFiling.dart ? "공시" : /^8-K/.test(leadFiling.form) && (leadFiling.items ?? []).length ? `8-K ${leadFiling.items.join("·")}` : leadFiling.form, session: leadFiling.session, localDate: leadFiling.localDate, count: reps.length, numbers: leadFiling.result.numbers, routine: Boolean(leadFiling.result.routine) }
       : null;
     const dilutive = reps.some((f) => ["unregistered_sale", "shelf", "offering"].includes(f.result.type) && f.result.dir < 0);
     const card = {
@@ -277,6 +277,8 @@ async function runClose() {
       reaction: react.text,
       contrary: react.contrary,
       caveat: caveatLine({ label, hold, contrary: react.contrary, marketDay: md ? md.dir ?? "mixed" : null, coMovers: co, filing: filingView, dilutive, market: m, dartEnabled: dartOn, routine: routineOnly }),
+      // 딱지 표시를 껐을 때 화면·피드가 대신 쓰는 문장(판정에 관한 말이 없다)
+      plain: { caveat: caveatLine({ plain: true, marketDay: md ? md.dir ?? "mixed" : null, coMovers: co, filing: filingView, market: m, dartEnabled: dartOn, routine: routineOnly }) },
       marketDay: md?.dir ?? (md ? "mixed" : null),
       sources: reps.map((f) => ({ src: f.dart ? "DART" : "SEC", form: f.form, items: f.items, url: f.dart ? f.url : filingUrl(f.cik, f.accession), acceptedAt: f.acceptedAt, session: f.session })),
       coMovers: co,

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DEFAULTS, fireDday, KEY, localToday, type FireDday as Dday, type Inputs } from "@/lib/fire/simulate";
 import type { CatalystCard as Card, CatalystStatus, MoversLatest, TickerEvents } from "@/lib/catalyst/types";
 import { onWatchChange, readWatch } from "@/lib/catalyst/watch";
-import { EMPTY_TEXT, FINAL_CALL_CARD } from "@/lib/catalyst/wording";
+import { EMPTY_TEXT, FINAL_CALL_CARD, HOME_NOTE_OFF, HOME_NOTE_ON } from "@/lib/catalyst/wording";
 import { CatalystCard, koDay } from "./CatalystCard";
 import { SourceNote, StatusLine } from "./FinalCall";
 
@@ -136,7 +136,7 @@ export function HomeBundle() {
         </div>
       ) : null}
       {status ? <StatusLine updatedAt={status.updatedAt} stale={status.stale} /> : null}
-      <p className="text-[12px] text-secondary">{FINAL_CALL_CARD} 딱지는 공시 내용을 규칙으로 분류한 것이며 투자 권유가 아닙니다.</p>
+      <p className="text-[12px] text-secondary">{FINAL_CALL_CARD} {status?.labelsOn ? HOME_NOTE_ON : HOME_NOTE_OFF}</p>
       <SourceNote />
     </div>
   );

@@ -5,7 +5,7 @@ import { CatalystCard, koDay } from "./CatalystCard";
 
 const MARKET_KO: Record<Market, string> = { us: "미국", kr: "한국", jp: "일본" };
 const ORDER: Market[] = ["us", "kr", "jp"];
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(2)}%`;
+import { signedPct } from "@/lib/catalyst/format";
 
 export function MarketBlocks({ markets, status }: { markets: Partial<Record<Market, MarketBlock>>; status: CatalystStatus }) {
   return (
@@ -20,7 +20,7 @@ export function MarketBlocks({ markets, status }: { markets: Partial<Record<Mark
               </h2>
               <p className="mt-1 text-[13px] leading-6 text-secondary">
                 큰 움직임 {b.detected}종목 · 그중 공시가 연결된 종목 {b.explained}개
-                {b.bench ? ` · 같은 날 ${b.bench.name} ${signed(b.bench.r)}` : ""}
+                {b.bench ? ` · 같은 날 ${b.bench.name} ${signedPct(b.bench.r, 2)}` : ""}
               </p>
               {b.marketDay ? (
                 <p className="mt-2 rounded-xl bg-card-subtle px-4 py-3 text-[13px] leading-6 text-primary">

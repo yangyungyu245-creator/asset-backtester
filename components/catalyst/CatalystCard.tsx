@@ -18,7 +18,7 @@ function Badge({ card, labelsOn }: { card: Card; labelsOn: boolean }) {
   if (card.status === "none") return <span className={`${base} border-border text-secondary`}>{NO_FILING_TEXT}</span>;
   if (card.status === "routine") return <span className={`${base} border-border text-secondary`}>{ROUTINE_TEXT}</span>;
   // 공시가 있는지 없는지는 사실이라 딱지 표시를 꺼도 보여 준다. 호재·악재·보류 판정만 가린다.
-  if (!labelsOn) return null;
+  if (!labelsOn || card.status === "filed") return null;
   if (card.status === "hold" || card.label == null) return <span className={`${base} border-border text-secondary`}>{HOLD_TEXT}</span>;
   const tone = card.label === "good" ? "border-up text-up" : card.label === "bad" ? "border-down text-down" : "border-border-strong text-primary";
   return (

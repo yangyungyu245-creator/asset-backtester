@@ -13,6 +13,10 @@ import { fileURLToPath } from "node:url";
 import { FORBIDDEN, forbiddenIn, titleLine, numbersLine, filingLine, reactionLine, caveatLine, pctText, ppText, displayNumbers, searchLinks } from "./catalyst/lib/copy.mjs";
 import { EVENT_TYPES, classifyFiling } from "./catalyst/lib/classify.mjs";
 import * as W from "../lib/catalyst/wording.ts";
+import { signedPct } from "../lib/catalyst/format.ts";
+import { hideLabels } from "../lib/catalyst/hide.ts";
+
+const JUDGE = /호재|악재|딱지|보류|근거가 약|고르지 않/;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -88,7 +92,7 @@ const badReason = reasons.filter((x) => x && forbiddenIn(x));
 check("분류 근거 문장에 금지어 없음", badReason.length === 0, badReason.length ? badReason[0] : `${reasons.filter(Boolean).length}문장`);
 
 // 4. 고정 문구
-const fixed = [W.FINAL_CALL_PAGE, W.FINAL_CALL_CARD, ...W.LIMITS, W.SOURCE_LINE, W.CURRENCY_LINE, W.RULE_TEXT, W.EXCESS_NOTE, W.SHORT_NOTICE, W.ESTIMATE_NOTE, W.ROUTINE_TEXT, ...Object.values(W.ESTIMATE_TEXT), ...Object.values(W.UNLINKED_TEXT), ...Object.values(W.EMPTY_TEXT), ...Object.values(W.LABEL_TEXT), W.HOLD_TEXT, W.NO_FILING_TEXT, ...Object.values(W.CONFIDENCE_TEXT)];
+const fixed = [W.FINAL_CALL_PAGE, W.FINAL_CALL_PAGE_OFF, W.FINAL_CALL_PAGE_CALENDAR, W.HOME_NOTE_ON, W.HOME_NOTE_OFF, W.FINAL_CALL_CARD, ...W.LIMITS_LABELS, ...W.LIMITS, W.SOURCE_LINE, W.CURRENCY_LINE, W.RULE_TEXT, W.EXCESS_NOTE, W.SHORT_NOTICE, W.ESTIMATE_NOTE, W.ROUTINE_TEXT, ...Object.values(W.ESTIMATE_TEXT), ...Object.values(W.UNLINKED_TEXT), ...Object.values(W.EMPTY_TEXT), ...Object.values(W.LABEL_TEXT), W.HOLD_TEXT, W.NO_FILING_TEXT, ...Object.values(W.CONFIDENCE_TEXT)];
 const badFixed = fixed.filter((x) => forbiddenIn(x));
 check("고정 문구(wording.ts)에 금지어 없음", badFixed.length === 0, badFixed[0] ?? `${fixed.length}개`);
 check("최종 판단 문구(페이지 끝): 본인 판단·투자 권유 아님", /최종 판단/.test(W.FINAL_CALL_PAGE) && /본인/.test(W.FINAL_CALL_PAGE) && /투자 권유가 아닙니다/.test(W.FINAL_CALL_PAGE));
@@ -124,6 +128,9 @@ if (existsSync(seed)) {
   const mismatch = [];
   const zero = [];
   const forms = [];
+  const leads = [];
+  const nextDay = [];
+  const leak = [];
   const status = [];
   const all = [];
   for (const f of readdirSync(seed)) {
@@ -157,9 +164,24 @@ if (existsSync(seed)) {
     if (c.bench && c.text.bench && !c.lines[0].includes(c.text.bench)) mismatch.push(`${c.id}: 지수 ${c.text.bench} 없음`);
     for (const co of c.coMovers) if (co.text !== pctText(co.r)) mismatch.push(`${c.id}: 연관 ${co.ticker}`);
     // 공시 양식 표기: 설명 줄과 근거 문장이 서로 다른 8-K 항목을 가리키면 안 된다(엇갈림 설명은 여러 항목을 든다)
-    const a8 = (c.lines[1].match(/8-K \d\.\d\d/g) ?? [])[0];
-    const b8 = c.reason && !/방향이 엇갈려/.test(c.reason) ? (c.reason.match(/8-K \d\.\d\d/g) ?? []) : [];
-    if (a8 && b8.length && !b8.includes(a8)) forms.push(`${c.id}: ${a8} vs ${b8.join(",")}`);
+    // 설명 줄은 접수된 항목 번호를 전부 적고, 근거 문장이 드는 항목은 그 안에 있어야 한다
+    const listed = c.lines[1].match(/\d\.\d\d/g) ?? [];
+    const cited = (c.reason ?? "").match(/8-K (\d\.\d\d)/g) ?? [];
+    for (const x of cited) if (listed.length && !listed.includes(x.slice(4))) forms.push(`${c.id}: 근거의 ${x} 가 설명 줄(${listed.join("·")})에 없음`);
+    const first8k = c.sources.find((x) => /^8-K/.test(x.form));
+    if (c.sources.length === 1 && first8k && c.status !== "routine") {
+      const want = first8k.items.filter((i) => EVENT_TYPES.sec8k[i] && !EVENT_TYPES.sec8k[i].skip);
+      if (first8k.items.some((i) => !listed.includes(i))) forms.push(`${c.id}: 항목 ${first8k.items.join("·")} 중 빠진 것이 있음 (${c.lines[1].slice(0, 60)})`);
+      // 대표 항목: 항목 번호만으로 정한다. 임원 변동(5.02)은 공정공시(7.01)·기타(8.01)보다 앞
+      const rankOf = (i) => (i === "5.02" ? 6.5 : EVENT_TYPES.sec8k[i].rank);
+      const top = want.slice().sort((a, b) => rankOf(a) - rankOf(b))[0];
+      if (top && !c.title.includes(EVENT_TYPES.sec8k[top].short)) leads.push(`${c.id}: 제목 '${c.title}' ← 대표 항목 ${top}(${EVENT_TYPES.sec8k[top].short})`);
+    }
+    if (/다음 날/.test(c.title)) nextDay.push(c.id);
+    // 딱지 표시를 껐을 때 화면·피드·알림에 나가는 글에 판정에 관한 말이 없어야 한다
+    const h = hideLabels(c);
+    const offText = [h.title, ...h.lines, h.caveat, h.reaction, h.reason ?? "", h.contrary ?? ""].join(" ");
+    if (JUDGE.test(offText) || h.label !== null || h.hold || ["labeled", "hold"].includes(h.status)) leak.push(`${c.id}: ${(offText.match(JUDGE) ?? [h.status])[0]} ← ${h.caveat}`);
     // 딱지 칸 상태
     const want = c.sources.length ? null : c.market === "us" ? "none" : "unlinked";
     if (want && c.status !== want) status.push(`${c.id}: ${c.status} (기대 ${want})`);
@@ -170,7 +192,10 @@ if (existsSync(seed)) {
   check("초기 데이터 카드마다 단서 문장이 있다", noCaveat === 0, `${n}장`);
   check("카드 안의 같은 숫자가 어디서나 같은 글자다(제목·칸·설명·반응)", mismatch.length === 0, mismatch[0] ?? `${n}장`);
   check("−0.0% 표기 없음", zero.length === 0, zero[0] ?? "");
-  check("한 카드의 공시 양식 표기가 서로 같다", forms.length === 0, forms[0] ?? "");
+  check("공시 설명 줄에 접수된 항목 번호가 전부 있고 근거 문장의 항목이 그 안에 있다", forms.length === 0, forms[0] ?? "");
+  check("대표 항목 순서가 일관된다(5.02가 7.01·8.01보다 앞)", leads.length === 0, leads[0] ?? "");
+  check("제목에 '다음 날' 대신 '다음 거래일'", nextDay.length === 0, nextDay[0] ?? "");
+  check("딱지를 끈 카드에 판정(호재·악재·보류·딱지)에 관한 말이 없다", leak.length === 0, leak[0] ?? `${n}장`);
   check("딱지 칸 상태: 미국은 공시 없음, 국내·일본은 공시 미연결, 정기 공시에는 딱지 없음", status.length === 0, status[0] ?? "");
   // 집계와 실제 파일
   const meta = JSON.parse(readFileSync(join(seedRoot, "meta.json"), "utf8"));
@@ -179,6 +204,31 @@ if (existsSync(seed)) {
   const cal = JSON.parse(readFileSync(join(seedRoot, "calendar.json"), "utf8"));
   check("달력의 추정 방식 값은 yoy364·q91 뿐", cal.earnings.every((e) => ["yoy364", "q91"].includes(e.basis)), `q91 ${cal.earnings.filter((e) => e.basis === "q91").length}건`);
 } else console.log("건너뜀  초기 데이터(seed)가 없다");
+
+// 숫자 표기 함수는 한 곳(lib/catalyst/format.ts)뿐이다
+{
+  const eq = (name, got, want) => check(name, got === want, `${got} / 기대 ${want}`);
+  eq("signedPct: 반올림해 0이면 부호 없음(−0.0004)", signedPct(-0.0004), "0.0%");
+  eq("signedPct: 반올림해 0이면 부호 없음(+0.0004)", signedPct(0.0004), "0.0%");
+  eq("signedPct: 음수", signedPct(-0.0665), "−6.7%");
+  eq("signedPct: 양수 두 자리", signedPct(0.01234, 2), "+1.23%");
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? (["node_modules", ".next"].includes(d.name) ? [] : walk(join(dir, d.name))) : /\.(ts|tsx)$/.test(d.name) ? [join(dir, d.name)] : []));
+  const root = join(HERE, "..");
+  const files = [...walk(join(root, "components", "catalyst")), ...walk(join(root, "lib", "catalyst")), ...walk(join(root, "app", "news")), ...walk(join(root, "app", "calendar")), ...walk(join(root, "app", "calendar.ics")), ...walk(join(root, "app", "watchlist")), ...walk(join(root, "app", "api", "catalyst"))];
+  const copies = files.filter((f) => !/format\.ts$/.test(f) && /(const|function)\s+signed\b|\? "\+" : .{0,30}"−"/.test(readFileSync(f, "utf8")));
+  check("화면 코드에 부호 붙이는 함수 사본이 없다", copies.length === 0, copies[0] ?? `${files.length}개 파일`);
+  // 달력·종목 통계에 실제로 나가는 값
+  const cal = JSON.parse(readFileSync(join(HERE, "catalyst", "seed", "calendar.json"), "utf8"));
+  const calTexts = cal.earnings.flatMap((e) => e.reactions.map((x) => signedPct(x.r)));
+  check("달력 화면 숫자에 −0.0%·+0.0% 없음", !calTexts.some((t) => /[+−]0\.0%/.test(t)), `${calTexts.length}칸`);
+  const stats = JSON.parse(readFileSync(join(root, "lib", "seo", "generated", "event-stats.json"), "utf8"));
+  const statTexts = [];
+  for (const v of Object.values(stats.tickers ?? stats)) for (const row of Object.values(v ?? {})) if (row && typeof row === "object" && "med5" in row) statTexts.push(signedPct(row.med5), signedPct(row.med20));
+  check("종목 통계 표 숫자에 −0.0%·+0.0% 없음", statTexts.length > 0 && !statTexts.some((t) => /[+−]0\.0%/.test(t)), `${statTexts.length}칸`);
+}
+// 꺼진 상태 문구
+check("꺼진 상태 문구에 딱지 이야기가 없고 최종 판단은 남는다", !/딱지|호재|악재/.test(W.FINAL_CALL_PAGE_OFF + W.FINAL_CALL_PAGE_CALENDAR + W.HOME_NOTE_OFF + W.LIMITS.join(" ")) && /최종 판단/.test(W.FINAL_CALL_PAGE_OFF) && /최종 판단/.test(W.FINAL_CALL_PAGE_CALENDAR) && /본인/.test(W.FINAL_CALL_PAGE_OFF));
+check("모든 화면이 FinalCall 에 상태값을 넘긴다", ["app/watchlist/page.tsx", "app/calendar/page.tsx", "app/news/movers/page.tsx", "app/news/movers/[date]/page.tsx"].every((f) => !/<FinalCall\s*\/>/.test(src(f)) && /<FinalCall labelsOn=\{status\.labelsOn\}/.test(src(f))) && /HOME_NOTE_OFF/.test(src("components/catalyst/HomeBundle.tsx")));
 
 console.log(`\n금지어 정규식: ${FORBIDDEN}`);
 console.log(failed ? `실패 ${failed}건` : "전부 통과");

@@ -32,10 +32,10 @@ export function koMonthDay(iso) {
 
 const SESSION_KO = { pre: "개장 전", regular: "장중", after: "장 마감 뒤", closed: "휴장일에" };
 
-/** 제목: {이름} {사건유형 짧은말} {당일/다음 날} {±r%} / 공시 없음: {이름} {±r%}, 평소의 {|Z|}배 */
+/** 제목: {이름} {사건유형 짧은말} {당일/다음 거래일} {±r%} / 공시 없음: {이름} {±r%}, 평소의 {|Z|}배 */
 export function titleLine({ name, r, z, filing }) {
   if (filing) {
-    const when = filing.session === "after" || filing.session === "closed" ? "다음 날" : "당일";
+    const when = filing.session === "after" || filing.session === "closed" ? "다음 거래일" : "당일";
     return `${name} ${filing.short} ${when} ${pctText(r)}`;
   }
   return `${name} ${pctText(r)}, 평소의 ${timesText(z)}`;
@@ -65,7 +65,7 @@ export function filingLine({ filing, market, dartEnabled }) {
 
 function numbersNote(n) {
   const bits = [];
-  if (n.rev) bits.push(`총매출 ${n.rev.up ? "+" : "−"}${n.rev.pct}%`);
+  if (n.rev) bits.push(`${n.rev.name ?? "매출"} ${n.rev.up ? "+" : "−"}${n.rev.pct}%`);
   if (n.profit) bits.push(`${n.profit.kind === "eps" ? "주당순이익" : "순이익"} ${n.profit.up ? "+" : "−"}${n.profit.pct}%`);
   return bits.length ? ` 보도자료 기준 전년 대비 ${bits.join(", ")}.` : "";
 }
@@ -84,7 +84,13 @@ export function reactionLine({ r, excess, ze, label, hold }) {
 }
 
 /** 단서 문장(균형, 반드시 하나) */
-export function caveatLine({ label, hold, contrary, marketDay, coMovers, filing, dilutive, market, dartEnabled, routine }) {
+export function caveatLine({ label, hold, contrary, marketDay, coMovers, filing, dilutive, market, dartEnabled, routine, plain = false }) {
+  // plain: 딱지 표시를 껐을 때 쓰는 단서 문장. 판정(호재·악재·보류)에 관한 말을 하지 않는다.
+  if (plain) {
+    if (marketDay) return `시장 전체가 크게 ${marketDay === "down" ? "떨어진" : marketDay === "up" ? "오른" : "움직인"} 날이라, 이 종목만의 소식으로 보기 어렵습니다.`;
+    if (coMovers && coMovers.length >= 2) return `같은 날 같은 방향으로 크게 움직인 연관 종목이 ${coMovers.length}개 있습니다(${coMovers.slice(0, 3).map((c) => c.name).join(", ")}).`;
+    if (filing) return routine ? "정기적으로 내는 공시입니다. 공시 원문을 직접 확인해 주세요." : "공시 원문을 직접 확인해 주세요.";
+  }
   if (contrary) return `${contrary}였습니다. 딱지는 공시 내용만 보고 붙인 것입니다.`;
   if (marketDay) return `시장 전체가 크게 ${marketDay === "down" ? "떨어진" : marketDay === "up" ? "오른" : "움직인"} 날이라, 이 종목만의 소식으로 보기 어렵습니다.`;
   if (label === "good" && !hold && dilutive) return "같은 날 주식 수가 늘 수 있는 공시도 함께 나왔습니다.";

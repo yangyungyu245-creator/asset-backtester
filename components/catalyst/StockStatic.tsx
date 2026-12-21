@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getEventStats, getRelated, holdingsAsOf, type StatRow } from "@/lib/catalyst/static";
 import { stockHref } from "./CatalystCard";
 
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
+import { signedPct } from "@/lib/catalyst/format";
 const share = (v: number) => `${Math.round(v * 100)}%`;
 const BENCH = { SPY: "S&P500(SPY)", "069500.KS": "코스피200(KODEX 200)" } as Record<string, string>;
 
@@ -13,10 +13,10 @@ function Row({ label, s }: { label: string; s: StatRow }) {
       <th scope="row" className="py-2.5 pr-3 text-left font-medium text-primary">{label}</th>
       <td className="py-2.5 pr-3 text-right tabular-nums">{s.n}번</td>
       <td className="py-2.5 pr-3 text-right tabular-nums">
-        {signed(s.med5)} <span className="text-secondary">({share(s.up5)})</span>
+        {signedPct(s.med5)} <span className="text-secondary">({share(s.up5)})</span>
       </td>
       <td className="py-2.5 text-right tabular-nums">
-        {signed(s.med20)} <span className="text-secondary">({share(s.up20)})</span>
+        {signedPct(s.med20)} <span className="text-secondary">({share(s.up20)})</span>
       </td>
     </tr>
   );

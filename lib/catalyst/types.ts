@@ -21,7 +21,8 @@ export type CatalystCard = {
   /** 화면에 찍는 숫자 글자. 파이프라인이 원값에서 한 번만 반올림해 만든다 */
   text: { r: string; z: string; excess: string | null; sigma: string; bench: string | null };
   /** 딱지 칸: 딱지 / 판단 보류 / 정기 공시 / 공시 없음(찾아봤는데 없음) / 공시 미연결(찾아보지 않은 시장) */
-  status: "labeled" | "hold" | "routine" | "none" | "unlinked";
+  /** filed: 공시는 있지만 판정을 보여 주지 않는 상태(딱지 표시를 껐을 때) */
+  status: "labeled" | "hold" | "routine" | "none" | "unlinked" | "filed";
   label: Label | null;
   hold: boolean;
   confidence: "high" | "mid" | "low" | null;
@@ -34,6 +35,8 @@ export type CatalystCard = {
   reaction: string;
   contrary: string | null;
   caveat: string;
+  /** 딱지 표시를 껐을 때 쓰는 문장(판정에 관한 말이 없다) */
+  plain?: { caveat: string };
   marketDay: string | null;
   sources: CatalystSource[];
   coMovers: { ticker: string; name: string; r: number; text: string }[];

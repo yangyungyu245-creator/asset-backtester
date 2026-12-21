@@ -8,6 +8,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { hideLabels } from "./hide";
 import accuracy from "@/scripts/catalyst/accuracy.json";
 import { isStale } from "./stale";
 import type { CalendarData, CatalystCard, CatalystMeta, CatalystStatus, MoversDay, MoversIndex, MoversLatest, TickerEvents } from "./types";
@@ -60,10 +61,6 @@ export function phase2() {
     press: process.env.CATALYST_SRC_PRESS === "1",
     push: process.env.CATALYST_PUSH === "1",
   };
-}
-
-export function hideLabels<T extends CatalystCard>(card: T): T {
-  return { ...card, label: null, hold: false, confidence: null, score: null, reason: null, contrary: null, caveat: card.contrary ? "공시 원문을 직접 확인해 주세요." : card.caveat };
 }
 
 const strip = (cards: CatalystCard[]) => (labelsOn() ? cards : cards.map(hideLabels));

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { koDay, stockHref } from "@/components/catalyst/CatalystCard";
+import { roundedSign, signedPct } from "@/lib/catalyst/format";
 import { FinalCall, StatusLine } from "@/components/catalyst/FinalCall";
 import { Breadcrumbs } from "@/components/seo/SeoBits";
 import { getCalendar, getStatus } from "@/lib/catalyst/source";
@@ -15,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 const weekday = (iso: string) => ["일", "월", "화", "수", "목", "금", "토"][new Date(`${iso}T00:00:00Z`).getUTCDay()];
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
 
 export default async function CalendarPage() {
   const [status, cal] = await Promise.all([getStatus(), getCalendar()]);
@@ -97,7 +97,7 @@ export default async function CalendarPage() {
                         {r.reactions.map((x, i) => (
                           <span key={x.date} className={x.r >= 0 ? "text-up" : "text-down"}>
                             {i ? " · " : ""}
-                            {signed(x.r)}
+                            {signedPct(x.r)}
                           </span>
                         ))}
                       </span>
@@ -109,7 +109,7 @@ export default async function CalendarPage() {
           </ul>
         </section>
       ) : null}
-      <FinalCall labelsOn={status.labelsOn} />
+      <FinalCall labelsOn={status.labelsOn} kind="calendar" />
     </article>
   );
 }

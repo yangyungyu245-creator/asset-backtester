@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import type { CatalystStatus, TickerEvents } from "@/lib/catalyst/types";
 import { EMPTY_TEXT, ESTIMATE_NOTE, ESTIMATE_TEXT, FINAL_CALL_CARD } from "@/lib/catalyst/wording";
 import { CatalystCard, koDay } from "./CatalystCard";
+import { roundedSign, signedPct } from "@/lib/catalyst/format";
 import { SourceNote, StatusLine } from "./FinalCall";
 import { WatchButton } from "./WatchButton";
 
 type Payload = { status: CatalystStatus; events: Record<string, TickerEvents> };
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
 
 /** 종목 페이지의 "최근 소식" 칸. 정적 페이지 위에 얹는 섬 — 데이터가 없어도 페이지는 그대로다. */
 export function CatalystSection({ ticker, name }: { ticker: string; name: string }) {
@@ -69,7 +69,7 @@ export function CatalystSection({ ticker, name }: { ticker: string; name: string
                   {e.reactions.map((x, i) => (
                     <span key={x.date} className="tabular-nums">
                       {i ? " · " : ""}
-                      {x.date.slice(2, 7).replace("-", ".")} <span className={x.r >= 0 ? "text-up" : "text-down"}>{signed(x.r)}</span>
+                      {x.date.slice(2, 7).replace("-", ".")} <span className={roundedSign(x.r) > 0 ? "text-up" : roundedSign(x.r) < 0 ? "text-down" : "text-secondary"}>{signedPct(x.r)}</span>
                     </span>
                   ))}{" "}
                   (과거 기록이며 다음 발표 때의 방향을 뜻하지 않습니다)

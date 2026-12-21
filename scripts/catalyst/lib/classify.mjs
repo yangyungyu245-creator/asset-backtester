@@ -308,7 +308,7 @@ function metricMove(sentence, re, kind) {
       if (RE_SEQ.test(near)) continue; // 직전 분기 대비
       // 한 문장에 직전 분기 대비가 섞여 있으면, 이 숫자 바로 뒤에 전년 대비라고 적힌 경우만 쓴다
       if (seqInSentence && !RE_YOY.test(near)) continue;
-      return { up: pick.up, pct: pick.pct };
+      return kind === "rev" ? { up: pick.up, pct: pick.pct, term: m[1] } : { up: pick.up, pct: pick.pct };
     }
   }
   return null;
@@ -345,6 +345,14 @@ export function extractEarnings(raw) {
 }
 
 export const PROFIT_KO = { ni: "순이익", eps: "주당순이익" };
+/** 매출 지표 이름: 원문이 쓴 낱말을 그대로 옮긴다(net sales 를 총매출이라고 부르지 않는다) */
+export function revKo(rev) {
+  const t = String(rev?.term ?? "");
+  if (/net sales/.test(t)) return "순매출";
+  if (/net revenue/.test(t)) return "매출(net revenue)";
+  if (/^total/.test(t)) return "총매출";
+  return "매출";
+}
 const signed = (p) => `${p.up ? "+" : "−"}${p.pct}%`;
 
 const EARN_SIGNALS = [
@@ -366,7 +374,7 @@ function earningsSignals(text) {
 function earningsPart(text) {
   if (!text) return { dir: 0, k: 0, hold: true, reason: "실적 공시 자체는 방향이 없습니다. 보도자료를 읽지 못해 숫자를 확인하지 못했습니다." };
   const e = extractEarnings(text);
-  const nums = [e.rev ? `총매출 ${signed(e.rev)}` : null, e.profit ? `${PROFIT_KO[e.profit.kind]} ${signed(e.profit)}` : null].filter(Boolean).join(", ");
+  const nums = [e.rev ? `${revKo(e.rev)} ${signed(e.rev)}` : null, e.profit ? `${PROFIT_KO[e.profit.kind]} ${signed(e.profit)}` : null].filter(Boolean).join(", ");
   const basis = "(회사 보도자료의 전년 대비 숫자 기준, 시장 예상 대비 아님)";
   if (e.guidance !== 0) {
     return { dir: e.guidance, k: 0.8, numbers: e, reason: `보도자료에 실적 전망을 ${e.guidance > 0 ? "올렸다" : "낮췄다"}는 문장이 있습니다${nums ? `. ${nums}` : ""} ${basis}.` };
@@ -384,9 +392,9 @@ function earningsPart(text) {
     if (one && one.up !== dir > 0) return { dir: 0, k: 0, numbers: e, reason: `${nums}인데 보도자료에는 ${sig.why}이 있어 방향이 엇갈립니다 ${basis}.` };
     return { dir, k: Math.min(0.5, Math.abs(sig.score)), numbers: e, reason: `보도자료 앞부분에 ${sig.why}이 있습니다${nums ? `. ${nums}` : ""} ${basis}.` };
   }
-  if (e.profit) return { dir: e.profit.up ? 1 : -1, k: 0.3, numbers: e, reason: `${nums}. 총매출의 전년 대비 증감은 분명한 문장을 찾지 못했습니다 ${basis}.` };
+  if (e.profit) return { dir: e.profit.up ? 1 : -1, k: 0.3, numbers: e, reason: `${nums}. 매출의 전년 대비 증감은 분명한 문장을 찾지 못했습니다 ${basis}.` };
   if (e.rev) return { dir: 0, k: 0, hold: true, numbers: e, reason: `${nums}만 찾았고 순이익의 전년 대비 증감은 분명한 문장을 찾지 못했습니다 ${basis}.` };
-  return { dir: 0, k: 0, hold: true, numbers: e, reason: "실적 공시 자체는 방향이 없습니다. 보도자료 앞부분에서 총매출·순이익의 전년 대비 증감이 분명한 문장을 찾지 못했습니다." };
+  return { dir: 0, k: 0, hold: true, numbers: e, reason: "실적 공시 자체는 방향이 없습니다. 보도자료 앞부분에서 매출·순이익의 전년 대비 증감이 분명한 문장을 찾지 못했습니다." };
 }
 
 function hitText(hits) {
@@ -547,6 +555,10 @@ function mergeParts(parts) {
   const score = clamp(pos - neg);
   const directional = parts.filter((p) => p.dir !== 0).sort((a, b) => b.k - a.k);
   const lead = directional[0] ?? parts.slice().sort((a, b) => a.rank - b.rank)[0];
+  // 제목·설명에 쓰는 대표 항목은 판정과 따로, 항목 번호만으로 정한다(같은 조합이면 언제나 같은 이름).
+  // 임원 변동(5.02)은 공정공시(7.01)·기타(8.01)보다 앞에 둔다.
+  const showRank = (p) => (p.type === "officer" ? 6.5 : p.rank);
+  const show = parts.slice().sort((a, b) => showRank(a) - showRank(b))[0];
   const mixed = pos > 0 && neg > 0;
   const dir = Math.abs(score) < EPS ? 0 : score > 0 ? 1 : -1;
   // 판단 보류: 방향을 정하지 못한 항목만 있을 때(유형 자체가 중립인 항목은 보류가 아니다)
@@ -554,9 +566,9 @@ function mergeParts(parts) {
   const reason = mixed ? `${parts.filter((p) => p.dir !== 0).map((p) => p.reason).join(" ")} 방향이 엇갈려 중립으로 둡니다.` : lead.reason;
   return {
     type: lead.type,
-    typeKo: lead.typeKo,
-    short: lead.short,
-    item: lead.item,
+    typeKo: show.typeKo,
+    short: show.short,
+    item: show.item,
     score,
     dir,
     k: Math.abs(score),
