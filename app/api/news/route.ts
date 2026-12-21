@@ -38,14 +38,6 @@ const parser = new Parser<object, RssItem>({
 
 const RSS_SOURCES = [
   {
-    name: "한국경제 증권",
-    url: "https://www.hankyung.com/feed/finance",
-  },
-  {
-    name: "한국경제 경제",
-    url: "https://www.hankyung.com/feed/economy",
-  },
-  {
     name: "Investing.com",
     url: "https://kr.investing.com/rss/news_14.rss",
   },
