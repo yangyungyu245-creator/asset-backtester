@@ -1,0 +1,847 @@
+{
+ "_설명": "표본 밖 점검용 SEC 공시 손 딱지. 규칙 수정(2026-12-22 준법 반려 대응)이 끝난 뒤에 뽑았고, 원문을 읽고 딱지를 먼저 붙인 다음 엔진을 돌렸다. 이 결과를 보고 규칙을 고치지 않는다.",
+ "만든날": "2026-12-22",
+ "뽑은방법": "190종목의 2025-01-01~2026-11-14 제출 목록에서 유형별 층화 무작위(고정 씨앗 20261223), 종목당 1건, 기존 손 딱지 표본(214건)에 쓴 공시 제외",
+ "딱지붙인이": "개발부 에이전트(원문 제목과 앞부분을 읽고 판정)",
+ "items": [
+  {
+   "id": "O01",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "DJT",
+   "name": "Trump Media & Technology Group Corp.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-11-07T14:15:39.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849635/000114036125040969/0001140361-25-040969-index.html",
+   "title": "Trump Media Reports Third Quarter 2025 Results",
+   "head": "~ $3.1 billion in Financial Assets ~\n~ Second Consecutive Quarter of Positive Operating Cash Flow ~\n~ Poised to Further Fulfill Mergers and Acquisitions Strategy ~\n~ Expanding into Rapidly Growing Predictions Market ~\nSARASOTA, Fla., Nov. 7, 2025 (GLOBE NEWSWIRE) -- Trump Media and Technology Group Corp. (Nasdaq, NYSE Texas: DJT) (\"Trump Media\" or the \"Company\"), operator of the social\nmedia platform Truth Social, the streaming platform Truth+, and the FinTech brand Truth.Fi, is announcing financial results for the fiscal quarter ending on September 30, 2025, and is filing its Form 10-Q with the Securities and Exchange Commission\n(the \"SEC\") today.\nTrump Media ended the quarter with financial assets of $3.1 billion, comprising cash, restricted cash, short-term investments, trading securities, and digital assets.\nThis strong balance sheet reflects the Company's strategic momentum as it continues expanding all platforms, enhancing Truth Social with Artificial Intelligence, growing its subscription-based streaming TV offering, advancing its development of new\nproducts including financial services and prediction markets, and integrating cryptocurrencies into the Company's operations and financial planning.\nTrump Media is earning significant income from its unique bitcoin strategy. The Company generated $15.3 million of realized income during the third quarter from option\npremiums associated with its bitcoin related securities as well as $13.4 million of interest income from other financial holdings. This resulted in $61.1 million in combined realized income from both sources year to date through September 30, 2025.\nAltogether, the Company posted $10.1 million of operating cash flow during the third quarter, resulting in its second consecutive quarter of positive operating cash flow\nas well as positive operating cash flow for the nine months ended September 30, 2025.\nIn the third quarter, Trump Media advanced its expansion plans across numerous sectors. Leveraging its brand, the Company formed a strategic partnership with Crypto.com\nto invest in Cronos (CRO), a high performance, interoperable blockchain designed for speed, scalability, and seamless connectivity between networks. Trump Media views CRO as a highly innovative asset that will gain widespread adoption as a\nversatile utility token and a superior medium for secure, instant payments and transfers, and the Company positioned itself as both an early adopter and investor in this unique token.\nThe Company also partnered with Crypto.com to integrate CRO as part of a rewards system on the Truth Social and Truth+ platforms. Additionally, Trump Media purchased\napproximately 684.4 million CRO for its balance sheet, which can be staked for additional income generation, funded by $50 million of cash and $47 million of common stock.\nFurthermore, Trump Media entered into a definitive agreement with Crypto.com and Yorkville Acquisition Corp., establishing the Company's minority interest in Trump Media\nGroup CRO Strategy, Inc., a digital asset treasury company focused on CRO acquisition. Upon closing, Trump Media Group CRO Strategy is expected to be the first and largest publicly traded CRO treasury company, and what Trump Media believes to be\nthe largest digital asset treasury company to digital asset market cap ratio in history.\nDuring the third quarter, Trump Media also substantially upgraded both its flagship products, Truth Social and Truth+. Thanks to the interoperability of the two apps,\nTr",
+   "human": "중립",
+   "note": "실적: 전년 대비 숫자 없음, 방향 불분명"
+  },
+  {
+   "id": "O02",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "PLUG",
+   "name": "PLUG POWER INC",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "acceptedAt": "2026-10-15T11:24:20.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926115964/0001104659-26-115964-index.html",
+   "title": "Plug Power Reports Continued Business Progress,",
+   "head": "Sets Dates for Third Quarter 2026 Earnings Call and Global Plug Symposium\n&middot;\nCompany remains on track with 2026 revenue growth guidance, supported\nby continued margin improvement and a record low net cash usage of approximately $28M\n&middot;\nThird quarter earnings call scheduled for November 9, 2026\n&middot;\nPlug Symposium 2026: Resilient Energy, Real Solutions scheduled to take\nplace digitally on November 19, 2026\nSLINGERLANDS, N.Y., October 15, 2026 — Plug Power\nInc. (NASDAQ: PLUG), a global leader in comprehensive hydrogen solutions for the hydrogen economy, is providing an update today on its\n2026 business progress, highlighting improvements across three key business priorities: sales growth, margin enhancement, and improved\ncash flows. The Company is also sharing details for its upcoming third quarter earnings call scheduled for November 9 and Plug Symposium\n2026 scheduled for November 19.\n\"Throughout 2026, we have remained focused on strengthening Plug's\nfinancial foundation through disciplined execution,\" said Jose Luis Crespo, Chief Executive Officer of Plug. \"Our progress across\nsales, margin and cash burn demonstrates that the actions we are taking are delivering results. As we move through the fourth quarter,\nwe remain focused on improving operating leverage, managing cash and delivering on our commercial commitments while building our pipeline\nfor 2027 and beyond.\"\n2026 Business Progress and Priorities\nPlug continues to execute against its three key business objectives,\nwith progress through the third quarter and continued focus on year-end performance:\n&middot;\nSales: Based on preliminary, unaudited estimates, Plug expects meaningful\nrevenue growth in Q3 2026 of greater than 10% versus Q3 2025. Progress on sales and pipeline growth suggest the Company is on track to\nachieve its previously communicated full-year revenue growth guidance of approximately 15% to 16%, supported by commercial execution across\nmaterial handling, electrolyzers and hydrogen supply.\n&middot;\nMargin: The Company has demonstrated gross margin improvement over\nthe past two quarters and expects continued year-over-year progress in Q3 2026, reflecting the focus on cost reductions and improved operating\nleverage.\n&middot;\nCash: Based on preliminary, unaudited estimates, Plug's net cash usage\nfor Q3 2026 was approximately $28 million, marking continued improvement for the year. Plug ended Q3 2026 with approximately $134 million\nin cash and cash equivalents (excluding restricted cash). The Company did not raise any proceeds through its at-the-market (ATM) offering\nprogram or generate proceeds from other equity or debt capital raises during the quarter. Hence, this net cash usage for the third quarter\nreflects overall operating results and fundamental improvement, which the Company believes supports its forecast for continued improvement\nin Q4 2026.\nLooking ahead, Plug remains focused on sustaining progress across all\nthree objectives in the fourth quarter and going forward, with an emphasis on disciplined cash management, minimizing capital expenditures,\nand strengthening its operating performance.\nPipeline Developments\nPlug continues to advance its global GenEco electrolyzer pipeline,\nconverting commercial opportunities into projects across sustainable fuels, ammonia production and industrial hydrogen applications.\nRecent developments include:\n&middot;\nArcadia eFuels: Signed a 280 MW GenEco electrolyzer supply agreement\nfor Project ENDOR in Denmark, a",
+   "human": "호재",
+   "note": "잠정 매출 10% 넘게 증가, 전망 유지"
+  },
+  {
+   "id": "O03",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "LCID",
+   "name": "Lucid Group, Inc.",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.02",
+    "5.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-11-05T21:10:31.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828025049553/0001628280-25-049553-index.html",
+   "title": "Lucid Announces Third Quarter 2025 Financial Results",
+   "head": "Financial Highlights\n• Produced 3,891 vehicles in Q3, up 116% compared to Q3 2024, with more than 1,000 additional vehicles built for Saudi Arabia for final assembly\n• Delivered 4,078 vehicles in Q3; up 47% compared to Q3 2024\n• Q3 revenue of $336.6 million; up 68% compared to Q3 2024\n• Subsequent to quarter end, the Public Investment Fund (\"PIF\") and Lucid agreed to increase the delayed draw term loan credit facility (the \"DDTL\") from $750 million to approximately $2.0 billion. Lucid's total liquidity at quarter end would have been approximately $5.5 billion, giving effect to this DDTL increase, up from actual total liquidity of $4.2 billion. The DDTL facility remains undrawn.\nOperational Highlights\n• Announced a strategic collaboration with NVIDIA to co-develop next-generation Level 4 autonomous driving technology, positioning Lucid at the forefront of intelligent, software-defined vehicle development and one of the first to offer Level 4 autonomous driving capabilities to consumers.\n• Delivered the first Lucid vehicles into the robotaxi engineering fleet for further development by Nuro, marking a key milestone in the Uber robotaxi partnership; announced initial rollout in San Francisco in 2026.\n• Completed Uber's $300 million strategic investment in Lucid, strengthening alignment around shared goals in premium electric and autonomous transportation.\n• Announced key organizational changes designed to accelerate growth, streamline decision-making, enhance accountability, and strengthen global expansion.\nNEWARK, Calif. — November 5, 2025 — Lucid Group, Inc. (NASDAQ: LCID), maker of the world's most advanced electric vehicles, today announced financial results for its third quarter ended September 30, 2025. The earnings presentation is available on its investor relations website (https://ir.lucidmotors.com).\nLucid reported third quarter revenue of $336.6 million on deliveries of 4,078 vehicles. Subsequent to quarter end, PIF and Lucid agreed to increase the DDTL from $750 million to approximately $2.0 billion. Lucid's total liquidity at quarter end would have been approximately $5.5 billion, giving effect to this DDTL increase, up from actual total liquidity of $4.2 billion. The DDTL facility remains undrawn. The company is committed to maintaining a healthy liquidity position and will continue to evaluate all financing and liquidity options, including in the public markets, when the appropriate conditions materialize.\n\"We maintained strong operational momentum this quarter, delivering solid results in both production and customer deliveries,\" said Marc Winterhoff, Interim CEO at Lucid. \"Our team remains intensely focused on ramping up production and addressing the significant supply chain disruptions impacting the entire industry. At the same time, we continue to advance our position in autonomy and intelligent mobility, from our robotaxi partnership to our new collaboration with NVIDIA, positioning Lucid to be among the first to bring Level 4 autonomous driving to privately owned passenger vehicles. And as we work toward key milestones in the coming quarters, today's organizational changes will accelerate innovation, empower decisive action, and ensure Lucid is best positioned for global expansion.\"\n\"We maintained disciplined execution this quarter while navigating a complex operating environment,\" said Taoufiq Boussaid, CFO at Lucid. \"We remain sharply focused on cost management, with our solid liquidity position, supported by the add",
+   "human": "호재",
+   "note": "매출 +68%, 유동성 확충"
+  },
+  {
+   "id": "O04",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "STX",
+   "name": "Seagate Technology Holdings plc",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-07-29T20:14:34.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/0001137789-25-000148-index.html",
+   "title": "SEAGATE TECHNOLOGY REPORTS FISCAL FOURTH QUARTER AND FISCAL YEAR 2025 FINANCIAL RESULTS",
+   "head": "Fiscal Q4 2025 Highlights\n▪ Revenue of $2.44 billion\n▪ GAAP diluted earnings per s hare (EPS) of $2.24; n on-GA AP diluted EPS of $2.59\n▪ Cash flow from operations of $508 million and free cash flow of $425 million\n▪ Declared cash dividend of $0.72 per share\nFiscal Year 2025 Highlights\n▪ Revenue of $9.10 billion\n▪ GAAP diluted EPS of $6.77; non-GAAP diluted EPS of $8.10\n▪ Cash flow from operations of $1.1 billion and free cash flow of $818 million\n▪ Returned $600 million to shareholders through dividends\nFREMONT, CA — July 29, 2025 - Seagate Technology Holdings plc (NASDAQ: STX) (the \"Company\" or \"Seagate\"), a leading innovator of mass-capacity data storage, today reported financial results for its fiscal fourth quarter and fiscal year ended June 27, 2025.\n\"Seagate's strong FQ4 performance underscores our commitment to profitable growth, marked by a 30% year-over-year revenue increase, record gross margin, and non-GAAP EPS expanding to the top of our guidance range. These achievements reflect the structural enhancements we've implemented in our business and ongoing demand strength from cloud customers for our high-capacity drives,\" said Dave Mosley, Seagate's chief executive officer.\n\"We continue to execute our areal density-leading HAMR product qualifications and ramp plans, positioning Seagate to address customer demand growth for mass data storage across the cloud and at the edge. We are confident in our ability to create exceptional value for our customers and shareholders over the long-term,\" Mosley concluded.\nQuarterly Financial Results\nGAAP\nNon-GAAP\nFQ4 2025\nFQ4 2024\nFQ4 2025\nFQ4 2024\nRevenue ($M)\n$\n2,444\n$\n1,887\n$\n2,444\n$\n1,887\nGross Margin\n37.4%\n31.8%\n37.9%\n30.9%\nOperating Margin\n23.2%\n16.6%\n26.2%\n17.3%\nNet Income ($M)\n$\n488\n$\n513\n$\n556\n$\n222\nDiluted Earnings Per Share\n$\n2.24\n$\n2.39\n$\n2.59\n$\n1.05\nAnnual Financial Results\nGAAP",
+   "human": "중립",
+   "note": "매출 +30%지만 GAAP 순이익·EPS 감소(엇갈림)"
+  },
+  {
+   "id": "O05",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "acceptedAt": "2026-07-29T20:03:23.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/0001628280-26-050596-index.html",
+   "title": "Meta Reports Second Quarter 2026 Results",
+   "head": "MENLO PARK, Calif. — July 29, 2026 — Meta Platforms, Inc. (Nasdaq: META) today reported financial results for the quarter ended June 30, 2026.\n\"AI is accelerating our core business today, powering our next generation of products, and opening the door to entirely new enterprise opportunities,\" said Mark Zuckerberg, Meta founder and CEO. \"The results are already showing, and I'm optimistic about the potential ahead.\"\nSecond Quarter 2026 Financial Highlights\nThree Months Ended June 30,\n% Change\nIn millions, except percentages and per share amounts\n2026\n2025\nRevenue\n$\n60,801\n$\n47,516\n28\n%\nCosts and expenses\n42,026\n27,075\n55\n%\nIncome from operations\n$\n18,775\n$\n20,441\n(8)\n%\nOperating margin\n31\n%\n43\n%\nProvision for income taxes\n$\n2,908\n$\n2,197\n32\n%\nEffective tax rate\n16\n%\n11\n%\nNet income\n$\n15,848\n$\n18,337\n(14)\n%\nDiluted earnings per share (EPS)\n$\n6.18\n$\n7.14\n(13)\n%\nSecond Quarter 2026 Operational and Other Financial Highlights",
+   "human": "중립",
+   "note": "매출 +28%, 순이익 −14%(엇갈림)"
+  },
+  {
+   "id": "O06",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "HD",
+   "name": "HOME DEPOT, INC.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-05-20T10:13:09.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000133/0000354950-25-000133-index.html",
+   "title": "The Home Depot Announces First Quarter Fiscal 2025 Results;",
+   "head": "Reaffirms Fiscal 2025 Guidance\nATLANTA, May 20, 2025 -- The Home Depot ® , the world's largest home improvement retailer, today reported sales of $39.9 billion for the first quarter of fiscal 2025, an increase of 9.4% from the first quarter of fiscal 2024. Comparable sales for the first quarter of fiscal 2025 decreased 0.3%, and comparable sales in the U.S. increased 0.2%. For the first quarter of fiscal 2025, foreign exchange rates negatively impacted total company comparable sales by approximately 70 basis points.\nNet earnings for the first quarter of fiscal 2025 were $3.4 billion, or $3.45 per diluted share, compared with net earnings of $3.6 billion, or $3.63 per diluted share, in the same period of fiscal 2024.\nAdjusted (1) diluted earnings per share for the first quarter of fiscal 2025 were $3.56, compared with adjusted diluted earnings per share of $3.67 in the same period of fiscal 2024.\n\"Our first quarter results were in line with our expectations as we saw continued customer engagement across smaller projects and in our spring events,\" said Ted Decker, chair, president and CEO. \"We feel great about our store readiness and product assortment as spring continues to break across the country, and I would like to thank our associates for their continued hard work and dedication.\"\nFiscal 2025 Guidance\nThe company reaffirms its guidance for fiscal 2025, a 52-week year compared to fiscal 2024, a 53-week year.\n• Total sales growth of approximately 2.8%\n• Comparable sales growth of approximately 1.0% for the comparable 52-week period\n• Approximately 13 new stores\n• Gross margin of approximately 33.4%\n• Operating margin of approximately 13.0%\n• Adjusted (1) operating margin of approximately 13.4%\n• Tax rate of approximately 24.5%\n• Net interest expense of approximately $2.2 billion\n• Diluted earnings-per-share to decline approximately 3% from $14.91 in fiscal 2024\n• Adjusted (1) diluted earnings-per-share to decline approximately 2% from $15.24 in fiscal 2024\n• Capital expenditures of approximately 2.5% of total sales\n(1) The Company reports its financial results in accordance with U.S. generally accepted accounting principles (GAAP). As used above and throughout this earnings release, adjusted operating income, adjusted operating margin, and adjusted diluted earnings per share are non-GAAP financial measures. Refer to the end of this release for an explanation of these non-GAAP financial measures and reconciliations to the most directly comparable GAAP measures.\nThe Home Depot will conduct a conference call today at 9 a.m. ET to discuss information included in this news release and related matters. The conference call will be available in its entirety through a webcast and replay at ir.homedepot.com/events-and-presentations.\nAt the end of the first quarter, the company operated a total of 2,350 retail stores and over 790 branches across all 50 states, the District of Columbia, Puerto Rico, the U.S. Virgin Islands, Guam, 10 Canadian provinces and Mexico. The Company employs over 470,000 associates. The Home Depot's stock is traded on the New York Stock Exchange (NYSE: HD) and is included in the Dow Jones industrial average and Standard & Poor's 500 index.\n###\nCautionary Note Regarding Forward-Looking Statements\nCertain statements contained herein constitute \"forward-looking statements\" as defined in the Private Securities Litigation Reform Act of 1995. Forward-looking statements are based on currently available information and our curren",
+   "human": "중립",
+   "note": "매출 +9.4%, 순이익 감소, 전망 유지(엇갈림)"
+  },
+  {
+   "id": "O07",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "MDT",
+   "name": "Medtronic plc",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-02-18T11:46:40.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1613103/000161310325000019/0001613103-25-000019-index.html",
+   "title": "Medtronic reports third quarter",
+   "head": "fiscal 2025 financial results\nDelivering durable revenue growth with strong earnings power; strength in Pulsed Field Ablation, Pacing, Structural Heart, Diabetes, and Neuromodulation\nGALWAY, Ireland — Feb. 18, 2025 — Medtronic plc (NYSE: MDT) today announced financial results for its third quarter (Q3) of fiscal year 2025 (FY25), which ended January 24, 2025.\nKey Highlights\n• Revenue of $8.3 billion increased 2.5% as reported and 4.1% organic\n• GAAP diluted EPS of $1.01 increased 2%; non-GAAP diluted EPS of\n$1.39 increased 7%\n• Company reiterates full year revenue and EPS guidance\n• Cardiac Ablation Solutions revenue increased low-20s on strength of pulsed field ablation (PFA) products\n1\n• U.S. Centers for Medicare and Medicaid (CMS) announced coverage for Renal Denervation for the treatment of Hypertension expected to become final on or before October 11, 2025\nFinancial Results\nMedtronic reported Q3 worldwide revenue of $8.292 billion, an increase of 2.5% as reported and 4.1% on an organic basis. Organic revenue growth comparison excludes:\n• Other revenue of $32 million in the current year and $53 million in the prior year; and\n• Foreign currency translation of -$103 million on the remaining segments.\nAs reported, Q3 GAAP net income and diluted earnings per share (EPS) were $1.294 billion and $1.01, respectively, representing a decrease of 2% and an increase of 2%, respectively. As detailed in the financial schedules included at the end of this release, Q3 non-GAAP net income and non-GAAP diluted EPS were $1.787 billion and $1.39, respectively, representing increases of 3% and 7%, respectively.\n\"We delivered strong earnings this quarter, with significant improvements in both our gross margin and operating margin on the back of our ninth quarter in a row of mid-single digit organic revenue growth,\" said Geoff Martha, Medtronic chairman and chief executive officer. \"We are starting to see the results from our long term investments in groundbreaking innovation, such as pulsed field ablation, to drive growth in some of the most attractive markets in MedTech.\"\nCardiovascular Portfolio\nThe Cardiovascular Portfolio includes the Cardiac Rhythm & Heart Failure (CRHF), Structural Heart & Aortic (SHA), and Coronary & Peripheral Vascular (CPV) divisions. Revenue of $3.037 billion increased 3.7% as reported and 5.0% organic, with mid-single digit increases in CRHF and SH&A, and a low-single digit increase in CPV, all on an organic basis.\n2\n• CRHF results included mid-single digit growth in Cardiac Rhythm Management, driven by low-double digit growth in Cardiac Pacing Therapies, including mid-20s growth in Micra™ transcatheter pacing systems; Cardiac Ablation Solutions achieved low-20s growth on rapid adoption of the PulseSelect™ and Affera™ Sphere-9™ PFA systems\n• SHA results driven by high-single digit Structural Heart growth, excluding congenital, on the continued strength of the Evolut™ FX+ TAVR system, and high-single digit growth in Cardiac Surgery\n• CPV growth driven by high-single digit growth in balloons and mid-single digit growth in guide catheters and drug-coated balloons\n• Recent U.S. FDA approval for additional pulsed field ablation manufacturing site in Galway; immediately boosts Affera™ supply\n• Expanded U.S. presence in fast-growing carotid market with exclusive Contego Medical distribution agreement; includes recently FDA approved carotid stenting system and option to acquire; Contego Medical running clinical trial on next-generati",
+   "human": "중립",
+   "note": "매출 +2.5%, 순이익 −2%, EPS +2%"
+  },
+  {
+   "id": "O08",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "SPGI",
+   "name": "S&P Global Inc.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-07-31T11:10:22.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404025000143/0000064040-25-000143-index.html",
+   "title": "S&P Global Reports Second Quarter Results",
+   "head": "New York, NY, July 31, 2025 — S&P Global (NYSE: SPGI) today reported second quarter results. This earnings release and supplemental materials are available at http://investor.spglobal.com/Quarterly-Earnings.\nThe Company reported second-quarter 2025 revenue of $3.755 billion, an increase of 6% compared to the second quarter of 2024. Second quarter GAAP net income increased 6% to $1.072 billion and GAAP diluted earnings per share increased 9% to $3.50. Adjusted net income for the second quarter increased 7% to $1.356 billion and adjusted diluted earnings per share increased 10% to $4.43. Higher net income was driven primarily by strong growth in Market Intelligence and S&P Dow Jones Indices, on both a GAAP and adjusted basis.\nThe Company remains on track with the previously announced planned separation of its Mobility division. In a separate release, the Company also announced the appointment of Bill Eager, current CEO of CARFAX, as President of the Mobility division, and CEO designate for the planned standalone, public company. The previously announced divestiture of the Company's OSTTRA Joint Venture also remains on track for completion in 2025.\n• The Company reported quarterly revenue of $3.755 billion, increasing 6% year over year.\n• GAAP operating margin increased 40 basis points and adjusted operating margin increased 70 basis points, driving 9% growth in GAAP diluted EPS and 10% growth in adjusted diluted EPS, respectively, year over year.\n• The Company expects to execute additional accelerated share repurchases (ASR) totaling up to $1.3 billion in the coming weeks.\n• The Company's full-year 2025 guidance now calls for revenue growth of 5% - 7%, GAAP diluted EPS in the range of $14.35 - $14.60, and adjusted diluted EPS in the range of $17.00 - $17.25.\n\"S&P Global delivered better than expected financial results in the second quarter, supported by execution in our customer initiatives and resilience in the debt and equity markets.\nWe continued to demonstrate discipline and operational excellence, while striking a balance between expense management and investing for future growth. This approach has allowed us to make important investments in technology, AI, and products while expanding margins.\nOur commitment to elevating customer engagement and innovation across the enterprise continues to deliver value and garner positive feedback from clients.\"\nMartina Cheung\nPresident and CEO\nSecond Quarter 2025 Revenue\nSecond-quarter revenue increased 6% year over year, representing an increase of over $200 million. This increase was driven primarily by Market Intelligence and S&P Dow Jones Indices. Revenue from subscription products increased 7%.\n(1) Total revenue includes the impact of inter-segment eliminations of $46M and $49M in 2Q '24 and 2Q '25, respectively.\nSecond Quarter 2025 Operating Profit, Expense, and Operating Margin\nNote: All presentations of revenue above refer to GAAP revenue. Adjusted financials refer to non-GAAP adjusted metrics in all periods.\nThe Company's second-quarter reported operating profit margin increased by 40 basis points to 41.3%, and adjusted operating profit margin increased 70 basis points to 51.4%. Margin improvement on both a GAAP and adjusted basis was driven primarily by growth and margin expansion in the Company's Market Intelligence and S&P Dow Jones Indices divisions.\nPage 2\nSecond Quarter 2025 Diluted Earnings Per Share\n2Q '25\n2Q '24\ny/y change\nGAAP Diluted EPS\n$3.50\n$3.23\n9%\nAdjusted Diluted EPS\n$4.4",
+   "human": "호재",
+   "note": "매출·순이익·EPS 모두 증가, 예상 상회 언급"
+  },
+  {
+   "id": "O09",
+   "source": "SEC",
+   "stratum": "earnings",
+   "ticker": "ADBE",
+   "name": "ADOBE INC.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-03-12T20:09:23.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000048/0000796343-26-000048-index.html",
+   "title": "Adobe Delivers Record Q1 Results",
+   "head": "• AI-first ARR more than triples year over year\n• Total subscription revenue and RPO increases 13% year over year\n• Record Q1 operating cash flows of $2.96 billion\nSAN JOSE, Calif. — March 12, 2026 — Adobe (Nasdaq:ADBE), the global technology leader that unleashes creativity and productivity for individuals and businesses through innovative platforms and tools, today reported financial results for its first quarter FY2026 ended Feb. 27, 2026.\n\"Adobe delivered record Q1 results with AI-first ARR more than tripling year over year and subscription revenue growing 13 percent,\" said Shantanu Narayen, chair and CEO, Adobe. \"Our mission to empower everyone to create represents an even larger opportunity as content powers all experiences in the AI era.\"\n\"Adobe delivered 13 percent subscription revenue growth and record Q1 cash flow of $2.96 billion,\" said Dan Durn, executive vice president and CFO, Adobe. \"As we accelerate AI-powered capabilities across creativity, productivity and customer experience orchestration, Adobe is well positioned for continued profitable growth.\"\nFirst Quarter FY2026 Financial Highlights\n• Adobe achieved record revenue of $6.40 billion in its first quarter of FY2026, which represents 12% year-over-year growth, or 11% in constant currency. Diluted earnings per share was $4.60 on a GAAP basis and $6.06 on a non-GAAP basis.\n• Total Adobe Annualized Recurring Revenue (\"ARR\") exiting the quarter was $26.06 billion.\n• GAAP operating income in the first quarter was $2.42 billion and non-GAAP operating income was $3.04 billion. GAAP net income was $1.89 billion and non-GAAP net income was $2.49 billion.\n• Record Q1 cash flows from operations were $2.96 billion.\n• Exiting the quarter, Remaining Performance Obligations (\"RPO\") were $22.22 billion, and Current Remaining Performance Obligations (\"cRPO\") were 67%.\n• Adobe repurchased approximately 8.1 million shares during the quarter.\nFirst Quarter FY2026 Customer Group Highlights\n• Total Customer Group subscription revenue was $6.17 billion, which represents 13% year-over-year growth, or 12% in constant currency.\n• Business Professionals & Consumers subscription revenue was $1.78 billion, which represents 16% year-over-year growth, or 15% in constant currency.\n• Creative & Marketing Professionals subscription revenue was $4.39 billion, which represents 12% year-over-year growth, or 11% in constant currency.\nFinancial Targets\nThese targets factor in expectation for current macroeconomic conditions and do not include contributions from our pending acquisition of Semrush Holdings, Inc., subject to regulatory approvals and other customary closing conditions.\nThe following table summarizes Adobe's second quarter FY2026 targets:\nTotal revenue\n$6.43 billion to $6.48 billion\nBusiness Professionals & Consumers subscription revenue\n$1.80 billion to $1.82 billion\nCreative & Marketing Professionals subscription revenue\n$4.41 billion to $4.44 billion\nEarnings per share 1\nGAAP: $4.35 to $4.40\nNon-GAAP: $5.80 to $5.85\n1 Targets assume non-GAAP operating margin of ~44.5%, GAAP tax rate of ~22.5%, non-GAAP tax rate of ~18.0% and diluted share count of ~402 million for second quarter FY2026.\nIn addition, Adobe is reaffirming previously issued FY2026 targets.\nAdobe CEO Announces Decision to Transition\nShantanu Narayen, who has served as CEO of Adobe for eighteen years, has decided to transition from his position as CEO after a successor has been appointed. Narayen will remain as Chair of the Boar",
+   "human": "호재",
+   "note": "역대 최고 매출 +12%"
+  },
+  {
+   "id": "O10",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "YUM",
+   "name": "YUM BRANDS INC",
+   "form": "8-K",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-06-17T11:50:06.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106125000041/0001041061-25-000041-index.html",
+   "title": "YUM! BRANDS APPOINTS CHRIS TURNER AS CHIEF EXECUTIVE OFFICER EFFECTIVE OCTOBER 1, 2025",
+   "head": "David Gibbs will serve as an adviser to Yum! Brands until the end of 2026\nLOUISVILLE, KY, June 17, 2025 — Yum! Brands, Inc. (NYSE: YUM) today announced that its Board of Directors has unanimously elected Chris Turner, 50, as Chief Executive Officer, effective October 1, 2025.\nTurner, who currently serves as Chief Financial & Franchise Officer for Yum! Brands, will succeed current Chief Executive Officer David Gibbs, who, in March 2025, informed the Board of Directors of his intention to retire in the next year after 37 years with the Company and a successful tenure as CEO.\n\"I'm deeply honored to step into the role of CEO at Yum! Brands and incredibly grateful for the opportunity to lead this global company with such iconic brands,\" said Turner. \"I want to sincerely thank David Gibbs for his exceptional leadership and partnership. I'm excited to build on all that we've accomplished together alongside our talented teams and in partnership with our franchisees around the world, as we innovate, grow our brands and continue delivering exceptional experiences for our consumers.\"\nTurner has served as Yum! Brands' Chief Financial Officer since 2019 and expanded his role to include Chief Franchise Officer in 2024, with responsibilities for finance, corporate strategy, supply chain, franchise standards and support. In recent years, he has been instrumental in driving bold actions that leverage Yum!'s scale, such as accelerating the Company's digital and technology transformation through initiatives like the establishment of Byte by Yum!, an AI-driven restaurant technology platform; launching a centralized, global Supply Chain Center of Excellence; and the creation of Saucy by KFC, a bold new restaurant concept.\nHe has worked closely with Gibbs and the entire Yum! Brands leadership team to drive growth through unit development, deliver strong shareholder returns and foster a people-first culture of collaboration.\n\"It has been the privilege of a lifetime to lead Yum! Brands and work with such passionate, talented people across our global system throughout my almost 37 years with the Company,\" said Gibbs. \"I'm incredibly proud of what we've accomplished together and am confident that the best is yet to come. During my time partnering with Chris, he's demonstrated deep knowledge of our business, strong values and a clear commitment to our growth. I can't think of a better person to guide Yum! into its next chapter, and I look forward to supporting a smooth and successful transition.\"\nGibbs has served as Yum! Brands' CEO since January 2020. As CEO, Gibbs was instrumental in architecting and leading the Company's digital transformation and tripled the pace of Yum! Brands' annual net new unit development, leading to nearly 61,000 restaurant units worldwide. Gibbs also successfully navigated the Company through the COVID-19 pandemic and an increasingly complex operating environment, making Yum! a top performer in the restaurant industry. During Gibbs' tenure, digital sales surpassed $30 billion in 2024, with over 50% of sales through digital channels.\nGibbs remains CEO until September 30, 2025, and will serve as an adviser to the Company until the end of 2026 to ensure a seamless transition.\n\"On behalf of the Board, I want to extend our deepest gratitude to David Gibbs for his outstanding visionary leadership, and the lasting impact he's made on Yum! Brands,\" said Brian Cornell, Non-Executive Chairman of the Yum! Brands Board of Directors. \"David led the",
+   "human": "중립",
+   "note": "예정된 CEO 승계(은퇴)"
+  },
+  {
+   "id": "O11",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "NVDA",
+   "name": "NVIDIA CORP",
+   "form": "8-K",
+   "items": [
+    "5.02"
+   ],
+   "acceptedAt": "2026-05-08T20:35:07.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028-index.html",
+   "title": null,
+   "head": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (d) On May 7, 2026, the Board of Directors, or the Board, of NVIDIA Corporation appointed Suzanne Nora Johnson as a member of the Board and as a member of the Audit Committee of the Board and the number of directors constituting the full Board was increased from ten to eleven, in each case effective July 13, 2026. Ms. Nora Johnson will join the Board effective July 13, 2026, due to a prior professional commitment. In connection with her appointment to the Board, Ms. Nora Johnson will be granted pursuant to our Amended and Restated 2007 Equity Incentive Plan: (a) an initial equity grant of restricted stock units with a target value of $255,000, vesting approximately semi-annually over three years, and (b) a pro-rated annual equity grant of restricted stock units with an annualized target value of $255,000, approximately 50% of which will vest on May 19, 2027, and the balance of which will vest on November 18, 2026. Additionally, she will be granted a pro-rated annual cash retainer with an annualized value of $85,000, payable quarterly starting on July 13, 2026. In addition, we will enter into an indemnity agreement with Ms. Nora Johnson in connection with her service as a member of the Board. The form of indemnity agreement is filed as Exhibit 10.1 to our Current Report on Form 8-K filed with the SEC on March 7, 2006.",
+   "human": "중립",
+   "note": "이사 선임"
+  },
+  {
+   "id": "O12",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "form": "8-K/A",
+   "items": [
+    "5.02"
+   ],
+   "acceptedAt": "2025-11-25T21:13:58.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199625000120/0001571996-25-000120-index.html",
+   "title": null,
+   "head": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (c) On September 8, 2025, Dell Technologies Inc. (the \"Company\") filed a Current Report on Form 8-K that reported that David Kennedy, who previously served as the Company's Senior Vice President, Global Business Operations, Finance, was appointed as the Company's interim Chief Financial Officer, effective as of September 9, 2025. On October 2, 2025, the Company filed an amendment to the Current Report on Form 8-K that reported the grant to Mr. Kennedy of an equity award in the form of 10,580 time-based restricted stock units (\"RSUs\") that settle in the Company's Class C common stock. On November 23, 2025, the Company's Board of Directors (the \"Board\") approved the appointment of Mr. Kennedy as the Company's Chief Financial Officer on a permanent basis, effective November 24, 2025 (the \"Effective Date\"). In connection with this appointment, the Company's Compensation Committee approved an annual base salary for Mr. Kennedy of $760,000 and a target cash incentive payment equal to 100% of his base salary, pro-rated for the fiscal year ending January 30, 2026, each effective as of the Effective Date. In addition, the Company's Compensation Committee approved a grant of time-based RSUs valued at $3,000,000 that will vest in equal annual installments beginning on the first anniversary of the Effective Date. The RSUs are subject to Mr. Ke",
+   "human": "중립",
+   "note": "임시 CFO 보수"
+  },
+  {
+   "id": "O13",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "QBTS",
+   "name": "D-Wave Quantum Inc.",
+   "form": "8-K",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "acceptedAt": "2025-05-07T20:28:40.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798225000086/0001907982-25-000086-index.html",
+   "title": null,
+   "head": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Severance Policy and Participation Agreement On May 1, 2025, the Board of Directors of D-Wave Quantum Inc. (the \"Company\"), adopted a formal severance policy for certain executives, including Alan Baratz, John Markovich and Diane Nguyen, the Company's executive officers, to provide for severance benefits in the event of qualifying terminations of employment (the \"Severance Policy\"). Participation in the Severance Policy was conditioned on the execution of a participation agreement (the \"Participation Agreement\"), which specifies an executive's length or multiple of potential severance benefits and contains other terms and conditions related to participation in the Severance Policy. Each Participation Agreement provides that the executive has agreed to accept the terms of the Severance Policy and such Participation Agreement in lieu of any severance benefits set forth in their respective employment agreements and offer letters. Under the Severance Policy and their respective Participation Agreement, and subject to execution of a release of claims and continued compliance with certain restrictive covenants and conditions set forth therein, each executive is eligible for severance benefits in the event of a qualifying termination, which includes a (i) Qualifying Non-CIC Termination (as defined in the Severance Policy or, Participation",
+   "human": "중립",
+   "note": "퇴직 보상 정책"
+  },
+  {
+   "id": "O14",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "RIVN",
+   "name": "Rivian Automotive, Inc. / DE",
+   "form": "8-K",
+   "items": [
+    "5.02"
+   ],
+   "acceptedAt": "2025-12-19T21:23:30.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417825000060/0001874178-25-000060-index.html",
+   "title": null,
+   "head": "- Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers On December 17, 2025, Rose Marcario resigned from the Board of Directors (the \"Board\") of Rivian Automotive, Inc., effective January 1, 2026, to focus on other commitments. Ms. Marcario will continue to serve as the Chair of the Board of Trustees of the Rivian Foundation. Effective upon Ms. Marcario's resignation, the size of the Board will be reduced from eight to seven members. We thank Ms. Marcario for her service on the Board and for her continued support of the Rivian Foundation.",
+   "human": "중립",
+   "note": "이사 사임"
+  },
+  {
+   "id": "O15",
+   "source": "SEC",
+   "stratum": "officer",
+   "ticker": "NET",
+   "name": "Cloudflare, Inc.",
+   "form": "8-K/A",
+   "items": [
+    "5.02",
+    "5.07",
+    "9.01"
+   ],
+   "acceptedAt": "2026-07-01T21:09:26.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000044/0001477333-26-000044-index.html",
+   "title": null,
+   "head": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Approval of the amendment and restatement of the 2019 Equity Incentive Plan and the Amended and Restated 2019 Employee Stock Purchase Plan On June 30, 2026, Cloudflare, Inc. (the \"Company\") held its 2026 Annual Meeting of Stockholders (the \"Annual Meeting\"). At the Annual Meeting, the Company's stockholders approved the amendment and restatement of each of the Company's 2019 Equity Incentive Plan (the \"Plan\") and the Company's Amended and Restated 2019 Employee Stock Purchase Plan (the \"ESPP\"). Given the approval of Proposals 4A-4F by the stockholders of the Company, the amendment and restatement of each of the Plan and the ESPP will become effective upon the effectiveness of the Class C Split (as defined in the Company's definitive proxy statement on Schedule 14A filed with the Securities and Exchange Commission on June 9, 2026 (the \"2026 Proxy Statement\")). A description of the material terms of the Plan and the ESPP are incorporated herein by reference to \"Proposal Five: Amendment and Restatement of 2019 Plan\" and \"Proposal Six: Amendment and Restatement of ESPP\", respectively, contained in the 2026 Proxy Statement. A copy of the form of Plan and the form of ESPP are filed as Exhibit 10.1 and Exhibit 10.2, respectively, hereto and incorporated by reference herein. Submission of Matters to a Vote of Security Holders. At the Annual Meeting, holders of the Company's Class A common stock, par value $0.001 per share (the \"Class A Common Stock\"), were entitled to one vote on each proposal for each share held as of the close of business on June 5, 2026 (the \"Record Date\"), and holders of the Company's Class B common stock, par value $0.001 per share (the \"Class B Common Stock\"), were entitled to ten votes on each proposal for each share held as of the close of business on the Record Date. The Class A Common Stock and Class B Common Stock voted as a single class on all matters submitted for a vote at the Annual Meeting. At the Annual Meeting, 279,413,484 shares of Class A Common Stock and 33,563,400 shares of Class B Common Stock, or approximately 93.36% of the total voting power of shares entitled to vote, were present virtually or represented by proxy, constituting a quorum. At the Annual Meeting, the Company's stockholders voted on the following proposals, which are described in more detail in the Proxy Statement:",
+   "human": "중립",
+   "note": "주총 안건 승인"
+  },
+  {
+   "id": "O16",
+   "source": "SEC",
+   "stratum": "contract",
+   "ticker": "GILD",
+   "name": "GILEAD SCIENCES, INC.",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.03",
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-05-20T20:15:36.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926064518/0001104659-26-064518-index.html",
+   "title": null,
+   "head": "Entry into a Material Definitive Agreement. Supplemental Indenture On May 20, 2026, Gilead Sciences, Inc. (the \"Company\") and Computershare Trust Company, National Association, as successor to Wells Fargo Bank, National Association, as trustee (the \"Trustee\" and, together with the Company, the \"Parties\"), entered into an Eleventh Supplemental Indenture (the \"Eleventh Supplemental Indenture\") to the Indenture between the Parties, dated as of March 30, 2011 (the \"Base Indenture\"). The Eleventh Supplemental Indenture relates to the Company's issuance of (a) $500,000,000 aggregate principal amount of the Company's 4.250% Senior Notes due 2028 (the \"2028 Notes\"), (b) $1,000,000,000 aggregate principal amount of the Company's 4.400% Senior Notes due 2029 (the \"2029 Notes\"), (c) $1,000,000,000 aggregate principal amount of the Company's 4.600% Senior Notes due 2031 (the \"2031 Notes\") and (d) $500,000,000 aggregate principal amount of the Company's 4.900% Senior Notes due 2034 (the \"2034 Notes\" and, together with the 2028 Notes, the 2029 Notes and the 2031 Notes, the \"Notes\"). The Notes were sold in a public offering pursuant to the Company's Registration Statement on Form S-3 (File No. 333-273745). The 2028 Notes will pay interest semi-annually at a rate of 4.250% per annum until May 20, 2028. The 2029 Notes will pay interest semi-annually at a rate of 4.400% per annum until May 20, 2029. The 2031 Notes will pay interest semi-annually at a rate of 4.600% per annum until May 20, 2031 Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant. The information set forth in Item 1.01 is incorporated herein by reference. Other Information. Underwriting Agreement On May 14, 2026, the Company entered into an underwriting agreement (the \"Underwriting Agreement\") with Barclays Capital Inc., BofA Securities, Inc. and Citigroup Global Markets Inc., as representatives of the several underwriters listed in Schedule 1 thereto, relating to the issuance and sale by the Company of the Notes. 1 The description of the Underwriting Agreement contained herein is qualified in its entirety by reference to the Underwriting Agreement, which is filed as Exhibit 1.1 to this Current Report on Form 8-K and is incorporated herein by reference. The above-mentioned offering was made pursuant to the Company's effective shelf registration statement on Form S-3 (File No. 333-273745). An opinion of counsel for the Company is filed as Exhibit 5.",
+   "human": "중립",
+   "note": "채권 발행 계약"
+  },
+  {
+   "id": "O17",
+   "source": "SEC",
+   "stratum": "contract",
+   "ticker": "WULF",
+   "name": "TERAWULF INC.",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-08-14T11:18:03.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925078084/0001104659-25-078084-index.html",
+   "title": "TeraWulf Signs 200+ MW, 10-Year AI Hosting Agreements",
+   "head": "with Fluidstack\nFurther Establishes TeraWulf as a Leading Provider\nof Hyperscale AI Infrastructure, Backed by Tier 1 Counterparties\nTransaction Anchors ~$3.7 Billion in Contracted\nRevenues, with Potential to Reach $8.7 Billion\nThrough Lease Extensions\nGoogle Backstops $1.8 Billion of Fluidstack\nObligations in Support of Project Debt and\nReceives ~8% Equity Stake in TeraWulf\nFluidstack Granted 30-day Exclusivity for CB-5,\nAdding Potential 160 MW of Critical IT Load\nEASTON, Md. — August 14, 2025 — TeraWulf Inc. (Nasdaq:\nWULF) (\"TeraWulf\" or the \"Company\"), a leading owner and operator of vertically integrated, predominantly zero-carbon\ndigital infrastructure, today announced two 10-year high-performance computing (HPC) colocation agreements with Fluidstack, a premier\nAI cloud platform that builds and operates HPC clusters for some of the world's largest companies.\nUnder the agreements, TeraWulf will deliver more than 200 MW of critical\nIT load (representing ~250 MW of gross capacity) at its Lake Mariner data center campus in Western New York. Purpose-built for liquid-cooled\nAI workloads, the facility is engineered to meet the scale, density and resiliency required for next-generation compute.\nThe agreements represent approximately $3.7 billion in contracted revenue\nover the initial 10-year terms and include two five-year extension options which, if exercised, would bring the total contract revenue\nto approximately $8.7 billion.\nTo support the buildout, Google will backstop $1.8 billion of Fluidstack's\nlease obligations to support project-related debt financing and will receive warrants to acquire approximately 41 million shares of TeraWulf\ncommon stock, equating to an approximately 8% pro forma equity ownership stake—aligning TeraWulf with one of the most influential\nglobal AI partners. TeraWulf also plans to access the capital markets to fund a portion of the project.\nAn accompanying presentation regarding the Fluidstack transaction is\navailable on the Company's investor relations website at investors.terawulf.com.\nRapid Deployment Schedule\nPhase one—approximately 40 MW of critical IT load—is expected\nonline in the first half of 2026, with the full 200+ MW deployed by year-end 2026, delivering substantial near-term capacity to Fluidstack.\nLeadership Commentary\n\"This is a defining moment for TeraWulf,\" said Paul Prager,\nChief Executive Officer of TeraWulf. \"We are proud to unite world-class capital and compute partners to deliver the next generation\nof AI infrastructure, powered by low-cost, predominantly zero-carbon energy. This transaction underscores Lake Mariner's status\nas a premier hyperscale-ready campus and further accelerates our strategic expansion into high-performance compute.\"\n\"Fluidstack's commitment underscores the exceptional quality\nand readiness of our Lake Mariner facility and the capabilities of our team,\" added Nazar Khan, Chief Technology Officer of TeraWulf.\n\"With dual 345 kV transmission lines, closed-loop water cooling, and ultra-low-latency fiber connectivity, this campus is purpose-built\nfor today's most demanding AI workloads. Our close collaboration with Fluidstack allowed us to design a fully customized, scalable\nsolution.\"\n\"Fluidstack is proud to be a trusted provider of critical compute\nfor the world's leading AI labs,\" said C&eacute;sar Maklary, Co-Founder and President of Fluidstack. \"Our partnership\nwith TeraWulf reflects our shared commitment to delivering rapid, scalable infrastructure for the AI front",
+   "human": "호재",
+   "note": "10년 장기 계약 37억 달러"
+  },
+  {
+   "id": "O18",
+   "source": "SEC",
+   "stratum": "contract",
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-01-26T11:14:20.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526021616/0001193125-26-021616-index.html",
+   "title": "IonQ to Acquire SkyWater Technology, Creating the Only",
+   "head": "Vertically Integrated Full-Stack Quantum Platform Company\nAccelerates IonQ's Fault-Tolerant Quantum Computing Roadmap through Embedded Access to a Trusted U.S. Foundry, Positioning IonQ as the\nQuantum Partner for the U.S. Government, Allies, and Partners\n200,000 Qubit QPUs Enabling 8,000 Ultra-High Fidelity Logical Qubits\nExpected to Start Functional Testing in 2028; Accelerates 2,000,000 Qubit Chip by Up to a Year\nFacilitates Secure End-to-End Design through Delivery of IonQ's Platform of Next-Generation Quantum Computing, Quantum Networking, Quantum Security, and Quantum Sensing Technologies\nSkyWater Will Continue to Serve Customers as a Pure-Play Semiconductor Foundry and Merchant Supplier\nCompanies to Host Joint Webcast Today at 8:30 a.m. ET\nCOLLEGE PARK, Md. and BLOOMINGTON, Minn. — January 26, 2026 — IonQ (NYSE: IONQ), the world's leading quantum\ncompany, and SkyWater Technology (NASDAQ: SKYT), the largest exclusively U.S.-based, pure-play semiconductor foundry, today announced they have entered into a definitive agreement pursuant to which IonQ will acquire SkyWater for $35.00 per share in\na cash-and-stock transaction, subject to a collar, implying a total equity value of approximately $1.8 billion.\n\"This transformational acquisition enables IonQ to materially accelerate its quantum computing roadmap and secure its fully scalable supply chain\ndomestically. With secure, U.S.-based design, packaging and chip fabrication — IonQ will benefit from vertical integration across our increasingly interlinked quantum computing, quantum networking, quantum security, and quantum sensing\napplications for land, sea, air, and space,\" said Niccolo de Masi, IonQ Chairman and Chief Executive Officer. \"We are confident that uniting our revolutionary quantum platform with SkyWater's leading capabilities in parallel\ninnovation, engineering, and manufacturing, will accelerate America's ability to deploy quantum technology for mission critical applications. This historic transaction will significantly accelerate commercialization of our fully fault-tolerant\nquantum computers and benefit our nation's broader quantum industry, enhancing our national security, economic strength, and technological superiority.\"\nMr. de Masi continued, \"SkyWater is an unrivaled technology innovation partner, and with IonQ's existing quantum sensing and quantum\nnetworking capabilities it will become the preeminent quantum merchant supplier under the continued leadership of Thomas Sonderman. Together, we remain committed to redefining what is possible for business, government, and society in the quantum era\nwhile unlocking long-term value for shareholders of both companies.\"\n\"This combination marks a\npivotal moment in SkyWater's evolution,\" said Thomas Sonderman, Chief Executive Officer of SkyWater Technology. \"As the largest pure-play semiconductor foundry based in the U.S., SkyWater is already the partner of choice for\nadvanced development and manufacturing services in both the public and private sectors as quantum computing and manufacturing increasingly align. Joining forces with IonQ will accelerate multiple engineering pathways for next-generation quantum\nchips, delivering speed, precision, and scale. Importantly, SkyWater remains fully committed to all of our semiconductor foundry customers and will continue as the quantum merchant supplier of choice with an even broader set of quantum sensing and\nquantum networking solutions for all of our customers and partners.\"\nThe c",
+   "human": "중립",
+   "note": "다른 회사 인수 발표(인수하는 쪽)"
+  },
+  {
+   "id": "O19",
+   "source": "SEC",
+   "stratum": "contract",
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "acceptedAt": "2026-03-12T20:32:21.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526104282/0001193125-26-104282-index.html",
+   "title": null,
+   "head": "Entry into a Material Definitive Agreement. ASR Agreements On March 11, 2026, Salesforce, Inc. (the \"Company\" or \"Salesforce\") entered into accelerated share repurchase agreements (the \"ASR Agreements\") with Banco Santander, S.A., Bank of America, N.A., Citibank, N.A., JPMorgan Chase Bank, National Association, and Morgan Stanley & Co. LLC (collectively, the \"ASR Counterparties\"). Under the terms of the ASR Agreements, the Company will repurchase an aggregate of $25 billion of the Company's common stock, $0.001 par value per share (such stock, the \"Common Stock\" ), as part of a share repurchase program (the \"Share Repurchase Program\"). The Company's board of directors (the \"Board\") authorized the Share Repurchase Program in August 2022. In February 2026, the Board authorized an aggregate total of $50 billion of share repurchases under the Share Repurchase Program (inclusive of any amounts remaining under prior authorizations). Pursuant to the terms of the ASR Agreements, the Company will make payments in an aggregate amount of $25 billion to the ASR Counterparties on March 16, 2026, and the Company will receive on March 16, 2026 the initial deliveries of approximately 80% of the total shares that would be purchased under the ASR Agreements, measured based on the closing price of the Common Stock on March 11, 2026. The exact number of shares of Common Stock that the Company will ultimately repurchase pursuant to the ASR Agreements will be determined based on the average of the Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant. The description of the Five-Year Credit Agreement included in Item 1.01 above is hereby incorporated by reference in its entirety into this Item 2.03.",
+   "human": "호재",
+   "note": "250억 달러 자사주 매입 계약"
+  },
+  {
+   "id": "O20",
+   "source": "SEC",
+   "stratum": "contract",
+   "ticker": "INTC",
+   "name": "INTEL CORP",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-08-14T20:14:18.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000123/0000050863-25-000123-index.html",
+   "title": null,
+   "head": "Entry into a Material Definitive Agreement. As previously disclosed, on April 14, 2025, Intel Corporation (\"Intel\"), Intel Americas, Inc., Altera Corporation, (the \"Company\"), and SLP VII Gryphon Aggregator, L.P. (the \"Purchaser\") (collectively, the \"Parties\"), entered into a transaction agreement (the \"Transaction Agreement\") pursuant to which Intel agreed to sell a majority interest in its Altera business operated by the Company to the Purchaser (the \"Transaction\"). On August 11, 2025, the Parties entered into Amendment No. 1 to the Transaction Agreement (\"Amendment No. 1\"), which, among other things, amended the following aspects of the Transaction Agreement: • Purchase Price Calculations : Amendment No. 1 includes various technical changes to the purchase price calculation definitions, which changes are not expected to materially impact the net cash proceeds to Intel from the transaction. • Closing Date : Amendment No. 1 also provides that the closing of the transaction contemplated by the Transaction Agreement (the \"Closing\") shall not occur prior to September 12, 2025, without the prior written consent of each of the Parties, and extends the initial date by which the Closing must occur from August 12, 2025, to September 13, 2025. Forward-Looking Statements This report contains forward-looking statements as to Intel's expectations regarding Amendment No. 1, including the expected impacts of the changes to the purchase price calculation. Such statements involve risks and ",
+   "human": "중립",
+   "note": "기존 매각 계약 수정"
+  },
+  {
+   "id": "O21",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "PG",
+   "name": "PROCTER & GAMBLE Co",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-01-13T21:27:59.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000002/0000080424-26-000002-index.html",
+   "title": "P&G Declares Quarterly Dividend, January 2026",
+   "head": "CINCINNATI, January 13, 2026 — The Board of Directors of The Procter & Gamble Company (NYSE:PG) declared a quarterly dividend of $1.0568 per share on the Common Stock and on the Series A and Series B ESOP Convertible Class A Preferred Stock of the Company, payable on or after February 17, 2026 to Common Stock shareowners of record at the close of business on January 23, 2026, and to Series A and Series B ESOP Convertible Class A Preferred Stock shareowners of record at the start of business on January 23, 2026.\nP&G has been paying a dividend for 135 consecutive years since its incorporation in 1890 and has increased its dividend for 69 consecutive years. This reinforces our commitment to return cash to shareowners, many of whom rely on the steady, reliable income earned with their investment in P&G.\nAbout Procter & Gamble\nP&G serves consumers around the world with one of the strongest portfolios of trusted, quality, leadership brands, including Always®, Ambi Pur®, Ariel®, Bounty®, Charmin®, Crest®, Dawn®, Downy®, Fairy®, Febreze®, Gain®, Gillette®, Head & Shoulders®, Lenor®, Olay®, Oral-B®, Pampers®, Pantene®, SK-II®, Tide®, Vicks®, and Whisper®. The P&G community includes operations in approximately 70 countries worldwide. Please visit https://www.pg.com for the latest news and information about P&G and its brands. For other P&G news, visit us at https://www.pg.com/news .\n# # #\nP&G Media Contacts :\nHenry Molski\n+1-513-505-3587\nP&G Investor Relations Contact :\nJohn Chevalier\n+1-513-983-9974\nCategory: PG-IR",
+   "human": "중립",
+   "note": "정기 분기 배당"
+  },
+  {
+   "id": "O22",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "UAL",
+   "name": "United Airlines Holdings, Inc.",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-04-27T11:07:44.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465926048992/0001104659-26-048992-index.html",
+   "title": "incredible for customers together. I always knew that the only way any merger could be successful (and approved) is if it was great for",
+   "head": "customers and with a willing partner that shared my big, bold vision. I was confident that this combination, which would have been about\nadding and not subtracting, creating a truly great airline that customers love, could get regulatory approval. I was hoping to pitch\nthat story to American, but they declined to engage and instead responded by publicly closing the door. And without a willing partner,\nsomething this big simply can't get done.\nIn the past, airline mergers usually have been about two struggling\nairlines coming together to cut costs, flights and headcount. My aspirations could not be more different. The bold idea I wanted to pursue\nwas about growth that would usher in a brand new era of leadership by U.S. aviation. After all, flight was born here and the storied names\nof the past, including both United and American, set the standards that the rest of the world aspired to. By combining our airlines and\nusing that scale to revolutionize our customers' experience, we'd create a new, thriving U.S. airline that would be the very\nbest in the world for customers — full stop.\nWhile American's public comments make it clear that a merger\nlike this is off the table for the foreseeable future, I do think it's worth taking the time to describe in some more detail what this\ncould have looked like.\nTo start, it's clear the strategy United has been implementing over\nthe last several years is winning: building a brand loyal airline by de-commoditizing travel, investing in the customer experience and\ncreating value for every customer no matter where they are sitting.\nIn the simplest terms, combining United and American could: 1) scale\nand grow that winning, customer-focused approach, 2) unlock incredible, new opportunities for both airlines' customers, employees\nand the communities we serve and 3) create a great, new U.S. airline with the scale to compete and lead around the globe.\nHere are some of the benefits the combination could produce:\nFly an airline that customers love to even more places:\nUnited is already changing what it means to be an airline by having the best service, technology, reliability, and products —\nfor every customer — so that flying on United feels better than other airlines. And, we have big plans to do even more.\nBringing those benefits to even more people gives customers of both airlines more choice and more value, including best-in-class\nproducts, technology and experiences as well as a more valuable loyalty and rewards program that offers more opportunities to earn\nand use miles. The combined airline would have been about growth — especially internationally and with expanded service\nto smaller communities — both of which are mathematically enabled by having a larger network.\nCreate even more value: Price and affordability are important,\nbut unless you think air travel is just a commodity, &lsquo;value' matters too. The truth is that in 2025 ticket prices were 29%\ncheaper than they were pre-pandemic (adjusted for inflation). And in that time, United has focused on providing ever more value to customers\nby investing in our product: newer, more modern aircraft with bigger bins, screens in every seat, Bluetooth connectivity, free Starlink\nWi-Fi and an award-winning mobile app, just to name a few things. A merger of United and American (and the growth that would have come\nwith it) would have dramatically increased the total number of economy seats in the marketplace, offering cost-conscious customers more\naffordable w",
+   "human": "중립",
+   "note": "무산된 합병 구상에 대한 CEO 글"
+  },
+  {
+   "id": "O23",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "MSTR",
+   "name": "Strategy Inc",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "acceptedAt": "2026-10-19T12:00:13.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526424688/0001193125-26-424688-index.html",
+   "title": null,
+   "head": "Regulation FD Disclosure. Strategy Dashboard Strategy also maintains a dashboard on its website (www.strategy.com) as a disclosure channel for providing broad, non-exclusionary distribution of information regarding Strategy to the public, including information regarding market prices of its outstanding securities, bitcoin purchases and holdings, certain key performance indicator metrics and other supplemental information, and as one means of disclosing non-public information in compliance with its disclosure obligations under Regulation FD. Investors and others are encouraged to regularly review the information that Strategy makes public via the website dashboard. Furnished Information The information disclosed pursuant to Item 7.01 in this Current Report on Form 8-K shall not be deemed \"filed\" for purposes of Section 18 of the Exchange Act, or otherwise subject to the liabilities of that section, nor shall it be deemed incorporated by reference in any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as expressly set forth by specific reference in such a filing. Other Events. ATM Update On October 19, 2026, Strategy Inc (\"Strategy\") announced an update with respect to sales made under its at-the-market offering program (\"ATM\") of the following securities: During Period October 12, 2026 to October 18, 2026 As of October 18, 2026 Security Shares Sold Notional Value (in millions) (1) Net Proceeds (in millions) (2) Available for Issuance and Sale (in millions) STRF Stock - $ - $ - $ 1,619.3 10.00% Series A Perpetual Strife Preferred Stock STRC Stock - $ - $ - $ 17,510.8 Variable Rate Series A Perpetual Stretch Preferred Stock STRK Stock - $ - $ - $ 2,100.0 8.00% Series A Perpetual Strike Preferred Stock STRD Stock - $ - $ - $ 4,014.8 10.00% Series A Perpetual Stride Preferred Stock MSTR Stock 140,872 $ - $ 22.0 (3) $ 18,785.6 Class A Common Stock Total $ 22.0 (1) The total face value of the shares of preferred stock sold, which is used to calculate dividends thereon. (2) Net proceeds are presented net of sales commission. (3) The net proceeds from MSTR Stock sales were used to fund bitcoin purchases. BTC Update On October 19, 2026, Strategy announced updates with respect to its bitcoin holdings: During Period October 12, 2026 to October 18, 2026 As of October 18, 2026 BTC Purchased (1) Aggregate Purchase Price (in millions) (2) Average Purchase Price (2) Aggregate BTC Holdings Aggregate Purchase Price (in billions) (2) Average P",
+   "human": "중립",
+   "note": "정보 공개 창구 안내"
+  },
+  {
+   "id": "O24",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "INTU",
+   "name": "INTUIT INC.",
+   "form": "8-K",
+   "items": [
+    "7.01"
+   ],
+   "acceptedAt": "2026-03-16T20:23:20.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000017/0000896878-26-000017-index.html",
+   "title": null,
+   "head": "REGULATION FD DISCLOSURE. On March 16, 2026, Intuit Inc. (the \"Company\") announced that its founder and its executive leadership team terminated all of their outstanding pre-scheduled stock sales plans established under Rule 10b5-1 under the Securities Exchange Act of 1934, as amended (the \"Exchange Act\"). The Company also reiterated its intent to substantially accelerate repurchases under its share repurchase plan to utilize up to $3.5 billion that remained under its board authorization at January 31, 2026. In the first half of its fiscal year, the Company repurchased $1.8 billion of Intuit shares, a 40 percent increase compared to prior year. The information contained in this Current Report on Form 8-K is furnished and shall not be deemed to be \"filed\" for purposes of Section 18 of the Exchange Act, or otherwise subject to the liabilities of that section, nor shall it be deemed incorporated by reference in any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as shall be expressly stated by specific reference in such filing. Forward-looking statements This report contains forward-looking statements, including expectations regarding the amount, timing and impact of any future share repurchases and dividends; forecasts and timing of growth and future financial results; Intuit's prospects for the business in fiscal 2026 and beyond; and innovation across our ecosystem. Because these forward-looking statements involve risks and uncertainties, there",
+   "human": "호재",
+   "note": "경영진 주식 매도 계획 철회, 자사주 매입 가속"
+  },
+  {
+   "id": "O25",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "RKLB",
+   "name": "Rocket Lab Corp",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-09-15T10:44:20.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001769/0001753926-26-001769-index.html",
+   "title": "Acquisition Now Fully Financed: Rocket Lab completes the $1.944 billion At-The-Market",
+   "head": "(ATM) equity offering, securing the required cash consideration (alongside available liquidity)\nto fully fund its pending acquisition of Iridium Communications - expected to close in mid-2027,\npending regulatory approvals.\n&bull;\nCost-Effective\nDebt Structure Secured: Iridium amends its existing $1.775 billion credit\nfacility to permit the change of control, establishing long-term, cost-effective permanent\nfinancing backed by Iridium's strong free cash flow and a parent guarantee from Rocket\nLab USA.\n&bull;\nBridge\nFacility Terminated: Rocket Lab successfully cancels the initial $3.6B senior\nsecured bridge facility, de-risking the capital structure ahead of the targeted close of\nthe acquisition in mid-2027.\nLong\nBeach, California. September 15, 2026 — Rocket Lab Corporation (Nasdaq: RKLB) (\"Rocket Lab\" or the \"Company\"),\na global leader in launch services and space systems, today announced it has successfully completed several critical milestones to fully\nfinance its pending acquisition of Iridium Communications Inc. (\"Iridium\" and such pending transaction, the \"Iridium\nAcquisition\").\nATM\nProgram Update\nRocket\nLab has completed its previously announced At-The-Market share sale (the \"ATM Program\"), raising approximately $1.944 billion\nin gross proceeds through the issuance of 29.3 million shares (before commissions and offering expenses).\nRocket\nLab intends to use the net proceeds from the ATM Program to fund cash payments under the Iridium Acquisition. If the Company does not\nconsummate the Iridium Acquisition or if it has excess proceeds from the offering of shares under the ATM Program, the Company intends\nto use the net proceeds to fund future growth, including potential future acquisitions, and for general corporate and working capital\npurposes.\nChange\nof Control Consent and Amendment for Iridium Existing Credit Agreement\nOn\nSeptember 15, 2026, Iridium entered into an amendment (the \"Change of Control Amendment\") to its existing term loan\nfacility for its outstanding $1.775 billion term loans (as of June 30, 2026) (the \"Iridium Term Loan\") to obtain consent\nfrom the requisite lenders to, among other things, amend the definition of \"Change of Control\" under the credit\nagreement to carve out Rocket Lab's pending acquisition of Iridium. As part of the Change of Control Amendment, Rocket Lab\nUSA, Inc., the Company's primary operating subsidiary and anticipated parent company of Iridium, will provide an unsecured\nguarantee of the Iridium Term Loan upon the closing of the Iridium Acquisition.\nThe\ncompletion of the Change of Control Amendment will provide Rocket Lab with cost-effective, permanent financing upon the closing of the\nIridium Acquisition, supported by Iridium substantial free cash flow.\nTermination\nof Debt Commitment Letter\nThe\nIridium Term Loan, together with the proceeds raised to date under the ATM Program and other unrestricted cash and cash equivalents available\nto the Company, represent an amount sufficient to pay the required cash consideration, repay certain Iridium indebtedness (other than\nthe Iridium Term Loan) and pay related fees and expenses at the closing of the Iridium Acquisition. In connection with the consummation\nof the Change of Control Amendment the Company also terminated its $3.6 billion debt commitment for a senior secured debt bridge facility\nit had entered into in connection with the Iridium Acquisition merger agreement on June 28, 2026.\nThe\ncompletion of the Change of Control Amendment and the proceeds",
+   "human": "중립",
+   "note": "인수 자금용 주식 발행 완료(희석)와 자금 확보(엇갈림)"
+  },
+  {
+   "id": "O26",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "CCL",
+   "name": "Carnival Corp Ltd.",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-09-30T12:39:24.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/815097/000095014225002569/0000950142-25-002569-index.html",
+   "title": "Carnival Corporation & plc Announces the Launch",
+   "head": "of New Senior Unsecured Notes Offering\nMIAMI, September 30, 2025 /PRNewswire/ -- Carnival\nCorporation & plc (NYSE/LSE: CCL; NYSE: CUK) today announced that Carnival Corporation (the \"Company\") commenced a private\noffering (the \"Notes Offering\") of new senior unsecured notes in an aggregate principal amount of $1.25 billion, expected\nto mature in 2029 (the \"Notes\"). The Company intends to use the proceeds, together with cash on hand, to fully redeem its\n$2.0 billion 6.000% senior unsecured notes due 2029 (the \"2029 Unsecured Notes\") after the closing of the Notes Offering,\nexpecting to reduce interest expense. The indenture that will govern the Notes is expected to have investment grade-style covenants.\nThis press release does\nnot constitute a notice of redemption with respect to the 2029 Unsecured Notes .\nThe Notes will be offered only to persons reasonably\nbelieved to be qualified institutional buyers in reliance on Rule 144A under the Securities Act of 1933, as amended (the \"Securities\nAct\"), and outside the United States, only to non-U.S. investors pursuant to Regulation S under the Securities Act.\nThe Notes will not be registered under the Securities\nAct or any state securities laws and may not be offered or sold in the United States absent registration or an applicable exemption from\nthe registration requirements of the Securities Act and applicable state laws.\nThis press release shall not constitute an offer to\nsell or the solicitation of an offer to purchase the Notes or any other securities and shall not constitute an offer, solicitation or\nsale in any state or jurisdiction in which such offering, solicitation or sale would be unlawful.\nAbout Carnival Corporation & plc\nCarnival Corporation & plc is the largest global\ncruise company, and among the largest leisure travel companies, with a portfolio of world-class cruise lines - AIDA Cruises, Carnival\nCruise Line, Costa Cruises, Cunard, Holland America Line, P&O Cruises, Princess Cruises and Seabourn.\nCautionary Note Concerning Forward-Looking Statements\nCertain statements in this press release constitute\nforward-looking statements under the Private Securities Litigation Reform Act of 1995. These statements relate to, among other things,\nthe financing transactions described herein, future results, operations, outlooks, plans, goals, reputation, cash flows and liquidity\nand other events which have not yet occurred. Forward-looking statements reflect management's current expectations and are subject\nto risks, uncertainties and other factors that could cause our actual results, performance or achievements to differ materially from\nthe future results, performance or achievements expressed or implied in those forward-looking statements. Factors that could affect our\nresults include, among others, those discussed under the caption \"Risk Factors\" in our most recent annual report on Form\n10-K, as well as our other filings with the Securities and Exchange Commission (the \"SEC\"), copies of which may be obtained\nby visiting the Investor Relations page of our website at www.carnivalcorp.com/investors/\nor the SEC's website at www.sec.gov . Undue reliance should not be placed on the forward-looking\nstatements in this release, which are based on information available to us on the date hereof. We undertake no obligation to publicly\nupdate or revise any forward-looking statements, whether as a result of new information, future events or otherwise.\nSOURCE Carnival Corporation & plc\nCarnival Corporat",
+   "human": "중립",
+   "note": "채권 차환 발행"
+  },
+  {
+   "id": "O27",
+   "source": "SEC",
+   "stratum": "fd",
+   "ticker": "COF",
+   "name": "CAPITAL ONE FINANCIAL CORP",
+   "form": "8-K",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-09-08T20:15:55.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762825000255/0000927628-25-000255-index.html",
+   "title": null,
+   "head": "Regulation FD Disclosure. Capital One Financial Corporation (the \"Company\") will present at the Barclays 23rd Annual Global Financial Services Conference in New York, New York on Tuesday, September 9, 2025, at 2:00 p.m. EST. A live audio webcast will be available via the Company's website (http://www.capitalone.com). Choose \"Investors\" to access the Investor Center and listen to the presentation. The replay of the presentation will be archived on the Company's website through at least September 23, 2025. Note : Information in this report furnished pursuant to Item 7.01 shall not be deemed to be \"filed\" for the purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the \"Exchange Act\"), or otherwise subject to the liabilities of that section, nor shall it be deemed incorporated by reference in any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as shall be expressly stated by specific reference in such filing. This report will not be deemed an admission as to the materiality of any information in the report that is required to be disclosed solely by Regulation FD.",
+   "human": "중립",
+   "note": "행사 참석 안내"
+  },
+  {
+   "id": "O28",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "PEP",
+   "name": "PEPSICO INC",
+   "form": "8-K",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-07-23T20:30:57.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465925070029/0001104659-25-070029-index.html",
+   "title": null,
+   "head": "Other Events. PepsiCo Senior Notes Offering. On July 21, 2025, PepsiCo, Inc. (\"PepsiCo\") announced an offering of $750,000,000 aggregate principal amount of its 4.100% Senior Notes due 2029 (the \"2029 Notes\"), $650,000,000 aggregate principal amount of its 4.300% Senior Notes due 2030 (the \"2030 Notes\"), $850,000,000 aggregate principal amount of its 4.650% Senior Notes due 2032 (the \"2032 Notes\") and $1,250,000,000 aggregate principal amount of its 5.000% Senior Notes due 2035 (the \"2035 Notes,\" and together with the 2029 Notes, 2030 Notes and 2032 Notes, the \"Notes\"). BofA Securities, Inc., Citigroup Global Markets Inc. and J.P. Morgan Securities LLC were joint book-running managers for the offering of the Notes. PepsiCo received net proceeds of approximately $3,484 million, after deducting underwriting discounts and estimated offering expenses payable by PepsiCo. The net proceeds will be used for general corporate purposes, including the repayment of commercial paper. The Notes were offered and sold pursuant to a Terms Agreement (the \"Terms Agreement\") dated July 21, 2025 (incorporating the PepsiCo, Inc. Underwriting Agreement Standard Provisions dated as of November 18, 2019 (the \"Standard Provisions\")) among PepsiCo and the representatives of the several underwriters, under PepsiCo's automatic shelf registration statement on Form S-3 (File No. 333-277003), filed with the Securities and Exchange Commission (the \"SEC\") on February 12, 2024 (the \"Registration Statement\").",
+   "human": "중립",
+   "note": "채권 발행"
+  },
+  {
+   "id": "O29",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "BNY",
+   "name": "Bank of New York Mellon Corp",
+   "form": "8-K",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-08-20T13:13:55.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312526358252/0001193125-26-358252-index.html",
+   "title": "BNY Announces Redemption of 1,000,000 Depositary Shares, Each Representing a 1/100th Interest in a Share of its Series F Noncumulative",
+   "head": "Perpetual Preferred Stock\nNEW YORK, August 20, 2026 /PRNewswire/ — The Bank of New York Mellon Corporation (\"BNY\") (NYSE:\nBNY), a global financial services company, today announced that it will redeem all outstanding shares of its Series F Noncumulative Perpetual Preferred Stock (the \"Series F Preferred Stock\") and all of the corresponding\ndepositary shares (\"Depositary Shares\"), each representing a 1/100th interest in a share of the Series F Preferred Stock. There are currently 10,000 shares of Series F Preferred Stock and 1,000,000 Depositary Shares\noutstanding.\nThe redemption date for the Series F Preferred Stock and the Depositary Shares will be the dividend payment date on September 20,\n2026 (the \"Redemption Date\") and payment of the Redemption Payment (as defined below) will be made on September 21, 2026, the first business day following the Redemption Date (the \"Payment Date\"). The redemption price\nfor the Depositary Shares will equal $1,000 per Depositary Share (equivalent to $100,000 per share of Series F Preferred Stock) (the \"Redemption Payment\"). The Redemption Payment does not include the dividend payment that will be\npayable on the Payment Date to holders of record on the record date for such dividend payment. On and after the Redemption Date, the Series F Preferred Stock and the Depositary Shares will no longer be deemed outstanding and dividends in\nrespect of the Series F Preferred Stock represented by the Depositary Shares will no longer accrue.\nSimultaneously with the redemption of the\nSeries F Preferred Stock, the outstanding Depositary Shares will be redeemed in accordance with the applicable procedures of The Depository Trust Company (\"DTC\"), for an amount per Depositary Share equal to the Redemption Payment.\nAll Depositary Shares are held in book-entry form through DTC and will be redeemed in accordance with the procedures of DTC.\nComputershare Inc. and Computershare Trust Company, N.A., jointly, are the depositary (the \"Depositary\"), and Computershare Trust Company, N.A.,\nis the transfer agent and registrar for the Series F Preferred Stock and the Depositary Shares. The Depositary's address and telephone number are as follows:\nFirst Class/Registered/Certified\nComputershare Trust\nCompany, N.A.\nAttn: Corporate Actions, BNY Redemption Series F\n150 Royall Street, Suite 101\nCanton, MA 02021\n1-800-546-5141 or 1-781-575-2765\nInvestors in the\nDepositary Shares should contact the bank or broker through which they hold a beneficial interest in the Depositary Shares for information about obtaining the Redemption Payment for the Depositary Shares in which they have a beneficial interest.\nAbout BNY\nBNY is a global financial services\nplatforms company at the heart of the world's capital markets. For more than 240 years BNY has partnered alongside clients, using its expertise and platforms to help them operate more efficiently and accelerate growth. Today BNY serves over\n90% of Fortune 100 companies and nearly all the top 100 banks globally. BNY supports governments in funding local projects and works with over 90% of the top 100 pension plans to safeguard investments for millions of individuals. As of June 30,\n2026, BNY oversees $62.6 trillion in assets under custody and/or administration and $2.2 trillion in assets under management.\nBNY is the corporate brand\nof The Bank of New York Mellon Corporation (NYSE: BNY). Headquartered in New York City, BNY has been named among Fortune's World's Most Admired Companies and Fast Company",
+   "human": "중립",
+   "note": "우선주 상환"
+  },
+  {
+   "id": "O30",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "BSX",
+   "name": "BOSTON SCIENTIFIC CORP",
+   "form": "8-K",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-01-16T21:26:10.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572525000003/0000885725-25-000003-index.html",
+   "title": null,
+   "head": "EX-99.1\n2\nex991stipulationofsettle.htm\nEX-99.1\nex991stipulationofsettle\nUNITED STATES DISTRICT COURT DISTRICT OF MASSACHUSETTS DIANE NACHBAUR, Derivatively on Behalf of Nominal Defendant BOSTON SCIENTIFIC CORPORATION, Plaintiff, v. MICHAEL F. MAHONEY, NELDA J. CONNORS, CHARLES J. DOCKENDORFF, YOSHIAKI FUJIMORI, DONNA A. JAMES, EDWARD J. LUDWIG, DAVID ROUX, JOHN E. SUNUNU, ELLEN M. ZANE JOSEPH M. FITZGERALD, AND DANIEL J. BRENNAN, SHAWN MCCARTHY, IAN MEREDITH, KEVIN BALLINGER, and SUSAN VISSERS LISA, Defendants, BOSTON SCIENTIFIC CORPORATION, Nominal Defendant. Case No. 1:23-cv-10750-FDS STIPULATION AND AGREEMENT OF SETTLEMENT This Stipulation and Agreement of Settlement, dated September 6, 2024 (with the exhibits annexed hereto, the \"Stipulation\"), is made and entered into by and among the following parties, and by and through their respective counsel: (i) Plaintiff Diane Nachbaur (\"Nachbaur\"), plaintiff in the above-captioned shareholder derivative action (the \"Action\") brought derivatively on behalf of Boston Scientific Corporation (\"Boston Scientific\" or the \"Company\"); (ii) plaintiff Frank Tripson (\"Tripson\"), plaintiff in the shareholder derivative action Tripson v. Mahoney, et al., C.A. No. 2023-1048-MTZ (Del. Ch.) (the \"Delaware Action\"), pending in the Delaware Court of Chancery; (iii) Excavators Union Local 731 Pension Fund (\"Local 731\"), a Company stockholder Case 1:23-cv-10750-FDS Document 32-1 Filed 09/26/24 Page 1 of 121 Exhibit 99.1 2 who made a books and records demand on Boston Scientific pursuant to 8 Del. C. &sect; 220; (iv) individual defendants Michael F. Mahoney, Nelda J. Connors, Charles J. Dockendorff, Yoshiaki Fujimori, Donna A. James, Edward J. Ludwig, David Roux, John E. Sununu, Ellen M. Zane, Joseph M. Fitzgerald, Daniel J. Brennan, Shawn McCarthy, Ian Meredith, Kevin Ballinger, Susan Vissers Lisa, and Stephen P. MacMillan; and (v) Nominal Defendant Boston Scientific (collectively, the \"Settling Parties\"). The Stipulation is intended by th",
+   "human": "중립",
+   "note": "주주 대표 소송 합의"
+  },
+  {
+   "id": "O31",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "RTX",
+   "name": "RTX Corp",
+   "form": "8-K",
+   "items": [
+    "8.01"
+   ],
+   "acceptedAt": "2025-09-24T13:08:33.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182925000036/0000101829-25-000036-index.html",
+   "title": null,
+   "head": "Other Events. On September 19, 2025, RTX Corporation (the \" Company \") became aware of a product cybersecurity incident involving ransomware on systems that support its Multi-User System Environment (\" MUSE \") passenger processing software. This software enables multiple airlines to share check-in and gate resources at airports, including baggage handling. The MUSE airport systems operate outside of the RTX enterprise network, residing on customer-specific networks. Upon detecting the incident, the Company activated its incident response plan and promptly took steps to assess, contain, respond to and remediate the incident. The Company is diligently investigating the incident with the assistance of internal and external cybersecurity experts and has notified domestic and international law enforcement authorities and certain other government agencies. The Company is also communicating with its customers and other stakeholders and providing technical support and guidance to affected airlines and airports. Our customers have shifted to back-up or manual processes and have experienced certain flight delays and cancellations. While our investigation and assessment of this product cybersecurity incident is ongoing, it has not had a material impact and is not reasonably expected to have a material impact, on the Company's financial condition, business operations or results of operations. Cautionary Statement Regarding Forward-Looking Statements This Current Report on Form 8-K contai",
+   "human": "악재",
+   "note": "랜섬웨어 사고"
+  },
+  {
+   "id": "O32",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "form": "8-K",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-09-16T13:08:45.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781125000187/0001327811-25-000187-index.html",
+   "title": "Workday Signs Definitive Agreement to Acquire Sana",
+   "head": "Acquisition to Turn Workday into the New Front Door for Work\nAcquisition Will Combine Sana's AI-Powered Search, Agents, and Learning With Workday Context and Data to Power Proactive, Personalized, and Intelligent Employee Experiences\nPLEASANTON, Calif. — Sept. 16, 2025 — Workday, Inc. (NASDAQ: WDAY), the enterprise AI platform for managing people , money , and agents , has entered into a definitive agreement to acquire Sana , a leading AI company building the next generation of enterprise knowledge tools. Sana will power a new Workday experience—where knowledge, data, action, and learning come together as one and create the new front door for work.\nSince its founding in 2016, Sana has been at the forefront of AI for work, developing intuitive tools that elevate humans with AI. Sana's core products, Sana Learn and Sana Agents, have already served over one million users across hundreds of enterprises.\nIn addition to powering a new Workday experience, Sana will continue to develop Sana Learn and Sana Agents. As part of Workday, Sana will be able to accelerate its growth and deliver even more innovation to its customers at scale.\n\"Sana's team, AI-native approach and beautiful design perfectly align with our vision to reimagine the future of work,\" said Gerrit Kazmaier, president, Product & Technology, Workday. \"This will make Workday the new front door for work, delivering a proactive, personalized, and intelligent experience that unlocks unmatched AI capabilities for the workplace.\"\n\"Our focus has always been on creating intuitive AI tools that improve how people learn and work,\" said Joel Hellermark, founder and CEO of Sana. \"I'm excited to bring these tools to 75 million Workday users and partner with Workday's iconic team to launch a new era of superintelligence for work.\"\nThe New Front Door for Work: A Reimagined Workday Experience\nWith Sana, Workday will create the work experience of the future, where enterprise knowledge, data and actions converge into one. This will help people get their work done and empower employees with AI agents that can:\n• Find answers, information and files by instantly searching across a company's most critical data sources, including Workday, Google Drive, SharePoint, and Office365.\n• Act proactively by anticipating needs, summarizing insights, and assisting with projects.\n• Create presentations, documents, and dashboards, even full learning courses, based on company knowledge.\n• Automate repetitive tasks and routine work by executing workflows end-to-end.\nLeveraging Workday's unique data and context around people and money—as well as a rich ecosystem of builders and partners—the employee experience will become personalized and proactive, better anticipating employee needs based on their role, team, and projects. For example, hiring managers will be able to generate tailored dashboards to monitor their live recruitment pipeline, automate the end-to-end performance review process, and receive proactive suggestions on onboarding new hires based on real-time performance data.\nUnlocking a New Era of Enterprise AI\nSana Agents extends enterprise AI beyond basic search and chat. With the platform's no-code agent builder, users can create AI agents to automate repetitive tasks and act proactively on their behalf. These agents streamline workflows while helping ensure that every action remains secure and compliant with company policies through the Workday Agent System of Record.\nExisting customers are realizing sign",
+   "human": "중립",
+   "note": "다른 회사 인수 발표(인수하는 쪽)"
+  },
+  {
+   "id": "O33",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "NXPI",
+   "name": "NXP Semiconductors N.V.",
+   "form": "8-K",
+   "items": [
+    "8.01"
+   ],
+   "acceptedAt": "2025-03-06T13:18:14.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344725000021/0001413447-25-000021-index.html",
+   "title": "NXP Semiconductors Announces Quarterly Dividend",
+   "head": "EINDHOVEN, The Netherlands, March 6, 2025 — As part of its ongoing capital return program, NXP Semiconductors N.V. (NASDAQ: NXPI) today announced that its board of directors has approved the payment of an interim dividend. The actions are based on the continued and significant strength of the NXP capital structure, and the board's confidence in the company's ability to drive long-term growth and strong cash flow.\nThe board of directors has approved the payment of an interim dividend of $1.014 per ordinary share for the first quarter of 2025. The interim dividend will be paid in cash on April 9, 2025, to shareholders of record as of March 19, 2025.\nTaxation — Cash Dividends\nCash dividends will be subject to the deduction of Dutch dividend withholding tax at the rate of 15 percent, which may be reduced in certain circumstances. Non-Dutch resident shareholders, depending on their circumstances, may be entitled to a full or partial refund of Dutch dividend withholding tax. If you are uncertain as to the tax treatment of any dividends, consult your tax advisor.\nAbout NXP Semiconductors\nNXP Semiconductors N.V. (NASDAQ: NXPI) is the trusted partner for innovative solutions in the automotive, industrial & IoT, mobile, and communications infrastructure markets. NXP's \"Brighter Together\" approach combines leading-edge technology with pioneering people to develop system solutions that make the connected world better, safer, and more secure. The company has operations in more than 30 countries and posted revenue of $12.61 billion in 2024. Find out more at www.nxp.com.\nForward-looking Statements\nThis document includes forward-looking statements which include statements regarding NXP's business strategy, financial condition, results of operations, market data, as well as any other statements which are not historical facts. By their nature, forward-looking statements are subject to numerous factors, risks and uncertainties that could cause actual outcomes and results to be materially different from those projected. These factors, risks and uncertainties include the following: market demand and semiconductor industry conditions; our ability to successfully introduce new technologies and products; the demand for the goods into which NXP's products are incorporated; trade disputes between the U.S. and China, potential increase of barriers to international trade and resulting disruptions to NXP's established supply chains; the impact of government actions and regulations, including restrictions on the export of US-regulated products and technology; increasing and evolving cybersecurity threats and privacy risks, including theft of sensitive or confidential data; the ability to generate sufficient cash, raise sufficient capital or refinance corporate debt at or before maturity to meet both NXP's debt service and research and development and capital investment requirements; our ability to accurately estimate demand and match our production capacity accordingly or obtain supplies from third-party producers to meet demand; our access to production capacity from third-party outsourcing partners, and any events that might affect their business or NXP's relationship with them; our ability to secure adequate and timely supply of equipment and materials from suppliers; our ability to avoid operational problems and product defects and, if such issues were to arise, to correct them quickly; our ability to form strategic partnerships and joint ventures and to success",
+   "human": "중립",
+   "note": "정기 배당"
+  },
+  {
+   "id": "O34",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "WFC",
+   "name": "WELLS FARGO & COMPANY/MN",
+   "form": "8-K",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2025-02-13T22:06:28.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297125000061/0000072971-25-000061-index.html",
+   "title": null,
+   "head": "EX-99.1\n2\nexhibit991-newsreleasexfeb.htm\nEXHIBIT 99.1\nDocument\nExhibit 99.1\nNews Release | February 13, 2025\nWells Fargo Confirms Termination of 2018 OCC Compliance Consent Order\nSAN FRANCISCO — February 13, 2025 — Wells Fargo & Company (NYSE: WFC) today confirmed that the Office of the Comptroller of the Currency (OCC) terminated its 2018 consent order related to the company's compliance risk management program. This is the tenth consent order closed by Wells Fargo's regulators since 2019.\nCharlie Scharf, Wells Fargo's CEO, said of today's news:\n\"We are pleased that the OCC has validated the work required in the 2018 compliance consent order and has terminated the enforcement action. This development, along with the termination of three other consent orders in the last three weeks and the termination by the OCC of the 2016 sales practices consent order last year, is a huge accomplishment for the many thousands of people at Wells Fargo who have worked tirelessly to transform the company. We are a different company today than when the new management team arrived. We remain focused and confident in our ability to complete the work required in our remaining consent orders, while building one of the most respected financial institutions in the country.\"\nAbout Wells Fargo",
+   "human": "호재",
+   "note": "규제 당국 제재 명령 종료"
+  },
+  {
+   "id": "O35",
+   "source": "SEC",
+   "stratum": "other",
+   "ticker": "KLAC",
+   "name": "KLA CORP",
+   "form": "8-K",
+   "items": [
+    "5.07",
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-11-06T21:05:07.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/319201/000119312526451824/0001193125-26-451824-index.html",
+   "title": "KLA Declares Regular Cash Dividend",
+   "head": "MILPITAS, Calif., Nov. 5, 2026 — The KLA Corporation (NASDAQ: KLAC) Board of Directors today declared a quarterly cash dividend of $0.23 per share on\nits common stock, payable on Dec. 1, 2026 to KLA shareholders of record as of the close of business on Nov. 16, 2026.\nAbout KLA:\nKLA Corporation (\"KLA\") develops industry-leading equipment and services that enable innovation throughout the electronics industry. We provide\nadvanced process control and process-enabling solutions for manufacturing wafers and reticles, integrated circuits, packaging and printed circuit boards. In close collaboration with leading customers across the globe, our expert teams of physicists,\nengineers, data scientists and problem-solvers design solutions that move the world forward. Investors and others should note that KLA announces material financial information including SEC filings, press releases, public earnings calls and\nconference webcasts using an investor relations website ( ir.kla.com ). Additional information may be found at: www.kla.com .",
+   "human": "중립",
+   "note": "정기 배당·주총"
+  },
+  {
+   "id": "O36",
+   "source": "SEC",
+   "stratum": "rare",
+   "ticker": "SNPS",
+   "name": "SYNOPSYS INC",
+   "form": "8-K",
+   "items": [
+    "2.05"
+   ],
+   "acceptedAt": "2025-11-12T14:15:50.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312525276232/0001193125-25-276232-index.html",
+   "title": null,
+   "head": "Costs Associated with Exit or Disposal Activities. On November 9, 2025, the Board of Directors of Synopsys, Inc. (\" Synopsys \") approved a restructuring plan that is expected to result in the termination of approximately 10% of Synopsys' workforce as of fiscal 2025 year-end (the \" Restructuring Plan \"). This restructuring will allow Synopsys to invest in key growth opportunities and drive business efficiencies following the completion of its acquisition of ANSYS, Inc. Synopsys currently estimates that it will recognize pre-tax charges to its GAAP financial results ranging from $300 million to $350 million consisting of severance and other one-time termination benefits, and other costs such as certain site closures as part of its global site strategy. Synopsys expects a majority of the workforce reductions in fiscal year 2026 and to substantially complete the Restructuring Plan by the end of fiscal year 2027, subject to local law and consultation requirements. This Item 2.05 includes certain forward-looking statements with respect to the size and scope of the restructuring, and the approximate amount and expected timing of the related charges. These statements involve risks, uncertainties and other factors that could cause Synopsys' actual results, time frames or achievements to differ materially from those expressed or implied in such forward-looking statements. Such risks, uncertainties and factors include but are not limited to, Synopsys' ability to implement the restructur",
+   "human": "악재",
+   "note": "인력 10% 감축과 구조조정 비용"
+  },
+  {
+   "id": "O37",
+   "source": "SEC",
+   "stratum": "rare",
+   "ticker": "IREN",
+   "name": "IREN Ltd",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.03",
+    "3.02",
+    "8.01",
+    "9.01"
+   ],
+   "acceptedAt": "2026-05-14T20:06:36.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126021285/0001140361-26-021285-index.html",
+   "title": "Capped call transactions entered into in connection with the notes, which are generally expected to provide a hedge upon conversions up to an initial cap price of $110.30",
+   "head": "per share, which represents a 100% premium (as compared to the 32.5% conversion premium under the notes)\n•\nJ.P. Morgan Securities LLC, Goldman Sachs & Co. LLC, Citigroup Global Markets Inc., Jefferies LLC, MUFG Securities Americas Inc., Wells Fargo Securities, LLC and Cantor\nFitzgerald & Co. acted as bookrunners\n•\nBBVA Securities Inc., Credit Agricole Securities (USA) Inc., BTIG, LLC, Canaccord Genuity LLC, Macquarie Capital (USA) Inc. and Moelis & Company LLC acted as\nco-managers\nUse of proceeds\nThe net proceeds from the offering are approximately $2.96 billion, after deducting the initial purchasers' discounts and commissions and\nIREN's estimated offering expenses.\nIREN intends to use the net proceeds as follows:\n•\n$201.3 million to fund the cost of the capped call transactions (described below)\n•\nGeneral corporate purposes and working capital\nCapped call transactions\nIn connection with the pricing of the notes and the exercise by the initial purchasers of their option to purchase additional notes, IREN\nentered into privately negotiated capped call transactions with certain of the initial purchasers or their affiliates and certain other financial institutions (the \"option counterparties\"). The capped call transactions cover, subject to anti-dilution\nadjustments, the number of ordinary shares of IREN that initially underlie the notes. The cap price of the capped call transactions is initially $110.30 per share, which represents a premium of 100% over the last reported sale price of IREN's\nordinary shares of $55.15 per share on May 11, 2026, and is subject to certain adjustments under the terms of the capped call transactions.\nThe capped call transactions are expected generally to reduce the potential dilution to IREN's ordinary shares upon any conversion of the notes and/or\noffset any potential cash payments IREN is required to make in excess of the principal amount of converted notes, as the case may be, with such offset and/or reduction subject to a cap price. If, however, the market price per ordinary share of IREN,\nas measured under the terms of the capped call transactions, exceeds the cap price of the capped call transactions, there would nevertheless be dilution and/or there would not be an offset of such potential cash payments, in each case, to the extent\nthat such market price exceeds the cap price of the capped call transactions. The capped call transactions will be solely cash settled unless certain conditions are satisfied.\n1\nUnwind of existing capped call transactions\nIn connection with the issuance of IREN's 3.50% Convertible Senior Notes due 2029 (the \"2029 notes\"), IREN entered into capped call\ntransactions (the \"2029 capped call transactions\") with certain financial institutions (the \"2029 option counterparties\"). In November 2025, IREN entered into a transaction pursuant to which a portion of the 2029 notes were equitized (the \"equitized\n2029 notes\"). Concurrently with the pricing of the notes, IREN entered into an agreement with one of the 2029 option counterparties to terminate a portion of the 2029 capped call transactions corresponding to a portion of the equitized 2029 notes.\nNo registration\nThe notes were only offered and sold to persons reasonably believed to be qualified institutional buyers pursuant to Rule 144A under the\nSecurities Act. The offer and sale of the notes and any of IREN's ordinary shares issuable upon conversion of the notes have not been, and will not be, registered under the Securities Act o",
+   "human": "중립",
+   "note": "전환사채 발행과 캡드콜(앞선 표본과 같은 기준으로 중립)"
+  },
+  {
+   "id": "O38",
+   "source": "SEC",
+   "stratum": "rare",
+   "ticker": "SOUN",
+   "name": "SOUNDHOUND AI, INC.",
+   "form": "8-K",
+   "items": [
+    "2.02",
+    "2.05",
+    "9.01"
+   ],
+   "acceptedAt": "2026-11-05T21:04:36.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840856/000184085626000025/0001840856-26-000025-index.html",
+   "title": "SoundHound AI Reports Record Q3 Revenue and",
+   "head": "Guides to Sustained Adjusted EBITDA Profitability within 2H 2027\nSANTA CLARA, Calif.--SoundHound AI, Inc. (Nasdaq: SOUN), a global leader in voice and agentic AI, today reported its financial results for the third quarter 2026.\n\"This is a milestone moment for SoundHound. We announced another record quarter, closed our acquisition of LivePerson, and guided that the company will be adjusted EBITDA profitable within the second half of 2027,\" said Keyvan Mohajer, CEO and Co-Founder of SoundHound AI. \"Our OASYS platform now leads its category and is positioned to become the operating system of the new agentic era, strengthened by technology from six pioneering businesses we have combined under SoundHound AI.\"\nFinancial Highlights\n• Third quarter r eported revenue was $62.4 million, an increase of 48.5% year-over-year.\n• Third quarter GAAP gross margin was 34.1%; non-GAAP gross margin was 50.3%.\n• Third quarter GAAP net loss was $(46.4) million; non-GAAP net loss was $(21.2) million.\n• Third quarter adjusted EBITDA was a loss of $(20.7) million.\n• Third quarter GAAP earnings per share was a loss of $(0.10); non-GAAP earnings per share was a loss of $(0.05).\n\"Since closing the LivePerson acquisition, we have moved swiftly and decisively to integrate the businesses and realize substantial cost and revenue synergies. At the same time, we are improving our quality of earnings by shifting upfront license deals to hosted structures and exiting non-core, dilutive business lines, making our revenue more stable and predictable,\" said John Collins, CFO of SoundHound AI. \"These business transformations provide the operating leverage necessary to reach sustainable, profitable growth within the second half of 2027.\"\nBusiness Highlights\nLivePerson Update\n• Closed the acquisition of LivePerson on September 4th, retiring all but a negligible portion of the debt, which will be repaid at maturity in the fourth quarter.\n• Coordinated outreach to LivePerson's top 90 enterprise accounts representing over $100 million in ARR, receiving overwhelmingly positive feedback regarding financial stability and the addition of enterprise-grade voice and agentic AI capabilities.\n• Renewals and upsells included a major US healthcare benefits provider, a leading European broadcaster and telecommunications provider, and a leading UK water utility.\nEnterprise and Customer Care\n• A leading academic health system selected SoundHound across both its hospital services and its health plan.\n• Randox, a health testing provider serving UK and global populations, selected SoundHound for customer care.\n• A major US electric utility signed a new contract to bring AI to its back-office functions.\n• A British multinational telecommunications company added additional services.\nAuto, Devices, and Voice Commerce\n• Signed a 7-figure minimum-guarantee agreement with a tier one Chinese automotive supplier for voice AI and edge capabilities.\n• Signed a new deal with Greaves Electric, a leading electric two-wheeler maker, for an embedded voice assistant.\n• Launched OASYS Edge, an on-device architecture bringing LLM-powered voice AI agents directly onto local device hardware in vehicles, TVs, and smart devices.\n• Signed a deal with a global electronics manufacturer LG to debut a new commerce channel across approximately 20 million smart TVs in the US.\n• Signed direct voice commerce partnerships with a large coffeehouse brand and a growing fast-casual restaurant chain.\nConsumer Brands, Hospitality and",
+   "human": "중립",
+   "note": "매출 +48.5%지만 순손실·구조조정(엇갈림)"
+  },
+  {
+   "id": "O39",
+   "source": "SEC",
+   "stratum": "rare",
+   "ticker": "MU",
+   "name": "MICRON TECHNOLOGY INC",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "1.02",
+    "2.03",
+    "5.02",
+    "5.07",
+    "9.01"
+   ],
+   "acceptedAt": "2025-01-21T21:01:53.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465925004879/0001104659-25-004879-index.html",
+   "title": null,
+   "head": "Entry into a Material Definitive Agreement. On January 17, 2025 (the \"Closing Date\"), Micron Technology, Inc. (the \"Company\"), entered into a Term Loan Credit Agreement, by and among the Company, PNC Bank, National Association, as Administrative Agent, PNC Capital Markets LLC, as Sole Bookrunner and a Joint Lead Arranger, BNP Paribas Securities Corp., Canadian Imperial Bank of Commerce, New York Branch, DBS Bank Ltd., Manufacturers and Traders Trust Company, and Oversea-Chinese Banking Corporation Limited, New York Agency, as Co-Syndication Agents and Joint Lead Arrangers, Truist Bank, as a Co-Syndication Agent, and Truist Securities, Inc., as a Joint Lead Arranger, and certain financial institutions as lenders (the \"Term Loan Agreement\"). The Term Loan Agreement provides a committed term loan facility (the \"Term Loan Facility\") consisting of one tranche of term loans. On the Closing Date, the Company borrowed $1.6835 billion in aggregate principal amount (the \"Term Loan\"). The Company will use the proceeds of such Term Loan to repay a portion of the outstanding principal balance under the Term Loan Credit Agreement dated as of November 3, 2022, as previously amended, by and among the Company, Wells Fargo Bank, National Association, as Administrative Agent, Wells Fargo Securities, LLC, Mizuho Bank, Ltd., and Truist Securities, Inc. as Joint Bookrunners and Joint Lead Arrangers and certain financial institutions as lenders. The Term Loan Agreement also provides that, under cer Termination of a Material Definitive Agreement. On the Closing Date, the Company terminated the Term Loan Credit Agreement dated as of November 3, 2022 (as previously amended, the \"Existing Credit Agreement\"), by and among the Company, Wells Fargo Bank, National Association, as Administrative Agent, Wells Fargo Securities, LLC, Mizuho Bank, Ltd., and Truist Securities, Inc. as Joint Bookrunners and Joint Lead Arrangers and certain financial institutions as lenders. The $1.9335 billion outstanding principal amount of the term loans under the Existing Credit Agreement was repaid with proceeds of the Term Loan and cash of the Company. The description of the Existing Credit Agreement contained in Item 1.01 of the Current Report on Form 8-K filed with the Securities and Exchange Commission (the \"SEC\") by the Company on November 3, 2022 and Item 1.01 of the Current Report on Form 8-K filed with the SEC by the Company on and January 5, 2023 are incorporated herein by reference. The Company i",
+   "human": "중립",
+   "note": "대출 계약 교체"
+  },
+  {
+   "id": "O40",
+   "source": "SEC",
+   "stratum": "offering",
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc.",
+   "form": "424B5",
+   "items": [],
+   "acceptedAt": "2026-05-11T10:03:15.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526215570/0001193125-26-215570-index.html",
+   "title": null,
+   "head": "424B5\n1\nd137872d424b5.htm\n424B5\n424B5\nThe information contained in this preliminary prospectus supplement and the accompanying prospectus is not complete and may be changed.\nThis preliminary prospectus supplement and the accompanying prospectus are not an offer to sell the notes and are not soliciting an offer to buy the notes in any jurisdiction where the offer or sale is not permitted.\nFiled Pursuant to Rule 424(b)(5)\nRegistration No. 333-286752\nSUBJECT TO COMPLETION, DATED MAY 11, 2026\nPRELIMINARY PROSPECTUS SUPPLEMENT\n(To Prospectus dated\nApril 25, 2025)\n&yen;\nAlphabet Inc.\n&yen;    % Notes due 20\n&yen;    % Notes due 20\n&yen;    % Notes due 20\n&yen;    % Notes due 20\n&yen;    % Notes due 20\nWe are offering &yen;   aggregate principal amount of our  % notes due 20  (the \"20  Notes\"),\n&yen;   aggregate principal amount of our  % notes due 20  (the \"20  Notes\"), &yen;   aggregate principal amount of our  % notes due 20  (the \"20\nNotes\"), &yen;   aggregate principal amount of our  % notes due 20  (the \"20  Notes\") and &yen;   aggregate principal amount of our  % notes due 20  (the\n\"20  Notes\" and, together with the 20 Notes, the 20 Notes, the 20  Notes and the 20 Notes, the \"notes\"). The 20 Notes will mature on    , 20  , the\n20 Notes will mature on   , 20  , the 20  Notes will mature on  , 20  , the 20 Notes will mature on   , 20 and the 20 Notes will mature on  ,\n20  . Interest on the notes will accrue from  , 2026 and be payable on    and    of each year, beginning on    , 2026. We may redeem any series of the notes in\nwhole or in part at any time or from time to time at the redemption prices described under the heading \"Description of the Notes—Optional Redemption.\" In addition, we may redeem any series of the notes in whole, but not in part, at\nany time at our option in the event of certain changes in the tax laws of the United States that would require us to pay additional amounts as described under \"Description of the Notes—Redemption for Tax Reasons.\"\nThe notes will be our senior unsecured obligations and will rank equally with our other unsecured and unsubordinated indebtedness from time to time\noutstanding. The notes will be structurally subordinated to all existing and future indebtedness and other obligations of our subsidiaries. The notes will be issued only in minimum denominations of &yen;100,000,000 and integral multiples of\n&yen;10,000,000 in excess thereof.\nThe notes will not be listed on any securities exchange. Currently, there is no public market for any series of the\nnotes.\nSee \" Risk Factors \" beginning on page S-7 for a discussion of certain risks\nthat should be considered in connection with an investment in the notes.\nNeither the Securities and Exchange Commission (the \"SEC\") nor\nany state securities commission has approved or disapproved of the notes or determined that this prospectus supplement or the accompanying prospectus is accurate or complete. Any representation to the contrary is a criminal offense.\nPublic Offer",
+   "human": "중립",
+   "note": "채권 발행 설명서"
+  },
+  {
+   "id": "O41",
+   "source": "SEC",
+   "stratum": "offering",
+   "ticker": "ETN",
+   "name": "Eaton Corp plc",
+   "form": "424B5",
+   "items": [],
+   "acceptedAt": "2026-03-05T11:01:57.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551182/000114036126007960/0001140361-26-007960-index.html",
+   "title": null,
+   "head": "424B5\n1\nny20066192x1_424b5.htm\n424B5\nTABLE OF CONTENTS\nThe information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities, and are not soliciting an offer to buy these securities, in any jurisdiction where the offer or sale is not permitted.\nFiled Pursuant to Rule 424(b)(5)\nRegistration No. 333-281174\nSUBJECT TO COMPLETION, DATED MARCH 5, 2026\nPreliminary Prospectus Supplement\n(To Prospectus dated August 1, 2024)\n€\nEATON CAPITAL UNLIMITED COMPANY\n€           % Notes due 20\n€           % Notes due 20\nFully and unconditionally guaranteed by\nEaton Corporation plc and each of the Subsidiary Guarantors listed below\nEaton Capital Unlimited Company is offering €      aggregate principal amount of its     % Notes due 20   (the \"20   Notes\") and €       aggregate principal amount of its     % Notes due 20   (the \"20   Notes\" and, collectively with the 20   Notes, the \"Notes\").\nThe 20   Notes will bear interest at the rate of      % per annum and the 20   Notes will bear interest at the rate of      % per annum.\nWe will pay interest on the 20   Notes annually in arrears on          of each year, commencing on    , 2026 and we will pay interest on the 20   Notes annually in arrears on          of each year, commencing on    , 2026. The 20   Notes will mature on     , 20   and the 20   Notes will mature on     , 20  .\nWe may redeem some or all of the Notes at any time and from time to time at the applicable redemption price described under the heading \" Description of Notes—Optional Redemption .\" If a Change of Control Triggering Event (as defined in the \" Description of Notes \") with respect to a series of Notes occurs, we will be required to offer to repurchase such series of Notes at the price described in this prospectus supplement.\nThe Notes will be our unsecured and unsubordinated obligations ranking equally with our other unsecured and unsubordinated indebtedness from time to time outstanding. The guarantees of the Notes will be unsecured and unsubordinated obligations of Eaton Corporation plc and certain of its wholly-owned direct and indirect subsidiaries. On the issue date, such subsidiaries will consist of Cooper B-Line, Inc., Cooper Bussmann, LLC, Cooper Crouse-Hinds, LLC, Cooper Industries Unlimited Company, Cooper Power Systems, LLC, Cooper Wiring Devices, Inc., Eaton Aeroquip LLC, Eaton Aerospace LLC, Eaton Controls (Luxembourg) S.à r.l., Eaton Corporation, Eaton Domhanda Unlimited Company, Eaton Electric Holdings LLC, Eaton Filtration LLC, Eaton Leasing Corporation, Eaton Technologies (Luxembourg) S.à r.l., Turlock B.V. and Wright Line LLC (collectively, the \"Subsidiary Guarantors\", together with the Parent, the \"Guarantors\"). The guarantee by a Subsidiary Guarantor will be released if such Subsidiary Guarantor is a guarantor or issuer of indebtedness in an aggregate outstanding principal amount less than",
+   "human": "중립",
+   "note": "채권 발행 설명서"
+  },
+  {
+   "id": "O42",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "AZN",
+   "name": "ASTRAZENECA PLC",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2025-07-22T10:33:10.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495425008260/0001654954-25-008260-index.html",
+   "title": "ASTRAZENECA PLANS TO INVEST $50BN IN THE US",
+   "head": "Indicate\nby check mark whether the registrant by furnishing the information\ncontained in this Form is also thereby furnishing the information\nto the Commission pursuant to Rule 12g3-2(b) under the Securities\nExchange Act of 1934.\nYes __\nNo X\nIf\n“Yes” is marked, indicate below the file number\nassigned to the Registrant in connection with Rule 12g3-2(b):\n82-_____________\nAstraZeneca PLC\nINDEX\nTO EXHIBITS\n1.\nAstraZeneca plans to invest $50bn in the US\n22 July\n2025\nAstraZeneca plans to invest $50 billion in America for medicines\nmanufacturing and R&D\nInvestment will support AstraZeneca's ambition to reach $80 billion\nrevenue by 2030, with 50% generated in the US\nCornerstone of investment is a proposed new multi-billion dollar\ndrug substance manufacturing centre focused on chronic diseases in\nthe Commonwealth of Virginia, the Company's largest single\ninvestment in a facility to date\nAstraZeneca today announces $50 billion of investment in the United\nStates by 2030, building on America's global leadership in\nmedicines manufacturing and R&D. This investment is expected to\ncreate tens of thousands of new, highly skilled direct and indirect\njobs across the country powering growth and delivering next\ngeneration medicines for patients in America and\nworldwide.\nThe cornerstone of this landmark investment is a new multi-billion\ndollar US manufacturing facility that will produce drug substances\nfor the Company's innovative weight management and metabolic\nportfolio, including oral GLP-1, baxdrostat, oral PCSK9 and\ncombination small molecule products. The new state-of-the-art\ncentre will produce small molecules, peptides and oligonucleotides.\nThis multi-billion dollar capital investment is in addition to the",
+   "human": "호재",
+   "note": "미국 500억 달러 투자 계획(앞선 표본의 공장 투자 계획과 같은 기준)"
+  },
+  {
+   "id": "O43",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "GSK",
+   "name": "GSK plc",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2025-05-12T11:59:56.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495425005398/0001654954-25-005398-index.html",
+   "title": "TRANSACTION IN OWN SHARES",
+   "head": "Transaction in own shares\nGSK plc (the \" Company \") announces today acting through its corporate\nstockbroker, Citigroup Global Markets Limited (the\n\" Broker \"), it has purchased the following number of the\nCompany's ordinary shares of 31¼ pence\neach.\nDate of\npurchase:\n09 May\n2025\nAggregate\nnumber of ordinary shares of 31¼ pence\neach purchased:\n650,432\nLowest\nprice paid per share (GBp):\n1,368.50p\nHighest\nprice paid per share (GBp):\n1,386.50p\nVolume-weighted\naverage price paid per share (GBp):\n1,379.18p\nThe purchased shares will be held as Treasury shares.\nSuch purchase forms part of the Company's existing buyback\nprogramme and was effected pursuant to the non-discretionary\nagreement entered into with the Broker on 24 February 2025, as\nannounced on 24 February 2025. Since 24 February 2025 the Company\nhas purchased 39,858,129 ordinary shares.\nFollowing the above purchase, the Company holds 208,928,432\nordinary shares in treasury, and has 4,106,327,956 ordinary\nshares in issue (excluding Treasury shares).\nThe total number of voting rights in the Company\nis 4,106,327,956. This figure may be used by shareholders\nas the denominator for the calculations by which they will\ndetermine if they are required to notify their interest in, or a\nchange to their interest in, the Company under the Financial\nConduct Authority's Disclosure Guidance and Transparency\nRules.\nThe table below contains detailed information of the individual",
+   "human": "중립",
+   "note": "자사주 매입 일일 집행 보고"
+  },
+  {
+   "id": "O44",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "PAVS",
+   "name": "Paranovus Entertainment Technology Ltd.",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2026-02-20T21:05:13.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1751876/000192998026000050/0001929980-26-000050-index.html",
+   "title": null,
+   "head": "Compensation Adjustment of the Chairwoman of the Board\nOn February 14, 2026, compensation committee of the board of directors (the \" Board \") the Paranovus Entertainment Technology Limited (the \" Company \") recommended the Board to approve, and the Board approved on the same date, an adjustment to Ms. Minzhu Xu's compensation for her services as the chairwoman of the board of the Company, given the increased scale and complexity of the Company's operation and Ms. Xu's expanded responsibilities and increased involvement in the strategic direction and oversight of the Company.\nAs a result, effective on February 15, 2026, Ms. Xu's annual compensation was increased from $50,000 in cash to $290,000 in cash, to be paid in periodic installments in accordance with the Company's regular payroll practices.\n2\nSIGNATURES\nPursuant to the requirements of the Securities and Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized.\nParanovus Entertainment Technology Limited\nDate: February 20, 2026\nBy:\n/s/ Xiaoyue Zhang\nName:\nXiaoyue Zhang\nTitle:\nChief Executive Officer\n3",
+   "human": "중립",
+   "note": "의장 보수 조정"
+  },
+  {
+   "id": "O45",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "NVO",
+   "name": "NOVO NORDISK A S",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2026-08-31T13:11:30.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326005795/0001171843-26-005795-index.html",
+   "title": null,
+   "head": "Novo Nordisk A/S — Share repurchase programme\nBagsv&aelig;rd, Denmark, 31 August 2026 — On 6 May 2026, Novo\nNordisk initiated a share repurchase programme in accordance with Article 5 of Regulation No 596/2014 of the European Parliament and\nCouncil of 16 April 2014 (MAR) and the Commission Delegated Regulation (EU) 2016/1052 of 8 March 2016 (the \"Safe Harbour Rules\").\nThis programme is part of the overall share repurchase programme of up to DKK 15 billion to be executed during a 12-month period beginning\n4 February 2026.\nUnder the programme initiated 6 May 2026, Novo Nordisk will repurchase B shares\nfor an amount up to DKK 11,200,000,010.45 in the period from 6 May 2026 to 1 February 2027.\nSince the announcement 24 August, the following transactions have been made:\nNumber\nof\nB\nshares\nAverage\npurchase\nprice\nTransaction\nvalue,\nDKK\nAccumulated, last announcement\n15,170,000\n4,590,476,842\n24 August 2026\n210,000\n301.87\n63,393,359\n25 August 2026\n210,000\n306.00\n64,259,374\n26 August 2026\n210,000\n308.60\n64,805,405\n27 August 2026\n210,000\n296.89\n62,346,025\n28 August 2026\n210,000",
+   "human": "중립",
+   "note": "자사주 매입 주간 집행 보고"
+  },
+  {
+   "id": "O46",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "ASML",
+   "name": "ASML HOLDING NV",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2025-03-05T13:15:50.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000011/0000937966-25-000011-index.html",
+   "title": null,
+   "head": "EX-99.1\n2\na2024annualreportbasedon.htm\nEX-99.1\na2024annualreportbasedon\nExhibit 99.1\nOur technology drives faster, more powerful and energy- efficient microchips that help society tackle important challenges. This continuous innovation can only be achieved through the strong partnerships we build with our various stakeholders, working together to create solutions for a more sustainable future for everyone. Powering technology forward with local communitieswith customers with our people with suppliers with partners See page 11 > See page 12 > See page 13 > See page 14 > See page 15 > STRATEGIC REPORT CORPORATE GOVERNANCE SUSTAINABILITY FINANCIALS ASML Annual Report 2024 2 At a glance Q&A with the CEO 2024 stories Our business Performance Risk Corporate conduct\nPowering technology forward 11 with customers 12 with our people 13 with suppliers 14 with partners 15 with local communities View our Highlights online > Our 2024 online report highlights key information from this pdf with additional links to relevant information on our corporate website. STRATEGIC REPORT CORPORATE GOVERNANCE SUSTAINABILITY FINANCIALS ASML Annual Report 2024 3 At a glance Q&A with the CEO 2024 stories Our business Performance Risk Corporate conduct Contents 1. Strategic report 4 At a glance 39 Our business strategy 6 In conversation with our CEO 41 Our business model Our business 44 Engaged stakeholders 17 Our holistic approach to lithography Performance and risk 20 Our products and services 51 Message from our CFO 27 Supporting our customers 54 Financial performance 28 Driving innovation 61 Risk 33 Our marketplace 77 Corporate conduct 2. Corporate governance 95 Corporate governance 120 Meetings and attendance 97 Board of Management 125 Supervisory Board committees 99 Supervisory Board 137 Financial statements and profit allocation102 Other Board-related matters 106 AGM and share capital Remuneration report 110 Financial reporting and audit 138 Message from the Chair of the Remuneration Commit",
+   "human": "중립",
+   "note": "연차 보고서"
+  },
+  {
+   "id": "O47",
+   "source": "SEC",
+   "stratum": "foreign",
+   "ticker": "BIDU",
+   "name": "Baidu, Inc.",
+   "form": "6-K",
+   "items": [],
+   "acceptedAt": "2025-07-22T20:02:40.000Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1329099/000119312525162532/0001193125-25-162532-index.html",
+   "title": "DATE OF BOARD MEETING",
+   "head": "Our board of\ndirectors will hold a board meeting on Wednesday, August 20, 2025 for the purposes of, among other matters, approving our unaudited results and announcement for the three months and six months ended June 30, 2025 (the  Second Quarter and\nInterim 2025 Financial Results Announcement ).\nWe will upload the Second Quarter and Interim 2025 Financial Results Announcement to the website\nof The Stock Exchange of Hong Kong Limited (the  Stock Exchange ) and the website of the Company (https://ir.baidu.com) on Wednesday, August 20, 2025 (Beijing/Hong Kong Time), after the trading hours of the Stock Exchange and before\nthe opening of the U.S. market.\nThe Companys management will hold an earnings conference call at 8:00 P.M. on Wednesday, August 20, 2025,\nBeijing/Hong Kong Time (8:00 AM on August 20, 2025, U.S. Eastern Time).\nInterested parties may register in advance of the conference call using the link\nprovided below. Dial-in number, passcode, and unique access PIN will be provided by email upon registration.\nInterested parties may visit the link below for pre-registration, which automatically directs visitors to the\nregistration page of Baidu Inc. Q2 2025 Earnings Conference Call.\nPRE-REGISTRATION LINK: https://s1.c-conf.com/diamondpass/10049043-p7skv7.html\nIn the 10 minutes prior to the call start time, participants\nmay use the conference access information (including dial-in number(s), direct event passcode and unique registrant ID) provided in the confirmation email following\npre-registration.\nAdditionally, a live and archived webcast of this conference call will be available at\nhttps://ir.baidu.com.\n1\nA replay of the conference call may be accessed by phone at the following number until August 29, 2025:\nUS: 1 855 883 1031\nReply PIN: 10049043\nBy order of the Board\nBaidu, Inc.\nMr. Robin Yanhong Li\nChairman of the Board\nand\nChief Executive Officer\nHong Kong, July 22, 2025\nAs at the date of this announcement, the board of directors of the Company comprises Mr. Robin Yanhong Li as director, and Mr. James Ding,\nMr. Yuanqing Yang, Mr. Jixun Foo, Ms. Sandy Ran Xu and Ms. Xiaodan Liu as independent directors.\n2",
+   "human": "중립",
+   "note": "이사회 일정 공지"
+  }
+ ]
+}

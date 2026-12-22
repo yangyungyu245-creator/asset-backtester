@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build_seo_data.mjs",
+    "predev": "node scripts/build_seo_data.mjs && node scripts/build_related.mjs && node scripts/build_event_stats.mjs",
     "dev": "node node_modules/next/dist/bin/next dev",
     "dev:fresh": "node node_modules/rimraf/dist/esm/bin.mjs .next && node node_modules/next/dist/bin/next dev",
-    "prebuild": "node scripts/check_price_data.mjs && node scripts/build_seo_data.mjs && node scripts/check_seo_data.mjs",
+    "prebuild": "node scripts/check_price_data.mjs && node scripts/build_seo_data.mjs && node scripts/check_seo_data.mjs && node scripts/build_related.mjs && node scripts/build_event_stats.mjs",
     "build": "node node_modules/next/dist/bin/next build",
     "build:fresh": "node node_modules/rimraf/dist/esm/bin.mjs .next && node node_modules/next/dist/bin/next build",
     "clean": "node node_modules/rimraf/dist/esm/bin.mjs .next node_modules/.cache",
@@ -15,7 +15,7 @@
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "seo:data": "node scripts/build_seo_data.mjs",
     "seo:check": "node scripts/check_seo_data.mjs",
-    "pretypecheck": "node scripts/build_seo_data.mjs",
+    "pretypecheck": "node scripts/build_seo_data.mjs && node scripts/build_related.mjs && node scripts/build_event_stats.mjs",
     "promo:login": "node scripts/promo/browser.mjs login",
     "promo:check": "node scripts/promo/browser.mjs check",
     "promo:post": "node scripts/promo/browser.mjs post"

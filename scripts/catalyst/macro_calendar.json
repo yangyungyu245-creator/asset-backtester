@@ -1,0 +1,48 @@
+{
+  "_설명": "거시 일정. 손으로 넣고 출처·확인일을 같이 적는다. 날짜는 현지 기준. scripts/check_macro_calendar.mjs 가 60일 넘게 비면 실패한다.",
+  "groups": [
+    {
+      "kind": "fomc",
+      "title": "미국 연준 FOMC 금리 결정",
+      "source": "미국 연방준비제도",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "checkedAt": "2026-12-21",
+      "time": "미국 동부 14:00 (회의 둘째 날)",
+      "note": "연준 페이지 주석: 각 날짜는 직전 회의에서 확정되기 전까지 잠정입니다.",
+      "provisional": true,
+      "events": [
+        { "date": "2027-01-27" },
+        { "date": "2027-03-17", "note": "경제전망 발표 동반" },
+        { "date": "2027-04-28" },
+        { "date": "2027-06-09", "note": "경제전망 발표 동반" },
+        { "date": "2027-07-28" },
+        { "date": "2027-09-15", "note": "경제전망 발표 동반" },
+        { "date": "2027-10-27" },
+        { "date": "2027-11-17", "note": "경제전망 발표 동반" }
+      ]
+    },
+    {
+      "kind": "cpi",
+      "title": "미국 소비자물가지수(CPI) 발표",
+      "source": "미국 노동통계국(BLS)",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "checkedAt": "2026-12-21",
+      "time": "미국 동부 08:30",
+      "events": [
+        { "date": "2027-01-13" }, { "date": "2027-02-11" }, { "date": "2027-03-10" }, { "date": "2027-04-13" },
+        { "date": "2027-05-12" }, { "date": "2027-06-10" }, { "date": "2027-07-14" }, { "date": "2027-08-11" },
+        { "date": "2027-09-14" }, { "date": "2027-10-14" }, { "date": "2027-11-10" }, { "date": "2027-12-10" }
+      ]
+    },
+    {
+      "kind": "bok",
+      "title": "한국은행 금융통화위원회(통화정책방향)",
+      "source": "한국은행",
+      "url": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755",
+      "checkedAt": "2026-12-21",
+      "note": "한국은행 공식 표 게시 전입니다. 첫 회의 날짜만 보도로 확인했고, 나머지는 공식 표가 뜨면 채웁니다.",
+      "provisional": true,
+      "events": [{ "date": "2027-01-14" }]
+    }
+  ]
+}

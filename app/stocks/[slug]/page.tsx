@@ -10,6 +10,8 @@ import { Earnings } from "@/components/seo/Earnings";
 import { getFundamentals } from "@/lib/seo/fundamentals";
 import { GrowthChart } from "@/components/seo/GrowthChart";
 import { ShareButton } from "@/components/seo/ShareButton";
+import { CatalystSection } from "@/components/catalyst/CatalystSection";
+import { EventStatsBlock, RelatedBlock } from "@/components/catalyst/StockStatic";
 import { Breadcrumbs, CtaBox, Disclaimer, FaqBlock, JsonLd, Section, Stat, toneOf } from "@/components/seo/SeoBits";
 import { YearlyBars } from "@/components/seo/YearlyBars";
 import {
@@ -42,6 +44,9 @@ import {
   shortName,
 } from "@/lib/seo/data";
 import { drawdownFact, faqs, headlineFacts, yearlyFacts } from "@/lib/seo/narrative";
+
+/** 소식 추적 대상(개별 종목). ETF·지수·원자재는 뺀다 */
+const CATALYST_CATEGORIES = ["us_stock", "intl_stock", "kr_stock"];
 
 export const dynamicParams = false;
 
@@ -163,6 +168,8 @@ export default function StockPage({ params }: Props) {
         ) : null}
       </header>
 
+      {CATALYST_CATEGORIES.includes(t.category) ? <CatalystSection ticker={t.ticker} name={short} /> : null}
+
       {lp ? (
         <Section title={`${lp}년 누적 수익 추이${bench ? ` · ${josa(benchmarkLabel(bench), "과", "와")} 비교` : ""}`}>
           <GrowthChart
@@ -258,6 +265,13 @@ export default function StockPage({ params }: Props) {
       <Section title="최대 낙폭과 회복">
         <p className="text-[15px] leading-relaxed text-primary">{drawdownFact(t)}</p>
       </Section>
+
+      {CATALYST_CATEGORIES.includes(t.category) ? (
+        <>
+          <EventStatsBlock ticker={t.ticker} name={short} />
+          <RelatedBlock ticker={t.ticker} name={short} />
+        </>
+      ) : null}
 
       <Section title="자주 묻는 질문">
         <FaqBlock items={faqItems} />
