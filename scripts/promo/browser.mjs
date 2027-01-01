@@ -11,6 +11,7 @@
  *       --dry                  게시 직전까지만 하고 닫는다
  *       --publish              네이버도 태그를 넣고 발행까지 한다 (없으면 발행 직전에 멈추고 사람이 누른다)
  *       --drafts=폴더         사람이 다듬은 초안 폴더(instagram.txt, threads.txt, naver-blog.md). 있는 파일만 자동 생성본을 대신한다
+ *                              폴더에 1.jpg, 2.jpg … 가 있으면 카드 그림도 그날 분 대신 그것을 쓴다(요일 편성에 없는 주제를 올릴 때)
  *
  * 비밀번호를 다루지 않는다. 로그인은 사람이 전용 크롬 창에서 직접 하고, 그 로그인 상태가
  * 전용 프로필 폴더(%LOCALAPPDATA%\firezok-poster\chrome-profile)에 남는다. 이 스크립트는 그 창을 다시 열 뿐이다.
@@ -21,7 +22,7 @@
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
@@ -98,8 +99,11 @@ async function prepare(date) {
   if (plan.status !== 0) throw new Error(`글을 만들지 못했습니다: ${plan.stderr || plan.stdout}`);
   const out = join(ROOT, "promo-out", date);
   const post = JSON.parse(readFileSync(join(out, "post.json"), "utf8"));
+  const drafts = option("drafts", "");
   const images = [];
-  for (const [index, url] of post.images.entries()) {
+  if (drafts) for (let n = 1; existsSync(join(drafts, `${n}.jpg`)); n += 1) images.push(resolve(drafts, `${n}.jpg`));
+  if (images.length) say(`초안 폴더의 카드 ${images.length}장 사용`);
+  else for (const [index, url] of post.images.entries()) {
     const response = await fetch(url);
     const bytes = Buffer.from(await response.arrayBuffer());
     if (!response.ok || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error(`카드 그림을 받지 못했습니다: ${url} (${response.status})`);
@@ -109,7 +113,6 @@ async function prepare(date) {
   }
   const result = { date, images, instagram: post.instagram, threads: post.threads, blog: readFileSync(join(out, "naver-blog.md"), "utf8") };
   // 사람이 다듬은 초안 폴더를 주면 자동 생성본 대신 그 글을 올린다. 사진은 그대로 그날 분 카드를 쓴다.
-  const drafts = option("drafts", "");
   if (drafts) {
     // 인스타·스레드 초안은 "=====" 줄 사이만 게시 본문이다(위는 머리 정보, 아래는 수치 출처).
     const body = (text) => {

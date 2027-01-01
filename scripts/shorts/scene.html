@@ -1,0 +1,229 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// 쇼츠 장면. draw(t)는 시각 t(초)의 한 장면을 그린다. 같은 t는 언제나 같은 그림이다.
+const W = 1080, H = 1920, cv = document.getElementById("c"), g = cv.getContext("2d");
+const INK = "#0d1017", SUB = "#5b6272", UP = "#e0263c", DOWN = "#1f5fe0";
+const F = (w, s) => `${w} ${s}px "Pretendard Variable"`;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out = (x) => 1 - (1 - clamp(x)) ** 3;
+const back = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const mix = (a, b, k) => a + (b - a) * k;
+let E, S, dates, plan = [], total = 0, yMax = [];
+const P = { x0: 168, x1: 892, y0: 872, y1: 1362 }; // 오른쪽은 쇼츠 버튼, 1450 아래는 제목에 가려지므로 비운다
+
+const man = (v) => v >= 10000 ? `${Math.floor(v / 10000)}억 ${Math.round(v % 10000).toLocaleString()}만원` : `${Math.round(v).toLocaleString()}만원`;
+const pct = (x, d = 0) => { const s = Math.abs(x * 100).toFixed(d); return Number(s) === 0 ? "0%" : (x > 0 ? "+" : "−") + Number(s).toLocaleString(undefined, { minimumFractionDigits: d }) + "%"; };
+const iof = (d) => { const i = dates.findIndex((x) => x >= d); return i < 0 ? dates.length - 1 : i; };
+
+async function init(ep, series) {
+  E = ep;
+  const maps = series.map((s) => new Map(s));
+  dates = series[0].map((r) => r[0]).filter((d) => d >= ep.start && maps.every((m) => m.has(d)));
+  S = ep.assets.map((a, k) => {
+    const raw = dates.map((d) => maps[k].get(d)), v = raw.map((p) => (p / raw[0]) * ep.unit);
+    let pk = 0, pi = 0; const peak = [], peakI = [];
+    v.forEach((x, i) => { if (x > pk) { pk = x; pi = i; } peak.push(pk); peakI.push(pi); });
+    return { ...a, raw, v, peak, peakI };
+  });
+  let i = 0, t = 0;
+  for (const s of ep.timeline) {
+    const dur = s.dur ?? s.hold ?? s.end ?? s.cta, to = s.to ? iof(s.to) : i, peek = s.show ? iof(s.show) : to; // show: 그 날짜까지의 그래프를 미리 보여 주고 원래 자리로 돌아온다
+    plan.push({ ...s, t0: t, t1: t + dur, i0: i, i1: peek }); i = to; t += dur;
+  }
+  total = t;
+  // 세로축: 지금까지의 최고값을 따라가되, 앞뒤 0.5초를 평균해 부드럽게 움직인다
+  const N = Math.ceil(total * 30) + 60, rm = [];
+  for (let n = 0; n < N; n++) { const x = at(n / 30).i; rm.push(Math.max(...S.map((s) => s.peak[Math.min(dates.length - 1, Math.ceil(x))]), ep.unit * 1.25)); }
+  yMax = rm.map((_, n) => { let a = 0, c = 0; for (let k = -4; k <= 22; k++) { a += rm[clamp(n + k, 0, N - 1)]; c++; } return Math.max(a / c, rm[n]) * 1.12; });
+  await document.fonts.load(F(800, 80), "가A1"); await document.fonts.ready;
+  return { total, marks: plan.map((p) => ({ t0: p.t0, t1: p.t1, kind: p.end || p.cta ? "end" : p.hold ? "hold" : p.crash ? "crash" : "run", stamp: !!p.stamp })), notes: Array.from({ length: Math.ceil(total * 4) }, (_, n) => { const x = Math.round(at(n / 4).i); return S.map((s) => s.v[x] / ep.unit); }) };
+}
+function at(t) {
+  const s = plan.find((p) => t < p.t1) ?? plan.at(-1);
+  let k = clamp((t - s.t0) / (s.t1 - s.t0));
+  // 시작과 끝만 살짝 감속한다
+  if (s.to) { const e = 0.06; k = k < e ? (k * k) / (2 * e) / (1 - e) : k > 1 - e ? 1 - ((1 - k) ** 2) / (2 * e) / (1 - e) : (k - e / 2) / (1 - e); }
+  return { s, k, i: mix(s.i0, s.i1, s.to ? k : 1) };
+}
+const val = (s, i) => { const a = Math.floor(i), b = Math.min(a + 1, s.v.length - 1); return mix(s.v[a], s.v[b], i - a); };
+function facts(i) {
+  i = Math.round(i); const o = {};
+  S.forEach((s, k) => { o["r" + k] = pct(s.v[i] / E.unit - 1); o["d" + k] = pct(s.v[i] / s.peak[i] - 1); o["a" + k] = man(s.v[i]); });
+  return o;
+}
+const fill = (str, i) => { const f = facts(i); return str.replace(/\{(\w+)\}/g, (_, k) => f[k] ?? ""); };
+
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function glass(x, y, w, h, r, a = 0.62) {
+  g.save(); g.shadowColor = "rgba(60,50,110,.16)"; g.shadowBlur = 46; g.shadowOffsetY = 18;
+  const gr = g.createLinearGradient(x, y, x + w * 0.4, y + h); gr.addColorStop(0, `rgba(255,255,255,${a + 0.22})`); gr.addColorStop(1, `rgba(255,255,255,${a - 0.12})`);
+  g.fillStyle = gr; rr(x, y, w, h, r); g.fill(); g.restore();
+  g.strokeStyle = "rgba(255,255,255,.95)"; g.lineWidth = 2.5; rr(x + 1, y + 1, w - 2, h - 2, r - 1); g.stroke();
+}
+function text(s, x, y, font, color, align = "left", ls = "-0.03em") { g.font = font; g.fillStyle = color; g.textAlign = align; g.letterSpacing = ls; g.fillText(s, x, y); }
+function wide(s, font, ls = "-0.03em") { g.font = font; g.letterSpacing = ls; return g.measureText(s).width; }
+
+function backdrop(t, cold) {
+  g.fillStyle = "#f3f2fa"; g.fillRect(0, 0, W, H);
+  const blob = (x, y, r, c) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c + "ff"); q.addColorStop(0.45, c + "90"); q.addColorStop(1, c + "00"); g.fillStyle = q; g.fillRect(0, 0, W, H); };
+  const w = (k, p) => Math.sin(t * k + p);
+  blob(930 + 50 * w(0.5, 0), 120 + 40 * w(0.4, 1), 720, "#ffc3ae");
+  blob(40 + 60 * w(0.35, 2), 700 + 60 * w(0.45, 3), 760, "#cfc4ff");
+  blob(1020 + 50 * w(0.4, 4), 1420 + 70 * w(0.3, 5), 820, "#b5e0ff");
+  blob(180 + 60 * w(0.3, 1), 1840, 640, "#ffcfe4");
+  if (cold > 0) { g.fillStyle = `rgba(70,120,235,${0.2 * cold})`; g.fillRect(0, 0, W, H); }
+}
+function title(t) {
+  const k = back(0.72 + t / 0.9);
+  g.save(); g.translate(540, 300); g.scale(k, k); g.translate(-540, -300);
+  text(E.title[0], 540, 268, F(800, 66), INK, "center");
+  const parts = S.map((s) => s.name), fs = 92, f = F(900, fs), vs = F(800, 56);
+  let tw = parts.reduce((a, p) => a + wide(p, f, "-0.045em"), 0) + (parts.length - 1) * (wide("vs", vs) + 40), size = Math.min(1, 960 / tw);
+  g.translate(540, 372); g.scale(size, size); let x = -tw / 2;
+  parts.forEach((p, n) => {
+    if (n) { text("vs", x + 20, -4, vs, SUB); x += wide("vs", vs) + 40; }
+    text(p, x, 0, f, S[n].color, "left", "-0.045em"); x += wide(p, f, "-0.045em");
+  });
+  g.restore();
+}
+function brand() {
+  const a = "파이어족", f1 = F(850, 34), f2 = F(650, 30), w1 = wide(a, f1), w2 = wide("firezok.kr", f2), w = w1 + w2 + 70, x = 540 - w / 2;
+  glass(x, 134, w, 62, 31, 0.6); text(a, x + 28, 177, f1, "#ff4d1c"); text("firezok.kr", x + 42 + w1, 176, f2, SUB);
+}
+function cards(i, t, crash) {
+  const vals = S.map((s) => val(s, i)), lead = vals.indexOf(Math.max(...vals));
+  S.forEach((s, k) => {
+    const w = S.length === 1 ? 980 : 478, x = 50 + k * (w + 24), y = 490, h = 252, v = vals[k], r = v / E.unit - 1, dd = v / s.peak[Math.round(i)] - 1;
+    glass(x, y, w, h, 44, 0.66);
+    if (k === lead && vals.length > 1) { g.save(); g.strokeStyle = s.color; g.globalAlpha = 0.75; g.lineWidth = 5; rr(x + 2, y + 2, w - 4, h - 4, 42); g.stroke(); g.restore(); }
+    g.fillStyle = s.color; g.beginPath(); g.arc(x + 46, y + 52, 13, 0, 7); g.fill();
+    text(s.name, x + 72, y + 66, F(750, 40), INK);
+    let fs = S.length === 1 ? 104 : 84; while (wide(man(v), F(850, fs), "-0.05em") > w - 60) fs -= 2;
+    text(man(v), x + 32, y + 160, F(850, fs), INK, "left", "-0.05em");
+    const dt = dd < -0.004 ? `고점 대비 ${pct(dd)}` : i < 0.5 ? "시작" : "기간 내 최고", f2 = F(700, S.length === 1 ? 34 : 29), bw = wide(dt, f2) + 32, hot = dd < -0.3;
+    let ps = 44; while (34 + wide(pct(r), F(800, ps)) + 14 > w - 28 - bw) ps -= 1;
+    text(pct(r), x + 34, y + 224, F(800, ps), r >= 0 ? UP : DOWN);
+    g.fillStyle = hot ? DOWN : "rgba(20,25,45,.07)"; rr(x + w - 28 - bw, y + 186, bw, 48, 24); g.fill();
+    text(dt, x + w - 12 - bw, y + 220, f2, hot ? "#fff" : SUB);
+  });
+}
+function chart(i, t, crash) {
+  glass(50, 760, 980, 684, 48, 0.56);
+  const d = dates[Math.round(i)];
+  text(`${d.slice(0, 4)}년 ${+d.slice(5, 7)}월`, 92, 832, F(800, 46), INK);
+  const n = clamp(t * 30, 0, yMax.length - 2), ym = mix(yMax[Math.floor(n)], yMax[Math.floor(n) + 1], n % 1);
+  const span = Math.max(i, 24), X = (j) => P.x0 + (j / span) * (P.x1 - P.x0), Y = (v) => P.y1 - (v / ym) * (P.y1 - P.y0);
+  // 눈금
+  const pow = 10 ** Math.floor(Math.log10(ym)), step = [0.2, 0.5, 1, 2, 5].map((q) => q * pow).find((q) => ym / q <= 5.2);
+  for (let v = 0; v <= ym; v += step) { g.strokeStyle = v ? "rgba(20,25,45,.09)" : "rgba(20,25,45,.28)"; g.lineWidth = 2; g.beginPath(); g.moveTo(P.x0, Y(v)); g.lineTo(P.x1 + 80, Y(v)); g.stroke(); text(v >= 10000 ? `${+(v / 10000).toFixed(1)}억` : v ? `${Math.round(v).toLocaleString()}만` : "0", P.x0 - 14, Y(v) + 9, F(600, 26), SUB, "right"); }
+  const yrs = Math.max(1, Math.ceil(span / 245 / 5)); let lastX = -99;
+  for (let j = 1; j <= i; j++) if (dates[j].slice(0, 4) !== dates[j - 1].slice(0, 4) && (+dates[j].slice(0, 4) % yrs === 0)) { const x = X(j); if (x - lastX > 80 && x < P.x1 - 10) { text(dates[j].slice(0, 4), x, P.y1 + 42, F(600, 26), SUB, "center"); lastX = x; } }
+  // 선
+  const order = S.map((s, k) => k).sort((a, b) => val(S[a], i) - val(S[b], i));
+  for (const k of order) {
+    const s = S[k], last = Math.floor(i), st = Math.max(1, Math.floor(span / 900)), path = () => { g.beginPath(); g.moveTo(X(0), Y(s.v[0])); for (let j = st; j <= last; j += st) g.lineTo(X(j), Y(s.v[j])); g.lineTo(X(i), Y(val(s, i))); };
+    path(); g.lineTo(X(i), P.y1); g.lineTo(X(0), P.y1); g.closePath();
+    const q = g.createLinearGradient(0, Y(s.peak[last]), 0, P.y1); q.addColorStop(0, s.color + "38"); q.addColorStop(1, s.color + "00"); g.fillStyle = q; g.fill();
+    g.lineJoin = g.lineCap = "round"; g.save(); g.shadowColor = s.color + "90"; g.shadowBlur = 20; g.shadowOffsetY = 8; path(); g.strokeStyle = s.color; g.lineWidth = 8; g.stroke(); g.restore();
+  }
+  // 고점에서 떨어진 폭
+  if (crash) for (const k of order) { const s = S[k], pi = s.peakI[Math.round(i)], y = Y(s.peak[Math.round(i)]), hx = X(i), hy = Y(val(s, i)); if (hy - y < 24) continue; g.save(); g.setLineDash([10, 10]); g.strokeStyle = s.color; g.globalAlpha = 0.7; g.lineWidth = 3; g.beginPath(); g.moveTo(X(pi), y); g.lineTo(hx, y); g.lineTo(hx, hy - 20); g.stroke(); g.restore(); }
+  for (const k of order) {
+    const s = S[k], x = X(i), y = Y(val(s, i)), pu = 1 + 0.16 * Math.sin(t * 9);
+    g.fillStyle = s.color + "30"; g.beginPath(); g.arc(x, y, 30 * pu, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.fillStyle = s.color; g.beginPath(); g.arc(x, y, 10.5, 0, 7); g.fill();
+  }
+}
+function pop(lines, k, o, tone) {
+  // 큰 안내 상자: 그래프 왼쪽 위 빈자리에 뜬다
+  const bg = { dark: INK, hot: "#ff4d1c", cold: "#1d4fd0" }[tone] ?? INK;
+  const f1 = F(700, 42), f2 = F(900, 80); let s2 = 80; while (wide(lines[1], F(900, s2)) > 620) s2 -= 2;
+  const w = Math.max(wide(lines[0], f1), wide(lines[1], F(900, s2))) + 84, h = 206, x = 196, y = 874;
+  g.save(); g.globalAlpha = o; g.translate(x + w / 2, y + h / 2); g.scale(k, k); g.translate(-x - w / 2, -y - h / 2);
+  g.shadowColor = bg + "66"; g.shadowBlur = 50; g.shadowOffsetY = 20; g.fillStyle = bg; rr(x, y, w, h, 40); g.fill(); g.shadowColor = "transparent";
+  text(lines[0], x + 42, y + 74, f1, "rgba(255,255,255,.86)"); text(lines[1], x + 42, y + 162, F(900, s2), "#fff", "left", "-0.04em"); g.restore();
+}
+// 한 종목을 날짜별로 샀을 때. 같은 금액, 다른 날짜
+function buyPanel(p, t) {
+  const k = back(0.6 + (t - p.t0) / 0.7), s = S[0], last = dates.length - 1, n = p.bars.length;
+  const fin = p.bars.map((b) => (s.raw[last] / s.raw[iof(b.buy)]) * E.unit), top = Math.max(...fin, E.unit), base = 1270, hMax = 400, bw = 230;
+  g.save(); g.translate(540, 980); g.scale(k, k); g.translate(-540, -980);
+  glass(50, 490, 980, 954, 56, 0.7);
+  text(p.title, 540, 590, F(900, 72), INK, "center", "-0.045em"); text(p.sub, 540, 650, F(650, 38), SUB, "center");
+  const by = base - (E.unit / top) * hMax; g.save(); g.setLineDash([12, 10]); g.strokeStyle = "rgba(13,16,23,.5)"; g.lineWidth = 3; g.beginPath(); g.moveTo(90, by); g.lineTo(990, by); g.stroke(); g.restore();
+  text("원금", 92, by - 14, F(700, 28), SUB);
+  p.bars.forEach((b, j) => {
+    const c = out((t - p.t0 - 0.25 - j * 0.35) / 0.9), v = mix(E.unit, fin[j], c), r = v / E.unit - 1, col = fin[j] >= E.unit ? UP : DOWN;
+    const x = 540 + (j - (n - 1) / 2) * 290 - bw / 2 + 20, h = Math.max(14, (fin[j] / top) * hMax * c), y = base - h;
+    const q = g.createLinearGradient(0, y, 0, base); q.addColorStop(0, col); q.addColorStop(1, col + "a0"); g.fillStyle = q; rr(x, y, bw, h, [26, 26, 8, 8]); g.fill();
+    const ty = Math.min(y, by - 4); text(man(v), x + bw / 2, ty - 70, F(900, 64), INK, "center", "-0.05em"); text(pct(r), x + bw / 2, ty - 22, F(800, 42), col, "center");
+    text(b.label[0], x + bw / 2, base + 46, F(750, 38), INK, "center"); text(b.label[1], x + bw / 2, base + 84, F(650, 30), SUB, "center");
+  });
+  text(p.foot, 540, 1412, F(800, 42), INK, "center"); g.restore();
+}
+function endPanel(p, t) {
+  if (p.bars) return buyPanel(p, t);
+  const k = back(0.6 + (t - p.t0) / 0.7), cold = plan.filter((q) => q.end).indexOf(p) > 0, last = dates.length - 1;
+  const fin = S.map((s, n) => (s.raw[last] / s.raw[iof(p.buy[n])]) * E.unit), c = out((t - p.t0 - 0.25) / 1.1);
+  g.save(); g.translate(540, 980); g.scale(k, k); g.translate(-540, -980);
+  glass(50, 490, 980, 954, 56, 0.7);
+  text(p.title, 540, 590, F(900, 74), cold ? DOWN : INK, "center", "-0.045em");
+  text(`각각 ${E.unit}만원이 지금`, 540, 650, F(650, 38), SUB, "center");
+  const top = Math.max(...fin, E.unit), base = 1290, hMax = 440, bw = 250;
+  S.forEach((s, n) => {
+    const x = 270 + n * 420 - bw / 2 + 60, h = Math.max(14, (fin[n] / top) * hMax * c), y = base - h, v = mix(E.unit, fin[n], c), r = v / E.unit - 1;
+    g.save(); g.shadowColor = s.color + "55"; g.shadowBlur = 40; g.shadowOffsetY = 16; const q = g.createLinearGradient(0, y, 0, base); q.addColorStop(0, s.color); q.addColorStop(1, s.color + "a8"); g.fillStyle = q; rr(x, y, bw, h, [30, 30, 8, 8]); g.fill(); g.restore();
+    text(man(v), x + bw / 2, y - 76, F(900, 72), INK, "center", "-0.05em"); text(pct(r), x + bw / 2, y - 24, F(800, 44), r >= 0 ? UP : DOWN, "center");
+    text(s.name, x + bw / 2, base + 52, F(750, 42), INK, "center");
+  });
+  const by = base - (E.unit / top) * hMax; g.save(); g.setLineDash([12, 10]); g.strokeStyle = "rgba(13,16,23,.5)"; g.lineWidth = 3; g.beginPath(); g.moveTo(110, by); g.lineTo(970, by); g.stroke(); g.restore();
+  if (cold) text("원금 100만원", 112, by - 18, F(700, 30), SUB);
+  text(p.foot, 540, 1404, F(800, 44), INK, "center"); g.restore();
+}
+// 마지막 장면: 질문을 던져 댓글을 부르고 구독·팔로우를 청한다. { "cta": 초, "ask": [작은 줄, 큰 줄], "picks": [..], "follow": [..] }
+function ctaPanel(p, t) {
+  const u = t - p.t0, k = back(0.6 + u / 0.7);
+  g.save(); g.translate(540, 980); g.scale(k, k); g.translate(-540, -980);
+  glass(50, 490, 980, 954, 56, 0.7);
+  text(p.ask[0], 540, 596, F(700, 44), SUB, "center");
+  let fs = 88; while (wide(p.ask[1], F(900, fs), "-0.045em") > 900) fs -= 2;
+  text(p.ask[1], 540, 700, F(900, fs), INK, "center", "-0.045em");
+  const n = p.picks.length, w = (900 - (n - 1) * 24) / n;
+  p.picks.forEach((name, j) => {
+    const c = S[j]?.color ?? INK, z = back(0.5 + (u - 0.25 - j * 0.15) / 0.5), x = 90 + j * (w + 24), y = 762, h = 190;
+    g.save(); g.globalAlpha = out((u - 0.25 - j * 0.15) / 0.2); g.translate(x + w / 2, y + h / 2); g.scale(z, z); g.translate(-x - w / 2, -y - h / 2);
+    g.shadowColor = c + "55"; g.shadowBlur = 40; g.shadowOffsetY = 16; g.fillStyle = c; rr(x, y, w, h, 48); g.fill(); g.shadowColor = "transparent";
+    let q = 76; while (wide(name, F(900, q)) > w - 50) q -= 2;
+    text(name, x + w / 2, y + h / 2 + q * 0.35, F(900, q), "#fff", "center", "-0.04em"); g.restore();
+  });
+  text("댓글로 골라 주세요", 540, 1034, F(800, 50), INK, "center");
+  const o = out((u - 0.7) / 0.3), pu = 1 + 0.025 * Math.sin(u * 7);
+  g.save(); g.globalAlpha = o; g.translate(540, 1190); g.scale(pu, pu); g.translate(-540, -1190);
+  g.shadowColor = "#ff4d1c66"; g.shadowBlur = 44; g.shadowOffsetY = 16; g.fillStyle = "#ff4d1c"; rr(150, 1112, 780, 156, 78); g.fill(); g.shadowColor = "transparent";
+  text(p.follow[0], 540, 1212, F(900, 62), "#fff", "center", "-0.04em"); g.restore();
+  g.save(); g.globalAlpha = o; text(p.follow[1], 540, 1356, F(750, 44), INK, "center"); g.restore();
+  g.restore();
+}
+function footer() {
+  text(`${E.basis ?? `${E.currency} · 배당 재투자 · 세금·수수료 제외`} · ${dates.at(-1).replaceAll("-", ".")} 종가까지`, 540, 424, F(600, 27), SUB, "center", "-0.01em");
+  text("과거 기록이며 투자 권유가 아닙니다", 540, 462, F(650, 27), SUB, "center", "-0.01em");
+}
+function draw(t) {
+  t = Math.min(t, total - 1e-4); const { s, i } = at(t), crash = !!s.crash || (s.end && plan.filter((q) => q.end).indexOf(s) > 0);
+  const cold = s.crash ? (s.to && s.i1 !== dates.length - 1 ? out((t - s.t0) / 1.5) : 1) : crash ? 1 : 0;
+  backdrop(t, cold);
+  g.save();
+  if (s.crash && s.to && t - s.t0 < 0.5) { const a = 14 * (1 - (t - s.t0) / 0.5); g.translate(Math.sin(t * 90) * a, Math.cos(t * 77) * a); }
+  brand(); title(t);
+  if (s.cta) ctaPanel(s, t);
+  else if (s.end) endPanel(s, t);
+  else {
+    cards(i, t, crash); chart(i, t, !!s.crash);
+    if (s.stamp) pop(s.stamp.map((x) => fill(x, i)), back(0.45 + (t - s.t0) / 0.45), out((t - s.t0) / 0.12) * (1 - out((t - s.t1 + 0.12) / 0.12)), s.tone);
+    if (s.note) { const o = out((t - s.t0 - (s.noteDelay ?? 0.5)) / 0.3) * (1 - out((t - s.t1 + 0.3) / 0.3)); g.save(); g.globalAlpha = o; text(s.note[0], 200, 920 - 10 * o, F(700, 42), SUB); text(fill(s.note[1], s.i1), 200, 987 - 10 * o, F(900, 62), INK, "left", "-0.04em"); g.restore(); }
+  }
+  footer(); g.restore();
+}
+</script>
