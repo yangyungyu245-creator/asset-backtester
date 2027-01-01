@@ -1,0 +1,635 @@
+/*
+ * 디자인 시안(/demo/glass, /demo/geo) 전용 스타일. 전역 스타일과 공용 컴포넌트는 건드리지 않는다.
+ * 모든 규칙은 .demo-root 아래 또는 body:has([data-demo-root])로 묶여 있어 다른 화면에 닿지 않는다.
+ */
+
+/* 시안 화면에서는 사이트의 헤더·푸터·본문 여백을 걷어내고 시안이 화면 전체를 쓴다 */
+body:has([data-demo-root]) > div > header,
+body:has([data-demo-root]) > div > footer {
+  display: none;
+}
+body:has([data-demo-root]) > div > main {
+  max-width: none;
+  padding: 0;
+}
+body:has(.glass[data-theme="light"]) {
+  background: #f3f4f9;
+}
+body:has(.glass[data-theme="dark"]) {
+  background: #07070b;
+}
+body:has(.geo[data-theme="light"]) {
+  background: #f5f0e6;
+}
+body:has(.geo[data-theme="dark"]) {
+  background: #121210;
+}
+
+.demo-root {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--d-bg);
+  color: var(--d-ink);
+}
+.demo-root .d-ink {
+  color: var(--d-ink);
+}
+.demo-root .d-sub {
+  color: var(--d-sub);
+}
+.demo-root .d-up {
+  color: var(--d-up);
+}
+.demo-root .d-down {
+  color: var(--d-down);
+}
+
+/* ---------- 맨 위 시안 띠 (공통) ---------- */
+.demo-bar {
+  position: relative;
+  z-index: 50;
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+}
+.demo-bar-sub {
+  opacity: 0.72;
+}
+.demo-bar-link {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.demo-seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--bar-radius);
+}
+.demo-seg-btn {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--bar-radius) - 2px);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.demo-seg-btn[aria-pressed="true"] {
+  background: var(--bar-ink);
+  color: var(--bar-bg);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   시안 A — 글래스모피즘
+   ===================================================================== */
+.glass {
+  --bar-radius: 999px;
+}
+.glass[data-theme="light"] {
+  --d-bg: #f3f4f9;
+  --d-ink: #12141a;
+  --d-sub: #535c6b;
+  --d-up: #d92c3b;
+  --d-down: #1b64da;
+  --bar-bg: #12141a;
+  --bar-ink: #f4f4f6;
+  --g-fill: rgba(255, 255, 255, 0.56);
+  --g-fill-solid: rgba(255, 255, 255, 0.82);
+  --g-inner: rgba(255, 255, 255, 0.6);
+  --g-line: rgba(255, 255, 255, 0.95);
+  --g-hair: rgba(18, 20, 26, 0.09);
+  --g-shadow: 0 40px 80px -36px rgba(84, 66, 168, 0.38), 0 14px 30px -18px rgba(255, 107, 53, 0.22);
+  --g-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --g-btn: #12141a;
+  --g-btn-ink: #ffffff;
+  --blob-alpha: 1;
+}
+.glass[data-theme="dark"] {
+  --d-bg: #07070b;
+  --d-ink: #f4f4f6;
+  --d-sub: #a6a9b6;
+  --d-up: #ff6b76;
+  --d-down: #6aa6ff;
+  --bar-bg: #f4f4f6;
+  --bar-ink: #12141a;
+  --g-fill: rgba(255, 255, 255, 0.065);
+  --g-fill-solid: rgba(28, 28, 36, 0.86);
+  --g-inner: rgba(255, 255, 255, 0.055);
+  --g-line: rgba(255, 255, 255, 0.14);
+  --g-hair: rgba(255, 255, 255, 0.09);
+  --g-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.9);
+  --g-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --g-btn: #f4f4f6;
+  --g-btn-ink: #0b0b0f;
+  --blob-alpha: 0.5;
+}
+
+/* 뒤에 깔린 색 번짐. filter 없이 방사형 그라데이션만 쓴다(그리는 비용이 거의 없다) */
+.glass .gl-blob {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: var(--blob-alpha);
+}
+.glass .gl-blob-peach {
+  background: radial-gradient(closest-side, rgba(255, 138, 91, 0.6), rgba(255, 138, 91, 0.22) 55%, transparent);
+}
+.glass .gl-blob-violet {
+  background: radial-gradient(closest-side, rgba(150, 120, 255, 0.55), rgba(150, 120, 255, 0.2) 55%, transparent);
+}
+.glass .gl-blob-sky {
+  background: radial-gradient(closest-side, rgba(96, 200, 255, 0.55), rgba(96, 200, 255, 0.2) 55%, transparent);
+}
+.glass .gl-blob-pink {
+  background: radial-gradient(closest-side, rgba(255, 130, 190, 0.5), rgba(255, 130, 190, 0.18) 55%, transparent);
+}
+
+/* 유리 카드: backdrop-filter를 쓰는 층 */
+.glass .gl-card,
+.glass .gl-nav,
+.glass .gl-hero-front,
+.glass .gl-hero-mid {
+  background: var(--g-fill);
+  border: 1px solid var(--g-line);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--g-shadow), var(--g-sheen);
+}
+/* 유리처럼 보이지만 블러를 쓰지 않는 층 (안쪽 타일, 맨 뒤 카드, 푸터) */
+.glass .gl-card-plain {
+  background: var(--g-fill);
+  border: 1px solid var(--g-line);
+  box-shadow: var(--g-sheen);
+}
+.glass .gl-inner {
+  background: var(--g-inner);
+  border: 1px solid var(--g-line);
+  box-shadow: var(--g-sheen);
+}
+.glass .gl-rule {
+  border-top: 1px solid var(--g-hair);
+}
+
+.glass .gl-nav {
+  border-radius: 28px;
+}
+.glass .gl-nav-link {
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--d-sub);
+  transition: color 0.2s, background-color 0.2s;
+}
+.glass .gl-nav-link:hover {
+  color: var(--d-ink);
+  background: var(--g-inner);
+}
+.glass .gl-nav-sheet {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px 12px;
+  border-top: 1px solid var(--g-hair);
+}
+.glass .gl-icon-btn {
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--d-ink);
+}
+
+.glass .gl-btn-primary,
+.glass .gl-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+}
+.glass .gl-btn-primary {
+  background: var(--g-btn);
+  color: var(--g-btn-ink);
+  box-shadow: 0 14px 28px -14px rgba(18, 20, 26, 0.55);
+}
+.glass .gl-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+.glass .gl-btn-ghost {
+  background: var(--g-inner);
+  border: 1px solid var(--g-line);
+  color: var(--d-ink);
+  box-shadow: var(--g-sheen), 0 10px 24px -16px rgba(84, 66, 168, 0.35);
+}
+.glass .gl-btn-ghost:hover {
+  background: var(--g-fill-solid);
+}
+
+.glass .gl-chip {
+  border-radius: 999px;
+  background: var(--g-inner);
+  border: 1px solid var(--g-line);
+  color: var(--d-ink);
+  box-shadow: var(--g-sheen);
+}
+.glass .gl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff6b35;
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+}
+.glass .gl-ember {
+  background: linear-gradient(100deg, #e5571e 0%, #ff6b35 50%, #ff9a6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass[data-theme="dark"] .gl-ember {
+  background: linear-gradient(100deg, #ff8a5b 0%, #ffb38a 45%, #ffd9c2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.glass .gl-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ff8a5b, #ff6b35);
+  color: #1c0d05;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* 히어로의 겹친 카드 */
+.glass .gl-stack {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 0.9;
+}
+.glass .gl-hero-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  aspect-ratio: 1.6;
+  padding: 5.5%;
+  border-radius: 26px;
+}
+.glass .gl-hero-back {
+  background: linear-gradient(140deg, rgba(255, 196, 160, 0.75), rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--g-line);
+  box-shadow: var(--g-shadow), var(--g-sheen);
+}
+.glass[data-theme="dark"] .gl-hero-back {
+  background: linear-gradient(140deg, rgba(255, 138, 91, 0.3), rgba(255, 255, 255, 0.06));
+}
+.glass .gl-hero-mid {
+  background: linear-gradient(140deg, rgba(214, 204, 255, 0.72), rgba(255, 255, 255, 0.58));
+}
+.glass[data-theme="dark"] .gl-hero-mid {
+  background: linear-gradient(140deg, rgba(150, 120, 255, 0.24), rgba(255, 255, 255, 0.06));
+}
+.glass .gl-hero-front {
+  background: var(--g-fill-solid);
+}
+
+/* 종목 칩 */
+.glass .gl-pick {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--g-line);
+  background: var(--g-inner);
+  color: var(--d-sub);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--g-sheen);
+  transition: color 0.2s, background-color 0.2s;
+}
+.glass .gl-pick:hover {
+  color: var(--d-ink);
+}
+.glass .gl-pick[aria-pressed="true"] {
+  background: var(--g-btn);
+  border-color: transparent;
+  color: var(--g-btn-ink);
+  font-weight: 600;
+  box-shadow: 0 12px 24px -12px rgba(18, 20, 26, 0.5);
+}
+
+/* 기능 타일 — 타일마다 다른 색 */
+.glass .gl-tile {
+  position: relative;
+  display: block;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  box-shadow: 0 28px 48px -30px var(--t-shadow);
+  transition: transform 0.3s;
+}
+.glass .gl-tile:hover {
+  transform: translateY(-3px);
+}
+.glass .gl-tile-icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--t-chip);
+}
+.glass .gl-tile-desc {
+  color: var(--t-sub);
+}
+.glass .gl-tile-brand {
+  --t-bg: linear-gradient(150deg, #ff8f62, #ff6b35);
+  --t-ink: #1c0d05;
+  --t-sub: rgba(28, 13, 5, 0.78);
+  --t-chip: rgba(255, 255, 255, 0.34);
+  --t-shadow: rgba(255, 107, 53, 0.7);
+}
+.glass .gl-tile-ink {
+  --t-bg: linear-gradient(150deg, #23252e, #101116);
+  --t-ink: #ffffff;
+  --t-sub: rgba(255, 255, 255, 0.72);
+  --t-chip: rgba(255, 255, 255, 0.12);
+  --t-shadow: rgba(16, 17, 22, 0.7);
+}
+.glass[data-theme="dark"] .gl-tile-ink {
+  --t-bg: linear-gradient(150deg, #ffffff, #e9e9f0);
+  --t-ink: #12141a;
+  --t-sub: rgba(18, 20, 26, 0.72);
+  --t-chip: rgba(18, 20, 26, 0.08);
+  --t-shadow: rgba(0, 0, 0, 0.8);
+}
+.glass .gl-tile-violet {
+  --t-bg: linear-gradient(150deg, #7d5cf5, #5a3fd6);
+  --t-ink: #ffffff;
+  --t-sub: rgba(255, 255, 255, 0.82);
+  --t-chip: rgba(255, 255, 255, 0.18);
+  --t-shadow: rgba(90, 63, 214, 0.7);
+}
+.glass .gl-tile-teal {
+  --t-bg: linear-gradient(150deg, #c9f1e8, #9fe3d6);
+  --t-ink: #06302a;
+  --t-sub: rgba(6, 48, 42, 0.78);
+  --t-chip: rgba(255, 255, 255, 0.5);
+  --t-shadow: rgba(60, 170, 150, 0.6);
+}
+.glass .gl-tile-amber {
+  --t-bg: linear-gradient(150deg, #ffe08a, #ffc94d);
+  --t-ink: #2e2000;
+  --t-sub: rgba(46, 32, 0, 0.78);
+  --t-chip: rgba(255, 255, 255, 0.45);
+  --t-shadow: rgba(230, 170, 30, 0.6);
+}
+.glass .gl-tile-glass {
+  --t-bg: var(--g-fill-solid);
+  --t-ink: var(--d-ink);
+  --t-sub: var(--d-sub);
+  --t-chip: rgba(255, 107, 53, 0.16);
+  --t-shadow: rgba(84, 66, 168, 0.45);
+  border: 1px solid var(--g-line);
+}
+
+/* 표 */
+.glass .gl-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.glass .gl-table th {
+  padding: 8px 10px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--d-sub);
+  white-space: nowrap;
+}
+.glass .gl-table td {
+  padding: 12px 10px;
+  text-align: right;
+  border-top: 1px solid var(--g-hair);
+  white-space: nowrap;
+}
+.glass .gl-table .text-left {
+  text-align: left;
+}
+.glass .gl-foot-link {
+  color: var(--d-sub);
+  transition: color 0.2s;
+}
+.glass .gl-foot-link:hover {
+  color: var(--d-ink);
+}
+
+@media (max-width: 639px) {
+  .glass .gl-hero-card {
+    border-radius: 20px;
+  }
+  .glass .gl-tile {
+    padding: 16px;
+    border-radius: 22px;
+  }
+  /* 좁은 화면에서는 색 번짐을 줄여 글자 바탕이 얼룩지지 않게 */
+  .glass .gl-blob {
+    transform: scale(0.7);
+  }
+}
+
+/* =====================================================================
+   시안 B — 지오메트릭 리믹스
+   ===================================================================== */
+.geo {
+  --bar-radius: 0px;
+  --s-orange: #ff6b35;
+  --s-green: #1fa971;
+  --s-yellow: #ffc531;
+  --s-violet: #7c5cff;
+  /* 빨강·파랑은 오름·내림 전용 */
+  --s-up: #f04452;
+  --s-down: #2f6bff;
+}
+.geo[data-theme="light"] {
+  --d-bg: #f5f0e6;
+  --d-ink: #141412;
+  --d-sub: #5c584e;
+  --d-up: #d42a39;
+  --d-down: #1b5fd0;
+  --d-hair: rgba(20, 20, 18, 0.16);
+  --d-panel: #fbf8f1;
+  --bar-bg: #141412;
+  --bar-ink: #f5f0e6;
+  --s-on: #141412;
+}
+.geo[data-theme="dark"] {
+  --d-bg: #121210;
+  --d-ink: #f3eee4;
+  --d-sub: #aaa598;
+  --d-up: #ff6b76;
+  --d-down: #6aa6ff;
+  --d-hair: rgba(243, 238, 228, 0.18);
+  --d-panel: #191917;
+  --bar-bg: #f3eee4;
+  --bar-ink: #141412;
+  --s-on: #141412;
+}
+
+.geo .geo-line-b {
+  border-bottom: 1px solid var(--d-ink);
+}
+.geo .geo-line-t {
+  border-top: 1px solid var(--d-ink);
+}
+.geo .geo-hair-t {
+  border-top: 1px solid var(--d-hair);
+}
+.geo .geo-box {
+  border: 1px solid var(--d-ink);
+  background: var(--d-panel);
+}
+/* 1px 선으로 나뉜 격자: 틈 사이로 바탕(먹색)이 보인다 */
+.geo .geo-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--d-ink);
+  border: 1px solid var(--d-ink);
+}
+.geo .geo-cell {
+  background: var(--d-panel);
+}
+.geo .geo-nav-link {
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--d-ink);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.geo .geo-nav-link:hover {
+  border-bottom-color: var(--s-orange);
+}
+.geo .geo-btn,
+.geo .geo-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--d-ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+.geo .geo-btn {
+  background: var(--d-ink);
+  color: var(--d-bg);
+}
+.geo .geo-btn:hover {
+  background: var(--s-orange);
+  border-color: var(--s-orange);
+  color: #141412;
+}
+.geo .geo-btn-line {
+  background: transparent;
+  color: var(--d-ink);
+}
+.geo .geo-btn-line:hover {
+  background: var(--d-ink);
+  color: var(--d-bg);
+}
+.geo .geo-pick {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--d-ink);
+  background: transparent;
+  color: var(--d-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.geo .geo-pick[aria-pressed="true"] {
+  background: var(--d-ink);
+  color: var(--d-bg);
+}
+.geo .geo-icon-btn {
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--d-ink);
+  color: var(--d-ink);
+}
+.geo .geo-mark {
+  background-image: linear-gradient(var(--s-orange), var(--s-orange));
+  background-repeat: no-repeat;
+  background-size: 100% 0.14em;
+  background-position: 0 96%;
+}
+/* 글줄 안에 끼우는 도형 */
+.geo .geo-inline {
+  display: inline-block;
+  height: 0.74em;
+  width: auto;
+  vertical-align: -0.05em;
+  margin: 0 0.08em;
+}
+.geo .geo-grain {
+  filter: url(#geo-grain);
+}
+.geo .geo-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+  background: var(--d-panel);
+  transition: background-color 0.25s;
+}
+.geo .geo-tile:hover {
+  background: var(--d-bg);
+}
+.geo .geo-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.geo .geo-table th {
+  padding: 10px 10px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--d-ink);
+  border-bottom: 2px solid var(--d-ink);
+  white-space: nowrap;
+}
+.geo .geo-table td {
+  padding: 13px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--d-hair);
+  white-space: nowrap;
+}
+.geo .geo-table .text-left {
+  text-align: left;
+}
+.geo .geo-foot-link {
+  color: var(--d-ink);
+  border-bottom: 1px solid transparent;
+}
+.geo .geo-foot-link:hover {
+  border-bottom-color: var(--d-ink);
+}
